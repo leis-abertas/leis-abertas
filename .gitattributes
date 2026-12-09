@@ -1,0 +1,26 @@
+# Snapshots oficiais: preservar bytes, codificação e quebras de linha para SHA-256.
+/fonte/*.htm -text -whitespace
+/municipais/_fonte/**/*.html -text -whitespace
+/municipais/_fonte/**/*.bin -text -whitespace
+/municipais/_lotes/20261020-curitiba-lo/bloco-alterado.html -text -whitespace
+/municipais/_lotes/20261020-fortaleza-notas-constitucionalidade/dn*.html -text -whitespace
+/federal/_provas_modelo7420_20261021_001/*.pdf binary
+/federal/_provas_modelo7648_20261021_002/*.pdf binary
+/federal/_provas_modelo245_20261021_003/*.pdf binary
+/federal/_provas_modelos_clbr_20261021_004/*.pdf binary
+
+/federal/_provas_modelo45568_clbr_20261021_005/*.pdf binary
+
+/federal/_provas_modelo59595_clbr_20261021_006/*.pdf binary
+
+/federal/_provas_modelo55551_clbr_20261021_007/*.pdf binary
+
+# PDFs oficiais e fixtures de QA: bytes preservados como dados binários.
+/estaduais/TO/_fonte/**/*.pdf binary
+
+# Cópia bruta da fonte HTML auditada: preservar bytes e espaços do snapshot.
+/municipais/_indice/_recuperacao_20261027/css-glifos-ta4735-20261027/buritis8-1971-fonte.html -text -whitespace
+
+# Cabeçalho HTTP bruto: preservar CRLF e espaços como evidência de captura.
+/federal/_provas_modelo53480_clbr_20261021_009/camara-captura.headers.txt -text -whitespace
+/federal/_fonte/auditorias/guard_bibliografico_20261028_005/guard80_para87.patch -whitespace

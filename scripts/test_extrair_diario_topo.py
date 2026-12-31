@@ -1,9 +1,11 @@
 """Layouts no topo da página: o que passa a ser extraído e o que continua recusado. Sem rede nem pdftotext."""
+import json
 import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, NameObject
@@ -166,6 +168,24 @@ class CabecalhoERodape(unittest.TestCase):
             with self.subTest(texto):
                 self.assertEqual(self.extrair((30, ALTURA-37, texto), (30, ALTURA-23, self.URL),
                                               (500, ALTURA-23, "7")), [texto])
+
+    def test_recusa_a_pagina_cujo_rodape_traz_outro_numero(self):
+        with self.assertRaisesRegex(RuntimeError, "duas colunas"):
+            self.extrair((30, ALTURA-23, self.URL), (500, ALTURA-23, "8"))
+
+    def test_numera_as_paginas_do_pdf_a_partir_de_um(self):
+        def pdftotext(comando, **_):
+            paginas = "".join(
+                f'<page width="{LARGURA}" height="{ALTURA}">'
+                + "".join(f'<line><word xMin="{x}" yMin="{y}" xMax="{x+80}" yMax="{y+8}">{texto}</word></line>'
+                          for x, y, texto in ((30, 90, "Corpo"), (30, 817, self.URL), (500, 817, numero)))
+                + "</page>" for numero in (1, 2))
+            Path(comando[-1]).write_text(f'<html xmlns="http://www.w3.org/1999/xhtml">{paginas}</html>')
+
+        layouts = json.dumps([layout_de()]*2).encode()
+        with mock.patch.object(extrator.subprocess, "check_output", return_value=layouts), \
+                mock.patch.object(extrator.subprocess, "run", pdftotext):
+            self.assertEqual(extrator.texto_colunas("edicao.pdf"), "Corpo\n\f\nCorpo\n")
 
 
 if __name__ == "__main__":

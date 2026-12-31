@@ -1,13 +1,12 @@
 """Gates privados: tabela HTML5 por linha e risco visual sem inferência jurídica."""
 from pathlib import Path
 import copy
-import re
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from pular import pular_se_faltar
 with pular_se_faltar():
-    from auditar_dou_css_tabelas_privado_20261027 import matrizes,riscos,ROOT
+    from auditar_dou_css_tabelas_privado_20261027 import matrizes,riscos
 
 
 class AuditoriaPrivada(unittest.TestCase):

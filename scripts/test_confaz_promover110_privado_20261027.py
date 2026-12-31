@@ -1,6 +1,4 @@
 """Testes do runner privado CONFAZ; nunca executam --apply real."""
-import copy
-import gzip
 import json
 from pathlib import Path
 import sys
@@ -10,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from pular import pular_se_faltar
 with pular_se_faltar():
-    from confaz_promover110_privado_20261027 import BASE, CANDIDATES, QA, sha, verify_manifest, validate_candidate, create_exclusive
+    from confaz_promover110_privado_20261027 import sha,verify_manifest,create_exclusive
 
 
 class PromoverCONFAZ(unittest.TestCase):

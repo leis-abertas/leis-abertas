@@ -1,13 +1,12 @@
 """Regressões de sinais literais em reparos privados, sem alterar conversores."""
 from pathlib import Path
-import json
 import sys
 import unittest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from pular import pular_se_faltar
 with pular_se_faltar():
-    from preparar_reparos_escapes_ta_20261027 import escapar, comparar, sha
+    from preparar_reparos_escapes_ta_20261027 import escapar
 
 
 class EscapesTA(unittest.TestCase):

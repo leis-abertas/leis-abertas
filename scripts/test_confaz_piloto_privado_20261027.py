@@ -1,12 +1,11 @@
 """Piloto CONFAZ: sem rede, sem Git de escrita e sem edição de canônicos."""
 from pathlib import Path
-import json
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from pular import pular_se_faltar
 with pular_se_faltar():
-    from confaz_auditar_piloto_privado_v2_20261027 import campo,representar,historico_identificado,auditar_css,texto_visivel_html,ROOT
+    from confaz_auditar_piloto_privado_v2_20261027 import campo,representar,auditar_css
     from confaz_confrontar_head_privado_v2_20261027 import key,label_key,metadata_key,MarkdownIt
     from confaz_preparar_candidatos_privados_20261027 import dia_captura
 

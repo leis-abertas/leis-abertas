@@ -32,7 +32,7 @@ def pular_se_faltar():
     try:
         yield
     except ModuleNotFoundError as erro:
-        if (erro.name or "").split(".")[0] not in DEPENDENCIAS:
+        if erro.name not in DEPENDENCIAS:  # "pacote.sub" ausente é erro: o pacote está instalado
             raise
         raise unittest.SkipTest(f"dependência não instalada: {erro.name}") from erro
     except FileNotFoundError as erro:

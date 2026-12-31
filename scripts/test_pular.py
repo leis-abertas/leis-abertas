@@ -19,14 +19,15 @@ class PularSeFaltar(unittest.TestCase):
                 (RAIZ / "municipais/nao-existe.md").read_bytes()
 
     def test_dependencia_nao_instalada_pula_com_o_nome(self):
-        with self.assertRaisesRegex(unittest.SkipTest, "lxml.html"):
-            levantar(ModuleNotFoundError(name="lxml.html"))
+        with self.assertRaisesRegex(unittest.SkipTest, "lxml"):
+            levantar(ModuleNotFoundError(name="lxml"))
 
     def test_outros_erros_continuam_falhando(self):
         for erro in (FileNotFoundError(2, "x", str(RAIZ / "scripts/nao-existe.py")),
                      FileNotFoundError(2, "x", "/fora/municipais/a.md"),
                      FileNotFoundError("sem nome de arquivo"),
                      ModuleNotFoundError(name="modulo_do_projeto"),
+                     ModuleNotFoundError(name="lxml.submodulo_que_sumiu"),
                      ValueError("outro")):
             with self.subTest(erro=erro), self.assertRaises(type(erro)):
                 levantar(erro)

@@ -96,7 +96,7 @@ Este projeto **não usa specs de aceite** (BDD, arquivos `.feature`): não peça
 
 ## Pull requests
 
-- **Não use `git worktree`:** os repositórios de legislação são grandes demais para uma segunda cópia, e um worktree deste fora da pasta dos clones não os encontra. Crie a branch no próprio checkout.
+- **`git worktree` só neste repositório, e criado ao lado dos clones** (`git worktree add ../leis-abertas-<branch>`), nunca dentro dele, onde os links não encontram os clones. Depois rode `python3 -I scripts/ligar_repositorios.py` no worktree. Os links apontam para os mesmos clones de legislação: não use worktrees para coletar ou commitar em paralelo no mesmo `legislacao-*`, e neles crie a branch no próprio checkout.
 - **Toda PR é mesclada com squash.** O título do commit segue o formato `Close #issue: Headline (#PR)`, em que `#issue` é o número da issue e `#PR` o da PR. Por exemplo: `Close #4: Registra os limites de requisição de cada site de legislação (#6)`. Se a PR não tiver issue, omita o prefixo `Close #issue:`.
 
 ## OCR indisponível

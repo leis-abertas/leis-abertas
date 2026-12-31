@@ -174,7 +174,7 @@ No LEGIS/AC, `versao_texto` e `edicao` identificam a transcrição digital do ca
 não certifica a edição original do DOE ou a redação vigente.
 
 O campo `tipo` usa o vocabulário canônico definido em `CANONICO`, em
-`scripts/comum.py`. O mesmo mapa vale para quem baixa e para `scripts/normalizar.py`, que o reaplica
+`scripts/vocabulario.py`. O mesmo mapa vale para quem baixa e para `scripts/normalizar.py`, que o reaplica
 ao acervo já gravado — por isso `lei-ordinaria` e `leis-ordinarias`, ou `Lei` e `LEI ORDINARIA`, não
 coexistem.
 

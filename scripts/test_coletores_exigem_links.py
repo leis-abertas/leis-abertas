@@ -108,19 +108,20 @@ class ColetoresTest(unittest.TestCase):
             pdf = Path(tmp) / "municipais/_fonte/assoc" / f"{dia}.pdf"
             pdf.parent.mkdir(parents=True)
             pdf.write_bytes(b"%PDF")
+            sem_norma = "AVISO\nCódigo Identificador:1\n"
+            norma = ("ESTADO DA PARAÍBA\nPREFEITURA MUNICIPAL DE CIDADE\n\nLEI Nº 1, DE 1 DE MARÇO DE 2025\n"
+                     "Código Identificador:2\n")
             falsos = dict(
                 RAIZ=str(Path(tmp) / "municipais"), exigir_links=partial(exigir_links, raiz=tmp),
-                municipios_ibge=lambda: None, associacoes=lambda limite: [("assoc", "url")],
+                municipios_ibge=lambda: {"PB": {"cidade": "CIDADE"}}, associacoes=lambda limite: [("assoc", "url")],
                 edicoes_historicas=lambda *a: [("https://exemplo/d", dia, "")],
-                texto_do_pdf=lambda pdf: "", verificar_edicao_reconciliada=lambda link: None,
-                atos=lambda texto: [("PB", "Cidade", "bloco", "1")])
+                verificar_edicao_reconciliada=lambda link: None)
             with patch.multiple(baixar_municipal, **falsos), patch.object(sys, "argv", ["x"]), \
                     patch.object(baixar_municipal.ritmo, "registrar_paradas_em"), \
                     patch("builtins.print") as imprimir:
-                with patch.object(baixar_municipal, "epigrafe", lambda bloco: ("", "", 0)), \
-                        patch.object(baixar_municipal, "cabecalho_normativo_pendente", lambda bloco: ""):
+                with patch.object(baixar_municipal, "texto_do_pdf", lambda pdf: sem_norma):
                     baixar_municipal.main()  # ato que não é norma não exige o link
-                with patch.object(baixar_municipal, "epigrafe", lambda bloco: ("Lei 1", "lei-1", 0)), \
+                with patch.object(baixar_municipal, "texto_do_pdf", lambda pdf: norma), \
                         self.assertRaises(SystemExit):
                     baixar_municipal.main()
             self.assertIn("legislacao-pb", str(imprimir.call_args_list))

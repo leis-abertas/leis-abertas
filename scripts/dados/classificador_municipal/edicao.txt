@@ -1,0 +1,55 @@
+ESTADO DO PARANÁ
+PREFEITURA MUNICIPAL DA LAPA
+
+LEI Nº 1.234, DE 1 DE MARÇO DE 2025.
+Dispõe sobre o teste.
+
+
+
+Art. 1º Texto.
+Publicado por:
+Fulano
+Código Identificador:A001
+MUNICÍPIO DE LAPA-PR
+DECRETO Nº 50, DE 9 DE ABRIL DE 2027.
+Art. 1º Texto.
+Lapa, 3 de março de 2025.
+Código Identificador:A002
+DECRETO Nº 51, DE 31 DE FEVEREIRO DE 2025.
+Art. 1º Texto sem assinatura.
+Código Identificador:A003
+LEI MUNICIPAL Nº 4120/2024
+Art. 1º Só o ano é informado.
+Código Identificador:A004
+RESOLUÇÃO Nº 7 – CMAS
+Art. 1º Sem ano.
+Código Identificador:A005
+LEI COMPLEMENTAR Nº 9, DE 2 DE
+MAIO DE 2025
+Art. 1º Epígrafe em duas linhas.
+Código Identificador:A006
+ANEXO ÚNICO
+Tabela de valores.
+Código Identificador:A007
+EXTRATO DE LEI Nº 3
+Resumo.
+Código Identificador:A008
+ERRATA
+LEI Nº 1, DE 1 DE MARÇO DE 2025
+Onde se lê 1, leia-se 2.
+Código Identificador:A009
+LEI Nº 8 que trata de assunto citado no meio do texto,
+Código Identificador:A010
+EXTRATO DE CONTRATO
+Contrato de teste.
+Código Identificador:A011
+ESTADO DE SANTA CATARINA
+PREFEITURA MUNICIPAL DE CIDADE INEXISTENTE
+DECRETO Nº 2, DE 5 DE MAIO DE 2025.
+Art. 1º Texto.
+Código Identificador:A012
+ESTADO DO PARANÁ
+CÂMARA MUNICIPAL DE LAPA
+LEI ORGÂNICA DO MUNICÍPIO
+Art. 1º Texto.
+Código Identificador:A013

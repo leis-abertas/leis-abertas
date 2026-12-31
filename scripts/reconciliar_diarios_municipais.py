@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baixar_municipal as municipal
 import copia_original
 from auditar_municipal import metadados
+from classificador_municipal import CLASSIFICADOR_SHA, PENDENTE, classificar, numero_da_epigrafe
 from comum import yaml_str
 from extrair_diario_municipal import VERSAO, SHA_EXTRATOR, caminhos_cache
 
@@ -116,32 +117,25 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
     municipal.EXTRACAO_ATUAL["copia"]=copia_original.preservar([p.read_text() for p in anteriores],Path(pdf).read_bytes())
     municipal.RAIZ=str(trabalho/"municipais")
     blocos={};falhas=[];referencias=[]
-    for uf,cidade,bloco,codigo in municipal.atos(texto):
+    for ato in classificar(texto,municipal.MUNICIPIOS,data):
+        codigo=ato.codigo
         if codigo in blocos:
             falhas.append({"codigo":codigo,"erro":"código repetido na mesma edição; exige revisão"})
             continue
-        titulo,tipo,pos=municipal.epigrafe(bloco)
-        blocos[codigo]={"uf":uf,"municipio":cidade,"titulo":titulo,"tipo":tipo,
-                       "sha256_bloco":hashlib.sha256(bloco.encode()).hexdigest()}
-        cobertura=municipal.cobertura_bloco(bloco)
-        if cobertura:
-            referencia=municipal.gravar_referencia(uf,cidade,bloco,codigo,data,fonte,cobertura)
-            referencias.append({"codigo":codigo,"cobertura":cobertura,"arquivo":str(referencia),"sha256":digest(referencia)})
-            blocos[codigo]["cobertura"]=cobertura
-            continue
-        if not titulo:
-            possivel = municipal.cabecalho_normativo_pendente(bloco)
-            if possivel:
-                falhas.append({"codigo":codigo,"erro":"cabeçalho normativo não reconhecido; revisão obrigatória",
-                               "cabecalho":possivel})
-            continue
-        if not uf or not cidade:
-            falhas.append({"codigo":codigo,"erro":"norma sem cabeçalho municipal confirmado"})
-            continue
-        try:
-            municipal.gravar(uf,cidade,titulo,tipo,bloco[pos:],codigo,data,fonte)
-        except Exception as e:
-            falhas.append({"codigo":codigo,"erro":str(e)})
+        blocos[codigo]={"uf":ato.uf,"municipio":ato.municipio,"titulo":ato.titulo,"tipo":ato.tipo,
+                       "sha256_bloco":hashlib.sha256(ato.bloco.encode()).hexdigest()}
+        if ato.cobertura:
+            referencia=municipal.gravar_referencia(ato,data,fonte)
+            referencias.append({"codigo":codigo,"cobertura":ato.cobertura,"arquivo":str(referencia),"sha256":digest(referencia)})
+            blocos[codigo]["cobertura"]=ato.cobertura
+        elif ato.erro:
+            extras={"cabecalho":ato.cabecalho} if ato.cabecalho else {}
+            falhas.append({"codigo":codigo,"erro":ato.erro,**extras})
+        elif ato.norma:
+            try:
+                municipal.gravar(ato,data,fonte)
+            except Exception as e:
+                falhas.append({"codigo":codigo,"erro":str(e)})
     novos={}
     for p in (trabalho/"municipais").glob("*/*/**/*.md"):
         meta=metadados(p.read_text())
@@ -182,7 +176,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
         falhas.append({"codigo":codigo,"erro":"confirmação de retirada sem prova específica válida"})
     citacoes_confirmadas=sorted(aceites_citacoes)
     nao_normativos_confirmados=sorted(aceites_retiradas)
-    falhas=[f for f in falhas if not (f.get("erro")=="cabeçalho normativo não reconhecido; revisão obrigatória"
+    falhas=[f for f in falhas if not (f.get("erro")==PENDENTE
                                    and f.get("codigo") in aceites_citacoes)]
     for referencia in referencias:
         caminho=Path(referencia["arquivo"])
@@ -191,8 +185,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
         if conteudo.get("numero"):
             for codigo,candidato in novos.items():
                 norma=blocos[codigo]
-                numero=municipal.NUMERO.search(norma["titulo"] or "")
-                if (numero and numero.group(1).replace(".", "")==conteudo["numero"]
+                if (numero_da_epigrafe(norma["titulo"])==conteudo["numero"]
                         and norma["tipo"]==conteudo.get("tipo")
                         and norma["municipio"]==conteudo.get("municipio")
                         and norma["uf"]==conteudo.get("uf")):
@@ -242,7 +235,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
                           "prova_bloco":blocos.get(codigo)})
     tx,mt=caminhos_cache(pdf)
     dados={"estado":"preparado" if not falhas else "requer_revisao","extrator":VERSAO,"sha256_extrator":SHA_EXTRATOR,
-           "sha256_classificador":municipal.CLASSIFICADOR_SHA,
+           "sha256_classificador":CLASSIFICADOR_SHA,
            "fonte":fonte,"data_circulacao":str(data),"pdf":str(pdf),"sha256_pdf":digest(pdf),
            "cache_texto":str(tx),"cache_metadados":str(mt),"anteriores":antigos,"novos":len(novos),
            "provas_especificas_aceitas":provas_aceitas,"referencias_parciais":referencias,"atos_no_pdf":len(blocos),"nao_normativos_confirmados":list(nao_normativos_confirmados),"citacoes_confirmadas":list(citacoes_confirmadas),"acoes":acoes,"falhas":falhas,"preparado_em":dt.datetime.now().isoformat()}

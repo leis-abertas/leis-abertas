@@ -15,6 +15,8 @@ da raiz do repositório.
 | [`plano.py`](plano.py) | Define o escopo: cada tipo de norma, sua pasta, meta e fonte |
 | [`pastas.py`](pastas.py) | A regra das pastas divididas por mês, classe ou faixa |
 | [`dividir_pastas.py`](dividir_pastas.py) | Move para essas pastas o que estiver fora do lugar |
+| [`classificador_municipal.py`](classificador_municipal.py) | Decide o que cada ato de um diário municipal é; seu SHA-256 vai no cabeçalho das normas |
+| [`vocabulario.py`](vocabulario.py) | Os tipos de norma canônicos, usados pelos coletores e pelo classificador |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
 | [`internet_archive_client.py`](internet_archive_client.py) | Envia originais ao Internet Archive e confere a cópia; chaves no `.env` |
 | [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |

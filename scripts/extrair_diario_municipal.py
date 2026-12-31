@@ -93,6 +93,7 @@ LAYOUTS_VERIFICADOS = {('6e4f6233bbb4f2b53371a3ed1a89e9c1dc9e6ecbcd08adc4979f18a
 # Medidas em pontos, com y a partir do topo da página.
 TOPO_DO_CONTEUDO = 40
 ALTURA_REGUA_NO_TOPO = (25, 35)  # acima disso, vale a regra geral das réguas de coluna
+ALTURA_MAXIMA_DO_FIM_DE_TABELA = 35  # o mesmo teto das linhas de grade
 FOLGA = 2
 
 
@@ -110,7 +111,9 @@ def reguas_curtas_no_topo(bordas, horizontais, meio):
 def fim_de_tabela_no_topo(bordas, barras, meio):
     """Última linha de uma tabela da página anterior: bordas que começam no topo e um traço que as fecha.
 
-    Exige uma borda interna fora do meio. Ao contrário da "continuação no topo" das grades,
+    Exige uma borda interna fora do meio e faixa baixa: uma caixa alta pode só emoldurar duas colunas.
+    shortcut: célula continuada mais alta que o teto segue recusada; rever se um diário real a tiver.
+    Ao contrário da "continuação no topo" das grades,
     não depende de haver outra linha da mesma grade logo abaixo.
     """
     no_topo = [borda for borda in bordas if borda[1] <= TOPO_DO_CONTEUDO]
@@ -123,7 +126,7 @@ def fim_de_tabela_no_topo(bordas, barras, meio):
         inicio = max(a for _, a in externas)
         internas = [x for x, a, b in bordas
                     if x1+4 < x < x2-4 and a <= inicio+FOLGA and b >= y-FOLGA]
-        if internas and not any(abs(x-meio) < FOLGA for x in internas):
+        if internas and y-inicio <= ALTURA_MAXIMA_DO_FIM_DE_TABELA and not any(abs(x-meio) < FOLGA for x in internas):
             faixas.append((inicio, y+1))
         break  # só o primeiro traço que fecha as bordas: abaixo dele valem as outras regras
     return faixas

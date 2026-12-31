@@ -62,6 +62,10 @@ class QuadroNoTopo(unittest.TestCase):
         layout = layout_de(self.REGUA, horizontal(50, 200, MEIO))
         self.assertEqual(layout["reguas_colunas"], [])
 
+    def test_so_vale_no_topo_e_no_meio(self):
+        for regua in (vertical(MEIO, 200, 231), vertical(MEIO-40, 35, 66)):
+            self.assertEqual(layout_de(regua)["reguas_colunas"], [])
+
     def test_borda_central_em_pedacos_nao_e_regua(self):
         layout = layout_de(vertical(MEIO, 35, 65), vertical(MEIO, 65, 95))
         self.assertEqual(layout["reguas_colunas"], [])
@@ -76,6 +80,20 @@ class FimDeTabelaNoTopo(unittest.TestCase):
 
     def test_le_na_largura_toda(self):
         self.assertRegex(texto_de(self.tabela(MEIO-4), *self.LINHAS), r"^TOTAL +480\.000,00$")
+
+    def test_le_celula_com_bordas_que_continuam_abaixo_do_traco(self):
+        layout = layout_de(vertical(26, 36, 300), vertical(MEIO-4, 36, 300), vertical(570, 36, 300),
+                           horizontal(65, 26, 570))
+        texto_de(layout, *self.LINHAS, (30, 52, "ITEM"), (480, 52, "1,00"))
+
+    def test_recusa_caixa_alta_em_volta_de_duas_colunas(self):
+        self.assert_recusada(layout_de(vertical(26, 36, 300), vertical(40, 36, 300), vertical(570, 36, 300),
+                                       horizontal(300, 26, 570)))
+
+    def test_recusa_borda_interna_que_nao_cobre_a_faixa(self):
+        for interna in (vertical(MEIO-4, 50, 65), vertical(MEIO-4, 36, 50)):
+            self.assert_recusada(layout_de(vertical(26, 36, 65), interna, vertical(570, 36, 65),
+                                           horizontal(65, 26, 570)))
 
     def assert_recusada(self, layout):
         with self.assertRaisesRegex(RuntimeError, "duas colunas"):

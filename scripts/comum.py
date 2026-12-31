@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -354,15 +355,62 @@ AVISO_SEM_TEXTO = ("> A fonte oficial não disponibiliza o texto desta norma: o 
                    "está vazio. Só os metadados foram preservados.\n\n")
 
 
-def ocr_pdf(bruto):
-    """OCR com o Vision do macOS (scripts/bin/ocr, compilado de ocr.swift)."""
+CODIGO_DOCUMENTO_ILEGIVEL = 3  # código de saída do ocr.swift quando não abre o arquivo
+
+
+class FalhaDoOcr(RuntimeError):
+    """O documento depende de OCR e não pode ser convertido; a mensagem é o motivo a registrar."""
+
+
+class DocumentoIlegivel(FalhaDoOcr):
+    """O OCR funciona, mas não consegue abrir o arquivo: rodar de novo não resolve."""
+
+    def __init__(self):
+        super().__init__("documento ilegível: o OCR não conseguiu abrir o arquivo")
+
+
+class OcrIndisponivel(FalhaDoOcr):
+    """O OCR era necessário e não rodou até o fim: o documento não pode ser convertido, nem em parte."""
+
+    def __init__(self, causa):
+        super().__init__(f"OCR indisponível: {causa}")
+
+
+_aviso_ocr_dado = threading.Lock()  # nunca é liberado: só a primeira falha da execução avisa
+
+
+def _falha_do_ocr(causa):
+    erro = OcrIndisponivel(causa)
+    if _aviso_ocr_dado.acquire(blocking=False):
+        print(f"[aviso] {erro}. Documentos que dependem de OCR ficam sem converter. Se o programa não estiver "
+              "compilado ou estiver quebrado, rode (só no macOS): "
+              "mkdir -p scripts/bin && swiftc -O scripts/ocr.swift -o scripts/bin/ocr", file=sys.stderr, flush=True)
+    return erro
+
+
+def _rodar_ocr(pdf, timeout):
     if not os.path.exists(OCR_BIN):
-        return ""
+        raise _falha_do_ocr("programa scripts/bin/ocr não encontrado")
+    try:
+        r = subprocess.run([OCR_BIN, pdf], capture_output=True, timeout=timeout)
+    except OSError as e:
+        raise _falha_do_ocr(f"programa não executa ({e.strerror})") from e
+    except subprocess.TimeoutExpired as e:
+        raise _falha_do_ocr("programa excedeu o tempo limite") from e
+    if r.returncode == CODIGO_DOCUMENTO_ILEGIVEL:
+        raise DocumentoIlegivel()
+    if r.returncode != 0:
+        detalhe = r.stderr.decode("utf-8", "replace").strip()[:120]
+        raise _falha_do_ocr(f"programa falhou (código {r.returncode}) {detalhe}".rstrip())
+    return r.stdout.decode("utf-8", "replace")
+
+
+def ocr_pdf(bruto, timeout=1800):
+    """OCR com o Vision do macOS (scripts/bin/ocr, compilado de ocr.swift). Levanta FalhaDoOcr."""
     with _ocr_vagas, tempfile.TemporaryDirectory() as tmp:
         pdf = os.path.join(tmp, "a.pdf")
         open(pdf, "wb").write(bruto)
-        r = subprocess.run([OCR_BIN, pdf], capture_output=True, timeout=1800)
-        return r.stdout.decode("utf-8", "replace")
+        return _rodar_ocr(pdf, timeout)
 
 
 def ocr_imagem(bruto):
@@ -393,23 +441,29 @@ def pdf_escaneado(texto):
     return len(re.sub(r"\W", "", texto)) / paginas < 300
 
 
+def _extrair_com_ocr(bruto, url, content_type):
+    """(html, texto, aviso): o texto vem do OCR quando o documento é imagem ou PDF escaneado."""
+    if imagem_bruta(bruto):
+        texto, motor = ocr_imagem(bruto)
+        return None, texto, AVISO_OCR_IMAGEM.replace("imagem;", f"imagem ({motor});")
+    html, texto = extrair_texto(bruto, url, content_type)
+    if texto is not None and pdf_escaneado(texto):
+        texto_ocr = ocr_pdf(bruto)
+        if len(re.sub(r"\W", "", texto_ocr)) > len(re.sub(r"\W", "", texto)):
+            return html, texto_ocr, AVISO_OCR
+    return html, texto, ""
+
+
 def documento_para_md(bruto, url="", content_type="", remover_inicio=()):
     """Converte um documento baixado (HTML, PDF, DOC...) em Markdown. Retorna (corpo, None) ou (None, motivo)."""
     if b"\0" in bruto[:4096] and not (imagem_bruta(bruto) or bruto.startswith(
             (b"%PDF", b"\xd0\xcf\x11\xe0", b"PK", b"\xff\xfe", b"\xfe\xff"))):
         return None, "formato binário não reconhecido; arquivo oficial possivelmente corrompido"
-    motor_imagem = ""
-    if imagem_bruta(bruto):
-        texto, motor_imagem = ocr_imagem(bruto)
-        html = None
-    else:
-        html, texto = extrair_texto(bruto, url, content_type)
+    try:
+        html, texto, aviso = _extrair_com_ocr(bruto, url, content_type)
+    except FalhaDoOcr as e:
+        return None, str(e)
     if texto is not None:
-        aviso = AVISO_OCR_IMAGEM.replace("imagem;", f"imagem ({motor_imagem});") if motor_imagem else ""
-        if not imagem_bruta(bruto) and pdf_escaneado(texto):
-            texto_ocr = ocr_pdf(bruto)
-            if len(re.sub(r"\W", "", texto_ocr)) > len(re.sub(r"\W", "", texto)):
-                texto, aviso = texto_ocr, AVISO_OCR
         corpo = texto_pdf_para_md(texto)
         if len(re.sub(r"\W", "", corpo)) < 80:
             return None, "imagem sem texto legível por OCR" if imagem_bruta(bruto) else "PDF sem texto legível (nem por OCR)"

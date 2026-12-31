@@ -99,6 +99,8 @@ Este projeto **não usa specs de aceite** (BDD, arquivos `.feature`): não peça
 - **Não use `git worktree`:** os repositórios de legislação são grandes demais para uma segunda cópia, e um worktree deste fora da pasta dos clones não os encontra. Crie a branch no próprio checkout.
 - **Toda PR é mesclada com squash.** O título do commit segue o formato `Close #issue: Headline (#PR)`, em que `#issue` é o número da issue e `#PR` o da PR. Por exemplo: `Close #4: Registra os limites de requisição de cada site de legislação (#6)`. Se a PR não tiver issue, omita o prefixo `Close #issue:`.
 
-## Problema conhecido
+## OCR indisponível
 
-Sem `scripts/bin/ocr`, `comum.py` não faz OCR de PDFs escaneados: recusa a maioria com um motivo errado e pode gravar texto incompleto (issue #5). Compile o OCR antes de coletar PDFs.
+O OCR de PDFs escaneados só existe no macOS e precisa ser compilado (veja Comandos). Sem `scripts/bin/ocr`, ou quando ele termina com erro ou excede o tempo limite, o documento que precisa de OCR não é convertido, e o motivo registrado começa com `OCR indisponível:`, seguido da causa. Um arquivo que o programa não consegue abrir é registrado como `documento ilegível:`, porque rodar de novo não resolve. PDFs com texto e páginas HTML continuam sendo convertidos. Um PDF curto, com menos de 300 caracteres por página, é tratado como escaneado.
+
+O `ocr.swift` termina com erro se qualquer página falhar. Quem já o compilou precisa compilar de novo.

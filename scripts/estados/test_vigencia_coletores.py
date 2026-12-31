@@ -8,6 +8,7 @@ from unittest.mock import patch
 import df
 import mg
 import sp
+import spl_agape
 
 
 class VigenciaColetores(unittest.TestCase):
@@ -37,6 +38,10 @@ class VigenciaColetores(unittest.TestCase):
             elif modulo is df:
                 with patch.object(df.rede, 'get', return_value=(200, html, 'text/html')), patch.object(df, 'documento_para_md', return_value=('Art. 1 Texto normativo de teste.', None)):
                     status, _ = df.processar(registro)
+            elif modulo is spl_agape:
+                texto = 'Art. 1 Texto normativo de teste, longo o bastante para não ser tratado como vazio.'
+                with patch.object(spl_agape, 'localizar_texto', return_value=('https://www3.al.es.gov.br/norma-teste.html', html, 'text/html')), patch.object(spl_agape, 'html_para_md', return_value=texto):
+                    status, _ = spl_agape.processar(registro)
             else:
                 info = {'dsSituacao': situacao, 'urlIntegraOriginal': 'https://www.al.sp.gov.br/norma-teste.html', 'nuNorma': '1'}
                 responses = [(200, json.dumps(info).encode(), 'application/json'), (200, html, 'text/html')]
@@ -68,6 +73,21 @@ class VigenciaColetores(unittest.TestCase):
                 meta = self.executar(sp, registro, situacao, pasta)
                 self.assertIs(meta['revogada'], esperado)
                 self.assertEqual(meta['situacao'], situacao)
+
+    def test_spl_agape_preserva_situacao_sem_inferir_vigencia(self):
+        casos = {**self.CASOS, ' REVOGADA ': True, 'Eficácia Suspensa': None}
+        for situacao, esperado in casos.items():
+            with self.subTest(situacao=situacao), tempfile.TemporaryDirectory() as pasta:
+                registro = {'tipo': '3', 'cod': '1', 'Numero': '1', 'Ano': '2026', 'Data': '01/01/2026', 'Situação': situacao}
+                meta = self.executar(spl_agape, registro, situacao, pasta)
+                self.assertIs(meta['revogada'], esperado)
+                self.assertEqual(meta['situacao'], situacao)
+
+    def test_spl_agape_sem_situacao_na_listagem_nao_interrompe(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            registro = {'tipo': '3', 'cod': '1', 'Numero': '1', 'Ano': '2026'}
+            meta = self.executar(spl_agape, registro, '', pasta)
+            self.assertIsNone(meta['revogada'])
 
 
 if __name__ == '__main__':

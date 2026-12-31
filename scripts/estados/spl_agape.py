@@ -152,6 +152,11 @@ def ja_gravada(md, cod):
     return bool(glob.glob(os.path.join(glob.escape(os.path.dirname(md)), f"*-id{cod}.md")))
 
 
+def revogada_pela_situacao(situacao):
+    """None quando a fonte não diz: ex.: "Declarada Inconstitucional" não é revogação nem vigência."""
+    return {"revogada": True, "revogado": True, "vigente": False, "em vigor": False}.get(situacao.strip().lower())
+
+
 def processar(it):
     pasta, nome, prefixos = CFG["tipos"][it["tipo"]]
     numero = re.sub(r"\D", "", it.get("Numero") or "")
@@ -166,7 +171,7 @@ def processar(it):
     corpo = html_para_md(decodificar(bruto, ctype))
     if len(re.sub(r"\W", "", corpo)) < 40:
         return "sem_texto", {"cod": it["cod"], "url": url, "motivo": "texto vazio"}
-    situacao = it["Situação"]
+    situacao = it.get("Situação") or ""
     d = re.match(r"(\d{2})/(\d{2})/(\d{4})", it.get("Data") or "")
     data_indice = f"{d[3]}-{d[2]}-{d[1]}" if d else ""
     epigrafes = [re.sub(r"[*\\#]", "", ln).strip() for ln in corpo.splitlines() if ln.strip()][:6]
@@ -186,7 +191,7 @@ def processar(it):
         ("data", data),
         ("ementa", " ".join((it.get("Ementa") or "").split())),
         ("situacao", situacao),
-        ("revogada", situacao.lower().startswith("revogad")),
+        ("revogada", revogada_pela_situacao(situacao)),
         ("versao_texto", "HTML do sistema de legislação da Assembleia (compilado quando disponível)"),
         ("fonte", f"{B}/norma.aspx?id={it['cod']}"),
         ("arquivo", url),

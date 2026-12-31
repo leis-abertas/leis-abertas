@@ -20,4 +20,4 @@ python3 -I scripts/converter_constituicao.py
 python3 -I scripts/converter_constituicao.py --check
 ```
 
-Esta pasta não é a [`_fonte/`](https://github.com/clean-software-consulting/leis/blob/main/_fonte/README.md), que guarda registros de operações.
+Esta pasta não é a [`_fonte/`](https://github.com/ctresb/leis/tree/main/_fonte), que guarda registros de operações.

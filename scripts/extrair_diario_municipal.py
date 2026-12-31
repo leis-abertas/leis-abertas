@@ -150,8 +150,8 @@ VARIACAO_DOS_VAOS = 2
 
 def e_justificada(palavras, largura):
     """Uma linha só, esticada: vãos grandes e iguais de margem a margem."""
-    # shortcut: colunas sem régua com calha igual aos vãos passariam numa linha isolada, ou com recuo na
-    # coluna direita (repetem_vao só compara o início das palavras); apertar se um diário real tiver isso.
+    # shortcut: numa linha isolada, colunas sem régua com calha igual aos vãos passariam; a geometria de uma
+    # linha só não as distingue, e seria preciso outra prova se um diário real tiver isso.
     if len(palavras) < MINIMO_DE_PALAVRAS_JUSTIFICADAS:
         return False
     vaos = [b[0]-a[2] for a, b in zip(palavras, palavras[1:])]
@@ -159,9 +159,14 @@ def e_justificada(palavras, largura):
             and min(vaos) > VAO_MINIMO_JUSTIFICADO and max(vaos)-min(vaos) <= VARIACAO_DOS_VAOS)
 
 
+def mesma_posicao(umas, outras, borda):
+    return any(abs(a[borda]-b[borda]) <= VARIACAO_DOS_VAOS for a in umas for b in outras)
+
+
 def repetem_vao(uma, outra):
-    """Uma palavra depois de um vão começa no mesmo x nas duas linhas, como numa calha entre colunas."""
-    return any(abs(a[0]-b[0]) <= VARIACAO_DOS_VAOS for a in uma[1:] for b in outra[1:])
+    """Um vão começa ou termina no mesmo x nas duas linhas, como numa calha entre colunas."""
+    INICIO, FIM = 0, 2
+    return mesma_posicao(uma[1:], outra[1:], INICIO) or mesma_posicao(uma[:-1], outra[:-1], FIM)
 
 
 def sem_linhas_justificadas(linhas, largura):

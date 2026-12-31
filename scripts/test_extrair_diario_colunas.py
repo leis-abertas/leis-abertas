@@ -37,6 +37,14 @@ class LinhaJustificada(unittest.TestCase):
     def test_recusa_colunas_com_calha_igual_aos_vaos(self):
         self.assert_recusada(*JUSTIFICADA, *[(x, 530, texto) for x, _, texto in JUSTIFICADA])
 
+    def test_recusa_calha_com_recuo_na_coluna_direita(self):
+        # a coluna direita começa em x diferentes (320 e 305), mas a esquerda termina em 285 nas duas linhas
+        caixas = (((30, 140), (175, 285), (320, 430), (465, 575)),
+                  ((30, 132), (152, 285), (305, 425), (445, 575)))
+        linhas = [[(x1, y, x2, y+8, "x")] for y, linha in zip((500, 530), caixas) for x1, x2 in linha]
+        with self.assertRaisesRegex(RuntimeError, "duas colunas"):
+            extrair(layout_de(), linhas)
+
     def test_nao_libera_colunas_na_mesma_pagina(self):
         self.assert_recusada(*JUSTIFICADA, (30, 600, "esquerda"), (400, 600, "direita"))
 

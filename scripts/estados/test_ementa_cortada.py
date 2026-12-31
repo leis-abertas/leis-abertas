@@ -48,6 +48,19 @@ class Completar(unittest.TestCase):
     def test_ementa_que_ja_esta_inteira_fica_como_o_site_mostra(self):
         self.assertEqual(completar("dispõe sobre X", "Dispõe sobre X"), "dispõe sobre X")
 
+    def test_ignora_pontuacao_e_acentos(self):
+        self.assertEqual(completar("Desenvolvimento da Regiao Semi-Arida - banco, e da ou",
+                                   "Desenvolvimento da Região Semi Árida – Banco e dá outras providências."),
+                         "Desenvolvimento da Região Semi Árida – Banco e dá outras providências.")
+
+    def test_aspas_de_abertura_vao_junto(self):
+        self.assertEqual(completar('"Declara de utilidade públi', 'Lei: “Declara de utilidade pública.”'),
+                         "“Declara de utilidade pública.”")
+
+    def test_numero_ou_palavra_diferente_nao_completa(self):
+        for texto in ("Altera a Lei 7.001 e dá outras.", "Altera o Lei 7.000 e dá outras."):
+            self.assertIsNone(completar("Altera a Lei 7.000 e dá", texto))
+
     def test_trecho_diferente_nao_completa(self):
         self.assertIsNone(completar(INICIO, "Dá outra redação ao programa."))
 

@@ -149,7 +149,9 @@ VARIACAO_DOS_VAOS = 2
 
 
 def e_justificada(palavras, largura):
-    """Uma linha só, esticada: duas colunas teriam a calha diferente dos espaços entre palavras."""
+    """Uma linha só, esticada: vãos grandes e iguais de margem a margem."""
+    # shortcut: colunas sem régua com calha igual aos vãos passariam numa linha isolada, ou com recuo na
+    # coluna direita (repetem_vao só compara o início das palavras); apertar se um diário real tiver isso.
     if len(palavras) < MINIMO_DE_PALAVRAS_JUSTIFICADAS:
         return False
     vaos = [b[0]-a[2] for a, b in zip(palavras, palavras[1:])]

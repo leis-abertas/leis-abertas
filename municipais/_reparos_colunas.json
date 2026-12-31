@@ -6,10 +6,9 @@
       "sha256_pdf": "9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1",
       "extrator": "geometria-colunas-v2",
       "sha256_classificador": "823e38f88d9573ffeb86dbd3186f8ec9b90a7f181569720322270d3c8af4aa2b",
-      "pdf": "municipais/_fonte/_passada/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b.pdf",
       "cache_metadados": "municipais/_fonte/_passada/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
       "manifesto": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/manifesto.json",
-      "sha256_manifesto": "1b4e333f7dae417107207e9f4015cf728f7ee2af8b842b7b9adcbb062806876c",
+      "sha256_manifesto": "e3e45023970aea1fdbee46ffdb650c1eb37e49ba4e2886e977163b9f14b668d2",
       "destinos": [
         {
           "acao": "modificado",
@@ -864,7 +863,8 @@
       "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
       "fingerprints_historicos_ausentes": [],
       "sha256_texto_pdf": "4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f",
-      "id": "d943726be9704f4c59a553fb324f625e461891b8ded95a81f1b9ba243d481c52"
+      "id": "d943726be9704f4c59a553fb324f625e461891b8ded95a81f1b9ba243d481c52",
+      "copia_pdf": "https://archive.org/download/leis-abertas-am-diarios-2026/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b-9f6079de.pdf"
     },
     {
       "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
@@ -872,10 +872,9 @@
       "sha256_pdf": "6e4f6233bbb4f2b53371a3ed1a89e9c1dc9e6ecbcd08adc4979f18a6d3dd3c58",
       "extrator": "geometria-colunas-v2",
       "sha256_classificador": "823e38f88d9573ffeb86dbd3186f8ec9b90a7f181569720322270d3c8af4aa2b",
-      "pdf": "municipais/_fonte/_passada/9c763b594f8e404861b9f13e6a1c082b24b6869fc3148bd342f6e2e0dc1c6fff.pdf",
       "cache_metadados": "municipais/_fonte/_passada/9c763b594f8e404861b9f13e6a1c082b24b6869fc3148bd342f6e2e0dc1c6fff.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
       "manifesto": "municipais/_indice/_reconciliacao-geometria/9c763b594f8e404861b9f13e6a1c082b24b6869fc3148bd342f6e2e0dc1c6fff/geometria-colunas-v2/e9d8385457c14e1b9b7bbb52f0fcb728/manifesto.json",
-      "sha256_manifesto": "4b803ade031d29f2b96aa005fed4d3e410b1ef7bf9e5377c3a2d6f5b46b72fb0",
+      "sha256_manifesto": "8a95ee2da4a553a493f965529992f34d482b325ff7d2acad66a14a7001163fa5",
       "destinos": [
         {
           "acao": "modificado",
@@ -2237,7 +2236,8 @@
       "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
       "fingerprints_historicos_ausentes": [],
       "sha256_texto_pdf": "d686f2a4d6adac9f988a7a1b4b57decc629e791d0ce7c9b1a6e2f7a73e18b0d6",
-      "id": "4dd1a9d26165a8bfcf7859ff09cade83492cdcdd50d87156b6dd17cdf9fb5cd1"
+      "id": "4dd1a9d26165a8bfcf7859ff09cade83492cdcdd50d87156b6dd17cdf9fb5cd1",
+      "copia_pdf": "https://archive.org/download/leis-abertas-ro-diarios-2026/9c763b594f8e404861b9f13e6a1c082b24b6869fc3148bd342f6e2e0dc1c6fff-6e4f6233.pdf"
     },
     {
       "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
@@ -2245,10 +2245,9 @@
       "sha256_pdf": "12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed",
       "extrator": "geometria-colunas-v2",
       "sha256_classificador": "823e38f88d9573ffeb86dbd3186f8ec9b90a7f181569720322270d3c8af4aa2b",
-      "pdf": "municipais/_fonte/_passada/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809.pdf",
       "cache_metadados": "municipais/_fonte/_passada/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
       "manifesto": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/manifesto.json",
-      "sha256_manifesto": "28437de1e7cc51b27826aa134aec578cbceadfc7186780398715c457059aca2a",
+      "sha256_manifesto": "cc8ce87ed9b77c334b127012bccaf56bf580ff87a49d071c1ef8d5f417c76669",
       "destinos": [
         {
           "acao": "modificado",
@@ -3610,7 +3609,8 @@
       "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
       "fingerprints_historicos_ausentes": [],
       "sha256_texto_pdf": "1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2",
-      "id": "9e864bbbcda433deec8e68d6fd6100037c14f09f70e18f64c5ff150c7a225e2c"
+      "id": "9e864bbbcda433deec8e68d6fd6100037c14f09f70e18f64c5ff150c7a225e2c",
+      "copia_pdf": "https://archive.org/download/leis-abertas-ro-diarios-2026/2026-10-16-4341-12dccef2.pdf"
     },
     {
       "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=159&i=publicado_110045_2025-12-31_40b8ae0996483314e8d5894679ff676b.pdf",
@@ -3618,10 +3618,9 @@
       "sha256_pdf": "f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e",
       "extrator": "geometria-colunas-v2",
       "sha256_classificador": "8e5d18199008420932d40314d571378f67321cc2cd642df9b348b6fdf3ee1753",
-      "pdf": "municipais/_fonte/_passada/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600.pdf",
       "cache_metadados": "municipais/_fonte/_passada/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
       "manifesto": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/manifesto.json",
-      "sha256_manifesto": "ef62596b98bd9c8089562a3f7eab6ad29199550855761a06d4fbb04938180179",
+      "sha256_manifesto": "e82e34dbb3e58f4773f6050c0907bbd0f54d5c40b8f5b3e09277513d2acfbd21",
       "destinos": [
         {
           "acao": "modificado",
@@ -4049,7 +4048,8 @@
         "pr_original": "leis-abertas/legislacao-rs#4",
         "mesclada_em": "2026-12-31T13:06:09Z"
       },
-      "id": "3f191ddddbaadce37e1235327b62f4f6feb95524fa6c0b31da6042a6710f3d65"
+      "id": "3f191ddddbaadce37e1235327b62f4f6feb95524fa6c0b31da6042a6710f3d65",
+      "copia_pdf": "https://archive.org/download/leis-abertas-rs-diarios-2026/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600-f12da98f.pdf"
     },
     {
       "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_121469_2026-10-16_926fbfe43e844f941586f444a825a12d.pdf",
@@ -4057,10 +4057,9 @@
       "sha256_pdf": "25e988bfd67c3b738a09b652961e8bdfa00dfe29fdd90f6c1ec4b4be0a72f887",
       "extrator": "geometria-colunas-v2",
       "sha256_classificador": "8e5d18199008420932d40314d571378f67321cc2cd642df9b348b6fdf3ee1753",
-      "pdf": "municipais/_fonte/_passada/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6.pdf",
       "cache_metadados": "municipais/_fonte/_passada/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
       "manifesto": "municipais/_indice/_reconciliacao-geometria/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6/geometria-colunas-v2/f5b7bf35ecad495fb1cfdcc6c0495e64/manifesto.json",
-      "sha256_manifesto": "6193f514e0ac57171c544fcb905a315c3933afa18d07b3834114d9616a4faf4d",
+      "sha256_manifesto": "f9423829b6ce778f6c6c34f4ccef757bbefe4d823835d4a07d56e9df4d134c47",
       "destinos": [
         {
           "acao": "modificado",
@@ -4143,7 +4142,8 @@
         "pr_original": "leis-abertas/legislacao-ro#7",
         "mesclada_em": "2026-12-31T13:06:19Z"
       },
-      "id": "de17989bb2db1240da3636149d626f56fd73e44248312cea4d2819292809f4f3"
+      "id": "de17989bb2db1240da3636149d626f56fd73e44248312cea4d2819292809f4f3",
+      "copia_pdf": "https://archive.org/download/leis-abertas-ro-diarios-2026/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6-25e988bf.pdf"
     }
   ]
 }

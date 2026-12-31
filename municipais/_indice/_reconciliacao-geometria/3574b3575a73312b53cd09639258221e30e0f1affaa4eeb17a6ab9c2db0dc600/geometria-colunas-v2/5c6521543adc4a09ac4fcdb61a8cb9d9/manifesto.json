@@ -1,0 +1,944 @@
+{
+  "estado": "aplicado",
+  "extrator": "geometria-colunas-v2",
+  "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
+  "sha256_classificador": "8e5d18199008420932d40314d571378f67321cc2cd642df9b348b6fdf3ee1753",
+  "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=159&i=publicado_110045_2025-12-31_40b8ae0996483314e8d5894679ff676b.pdf",
+  "data_circulacao": "2026-01-02",
+  "pdf": "municipais/_fonte/_passada/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600.pdf",
+  "sha256_pdf": "f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e",
+  "cache_texto": "municipais/_fonte/_passada/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600.pdf.geometria-colunas-v2.b430d0546a6b600e.txt",
+  "cache_metadados": "municipais/_fonte/_passada/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
+  "anteriores": [
+    {
+      "arquivo": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7506-2025-dd1d4030.md",
+      "sha256": "15c88d9da791bea237f0cd49823759ebfd7498d0533710ec6c50d870c44e5ecf",
+      "codigo": "DD1D4030",
+      "numero": "7506",
+      "municipio": "PELOTAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "DD1D4030",
+          "destino": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7506-2025-dd1d4030.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7507-2025-fb5f5af9.md",
+      "sha256": "145a79f73390602332bbcf56cf992be95c16b6619b6c646d5fed1bc95bc64fe6",
+      "codigo": "FB5F5AF9",
+      "numero": "7507",
+      "municipio": "PELOTAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "FB5F5AF9",
+          "destino": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7507-2025-fb5f5af9.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/pelotas/decretos/2026/decreto-006-2026-571068af.md",
+      "sha256": "a7a660f5c03cabd438b472d99b15fcf1e5ab9e35cadccdd1b30c3c6440a4c136",
+      "codigo": "571068AF",
+      "numero": "006",
+      "municipio": "PELOTAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "571068AF",
+          "destino": "municipais/RS/pelotas/decretos/2026/decreto-006-2026-571068af.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/travesseiro/decretos/2025/decreto-2426-2025-65127637.md",
+      "sha256": "711c5ee0737892ac32d831852846a533fe7ccf88002f0d8b85f61b8457403c40",
+      "codigo": "65127637",
+      "numero": "2426",
+      "municipio": "TRAVESSEIRO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "65127637",
+          "destino": "municipais/RS/travesseiro/decretos/2025/decreto-2426-2025-65127637.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/rio-grande/decretos/2025/decreto-22302-2025-ecb4c2df.md",
+      "sha256": "d09a4c83ec10ed2d6e7bc6d5e303a879d0f03f604e7da182e6344c87e46129f9",
+      "codigo": "ECB4C2DF",
+      "numero": "22302",
+      "municipio": "RIO GRANDE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "ECB4C2DF",
+          "destino": "municipais/RS/rio-grande/decretos/2025/decreto-22302-2025-ecb4c2df.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/sapucaia-do-sul/decretos/2025/decreto-5301-2025-d74c16b1.md",
+      "sha256": "dbc649fddf8dbae91dde3e7917973e4c2248897931eb979fc039342b491cf19c",
+      "codigo": "D74C16B1",
+      "numero": "5301",
+      "municipio": "SAPUCAIA DO SUL",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D74C16B1",
+          "destino": "municipais/RS/sapucaia-do-sul/decretos/2025/decreto-5301-2025-d74c16b1.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4045-2025-7349bdd6.md",
+      "sha256": "3a948a1e4f6f6e7d3c80ce4912d66d6892c037978e06eb649991816ddaa0a138",
+      "codigo": "7349BDD6",
+      "numero": "4045",
+      "municipio": "SÃO PEDRO DO SUL",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7349BDD6",
+          "destino": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4045-2025-7349bdd6.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4044-2025-37fd79e4.md",
+      "sha256": "877b8496b3d7b09aae8c89b70f50ceda3faa77cc58425715d359df2046fb7c93",
+      "codigo": "37FD79E4",
+      "numero": "4044",
+      "municipio": "SÃO PEDRO DO SUL",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "37FD79E4",
+          "destino": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4044-2025-37fd79e4.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/sao-pedro-do-sul/decretos/2025/decreto-4509-2025-e5bfc0fd.md",
+      "sha256": "9ccf5373fb379ac47abee209265ea9ef9ae7cf40bb615ee68279fb49328416cf",
+      "codigo": "E5BFC0FD",
+      "numero": "4509",
+      "municipio": "SÃO PEDRO DO SUL",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E5BFC0FD",
+          "destino": "municipais/RS/sao-pedro-do-sul/decretos/2025/decreto-4509-2025-e5bfc0fd.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4896-2025-8a7eb56c.md",
+      "sha256": "3e415003e2ad5a873ada1293d0ece8e7e2914d3fe999a2f85c99edb9df91af3c",
+      "codigo": "8A7EB56C",
+      "numero": "4896",
+      "municipio": "SANTO ÂNGELO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8A7EB56C",
+          "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4896-2025-8a7eb56c.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4897-2025-9d122686.md",
+      "sha256": "a010a9e8e8d458dfa3b31d200c613975c9dffbf3dd92cb2d2b5ceb8ad6500501",
+      "codigo": "9D122686",
+      "numero": "4897",
+      "municipio": "SANTO ÂNGELO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "9D122686",
+          "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4897-2025-9d122686.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4898-2025-d4798d38.md",
+      "sha256": "1872021f171dda92cd6bb4586cf958af8db78b94ef59a11733b2bc5ae6f661e1",
+      "codigo": "D4798D38",
+      "numero": "4898",
+      "municipio": "SANTO ÂNGELO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D4798D38",
+          "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4898-2025-d4798d38.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4895-2025-2847684d.md",
+      "sha256": "92c5ddc3425efa1e455a8c9560307ab1899f00db823f8eae90fd8bbf4c8d960b",
+      "codigo": "2847684D",
+      "numero": "4895",
+      "municipio": "SANTO ÂNGELO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "2847684D",
+          "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4895-2025-2847684d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/coronel-bicaco/decretos/2025/decreto-209-2025-6c75b300.md",
+      "sha256": "0483a377a716a511dac28d2ef07dffaa103570cec9b61145a794a63d3ccd17e4",
+      "codigo": "6C75B300",
+      "numero": "209",
+      "municipio": "CORONEL BICACO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "6C75B300",
+          "destino": "municipais/RS/coronel-bicaco/decretos/2025/decreto-209-2025-6c75b300.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/sao-valentim-do-sul/decretos/2025/decreto-72-2025-7b7ced90.md",
+      "sha256": "262b1ad74e258b82cb939bf98087aa512338c4f702a5bacc6686946fce33723f",
+      "codigo": "7B7CED90",
+      "numero": "72",
+      "municipio": "SÃO VALENTIM DO SUL",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7B7CED90",
+          "destino": "municipais/RS/sao-valentim-do-sul/decretos/2025/decreto-72-2025-7b7ced90.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5080-2025-b6a2a344.md",
+      "sha256": "d2beb85d69431b3e2f5b039158f01a1fafb634e655af56fa163ff71e88831155",
+      "codigo": "B6A2A344",
+      "numero": "5080",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B6A2A344",
+          "destino": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5080-2025-b6a2a344.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5084-2025-2879517b.md",
+      "sha256": "166e225ef0a8f1266a0cf7cebf36e67d3370588a45155c1636af549a48a4c2d0",
+      "codigo": "2879517B",
+      "numero": "5084",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "2879517B",
+          "destino": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5084-2025-2879517b.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5083-2025-8b5925f8.md",
+      "sha256": "4d833e614f9bc8ad9f9d81d03955abd24466b9549406708e28b770c3b3b1a1fd",
+      "codigo": "8B5925F8",
+      "numero": "5083",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8B5925F8",
+          "destino": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5083-2025-8b5925f8.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5085-2025-077a20ac.md",
+      "sha256": "31cf1f4307554d46c7d1aa77638f0632053c5b9b1732a995a57221a0324cf20e",
+      "codigo": "077A20AC",
+      "numero": "5085",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "077A20AC",
+          "destino": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5085-2025-077a20ac.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5081-2025-50cc1d84.md",
+      "sha256": "48f5e444e1342990fc995ddfb6d700499dd5ab15b6a93ae591ff14135c921563",
+      "codigo": "50CC1D84",
+      "numero": "5081",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "50CC1D84",
+          "destino": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5081-2025-50cc1d84.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5082-2025-69f58783.md",
+      "sha256": "4a927b05a4c3767a6866ae239344e8ca137b1f0e355adb00633390c451fa0fc1",
+      "codigo": "69F58783",
+      "numero": "5082",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "69F58783",
+          "destino": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5082-2025-69f58783.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/decretos/2025/decreto-7625-2025-977ee6cd.md",
+      "sha256": "9ee0b873df7aa9087e9b7dfe7a434cd314afd3282910132e0e261415ba8c9d70",
+      "codigo": "977EE6CD",
+      "numero": "7625",
+      "municipio": "TUPANCIRETÃ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "977EE6CD",
+          "destino": "municipais/RS/tupancireta/decretos/2025/decreto-7625-2025-977ee6cd.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/imbe/decretos/2025/decreto-4484-2025-947296fd.md",
+      "sha256": "275e9bb4c31c143d94f8774fd1188980f876715a42cf5e3c67251dca664aa75d",
+      "codigo": "947296FD",
+      "numero": "4484",
+      "municipio": "IMBÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "947296FD",
+          "destino": "municipais/RS/imbe/decretos/2025/decreto-4484-2025-947296fd.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/alecrim/decretos/2025/decreto-3454-2025-d91586f8.md",
+      "sha256": "812c8650a751d6d542cd57a528352b39d9cdfa46d28dff9f24f63db183fe38ac",
+      "codigo": "D91586F8",
+      "numero": "3454",
+      "municipio": "ALECRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D91586F8",
+          "destino": "municipais/RS/alecrim/decretos/2025/decreto-3454-2025-d91586f8.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RS/butia/decretos/2025/decreto-0344-2025-477e4651.md",
+      "sha256": "ec344040de33183e231c1c7f822fb82879c904be46f9312f1d6d932f75c6e170",
+      "codigo": "477E4651",
+      "numero": "0344",
+      "municipio": "BUTIÁ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "477E4651",
+          "destino": "municipais/RS/butia/decretos/2025/decreto-0344-2025-477e4651.md"
+        }
+      ]
+    }
+  ],
+  "novos": 25,
+  "provas_especificas_aceitas": [],
+  "referencias_parciais": [
+    {
+      "codigo": "0C6E67C2",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/0C6E67C2.json",
+      "sha256": "8bd22f2fdb318aeaeb96626a938d29fe911325793e4da1605777e3003d75d3e4",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "6B0521AF",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/6B0521AF.json",
+      "sha256": "1a41278cb75a36bf08a0ca2df270ce4b3d56d8308ae329ecf494ae5c30158e04",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "C70E597C",
+      "cobertura": "extrato; texto integral e anexos externos pendentes de verificação",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/C70E597C.json",
+      "sha256": "d3086ef31e4917387c80b1eac14a2d4129fe4b747389b47e289a9337273d8b84",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "BE8B52B9",
+      "cobertura": "extrato; texto integral e anexos externos pendentes de verificação",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/BE8B52B9.json",
+      "sha256": "77490e6f90ceb0fb682b1a6ab12aafd5e11661d2a43381c2053aac6e1e8f1596",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "A3D56D80",
+      "cobertura": "extrato; texto integral e anexos externos pendentes de verificação",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/A3D56D80.json",
+      "sha256": "f0f7cf56ea98693a5ffb97f1a549fc2a46afa278d76b5af68d051f14efaeda4f",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "CE66707B",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/CE66707B.json",
+      "sha256": "1fb5b5be5033dfe97ddfd563925e09a403f544af5368ea5bdda63357b4f05ed6",
+      "vinculos_mesma_edicao": []
+    }
+  ],
+  "atos_no_pdf": 200,
+  "nao_normativos_confirmados": [],
+  "citacoes_confirmadas": [],
+  "substituicoes": [
+    {
+      "arquivo": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7506-2025-dd1d4030.md",
+      "codigo": "DD1D4030",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -33,2 +33 @@\n-–\n-Cultura      SECULT,  poderá  adotar  as  medidas  necessárias  para  o\n+Cultura  –  SECULT,  poderá  adotar  as  medidas  necessárias  para  o",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7507-2025-fb5f5af9.md",
+      "codigo": "FB5F5AF9",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -35,2 +35 @@\n-–\n-I    disponibilizar estrutura física adequada, com estações de trabalho,\n+I – disponibilizar estrutura física adequada, com estações de trabalho,\n@@ -39,2 +38 @@\n-–\n-II      estimular  a  cooperação,  o  intercâmbio  de  experiências  e  a\n+II  –  estimular  a  cooperação,  o  intercâmbio  de  experiências  e  a\n@@ -42,2 +40 @@\n-–\n-III          promover    a    inclusão    produtiva    de    trabalhadores    e\n+III   –    promover    a    inclusão    produtiva    de    trabalhadores    e\n@@ -45,2 +42 @@\n-–incentivar\n-IV                   projetos de inovação tecnológica, social e cultural;\n+IV –incentivar projetos de inovação tecnológica, social e cultural;\n@@ -49,2 +45 @@\n-–facilitar\n-V                o acesso da população a espaços de estudo, capacitação e\n+V –facilitar o acesso da população a espaços de estudo, capacitação e",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/pelotas/decretos/2026/decreto-006-2026-571068af.md",
+      "codigo": "571068AF",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/travesseiro/decretos/2025/decreto-2426-2025-65127637.md",
+      "codigo": "65127637",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -27,2 +27 @@\n-–\n-Art.  1º     Fica  HOMOLOGADO,  o  Calendário  Escolar  da  Escola\n+Art.  1º –  Fica  HOMOLOGADO,  o  Calendário  Escolar  da  Escola",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/rio-grande/decretos/2025/decreto-22302-2025-ecb4c2df.md",
+      "codigo": "ECB4C2DF",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/sapucaia-do-sul/decretos/2025/decreto-5301-2025-d74c16b1.md",
+      "codigo": "D74C16B1",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4045-2025-7349bdd6.md",
+      "codigo": "7349BDD6",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -46,4 +46,2 @@\n-–                        –\n-Municipal n° 4.028, de 03 de Dezembro de 2025, que deixarão de estar vinculadas aos órgãos 03    Secretaria Municipal de Administração e 08\n-–\n-Secretaria Municipal de Agricultura, Desenvolvimento Econômico e Meio Ambiente, e passarão a se vincular ao órgão 10    Secretaria Municipal de\n+Municipal n° 4.028, de 03 de Dezembro de 2025, que deixarão de estar vinculadas aos órgãos 03 – Secretaria Municipal de Administração e 08 –\n+Secretaria Municipal de Agricultura, Desenvolvimento Econômico e Meio Ambiente, e passarão a se vincular ao órgão 10 – Secretaria Municipal de",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4044-2025-37fd79e4.md",
+      "codigo": "37FD79E4",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -39,2 +39 @@\n-–\n-I    promover a proteção e defesa dos interesses culturais e turísticos\n+I – promover a proteção e defesa dos interesses culturais e turísticos\n@@ -42,2 +41 @@\n-–\n-II       promover   a   valorização   dos   elementos   natureza,   tradição,\n+II  –   promover   a   valorização   dos   elementos   natureza,   tradição,\n@@ -46,2 +44 @@\n-–\n-III      estimular  a  iniciativa  privada  no  sentido  do  incremento  do\n+III  –  estimular  a  iniciativa  privada  no  sentido  do  incremento  do\n@@ -49,2 +46 @@\n-–\n-IV      promover  a  realização  de  festividades  de  cunho  artístico  e\n+IV  –  promover  a  realização  de  festividades  de  cunho  artístico  e\n@@ -53,2 +49 @@\n-–\n-V     fiscalizar hotéis, restaurantes, pousadas, campings e paradouros\n+V –  fiscalizar hotéis, restaurantes, pousadas, campings e paradouros\n@@ -56,2 +51 @@\n-–\n-VI     promover  e  fomentar  o  aproveitamento  de  recursos  naturais,\n+VI –  promover  e  fomentar  o  aproveitamento  de  recursos  naturais,\n@@ -59,2 +53 @@\n-–\n-VII      organizar  o  cadastro  de  entidades  culturais  e  turísticas  do\n+VII  –  organizar  o  cadastro  de  entidades  culturais  e  turísticas  do\n@@ -62,4 +55,2 @@\n-–\n-VIII    executar outras tarefas correlatas.\n-–\n-IX     apoiar  e  incentivar  à  produção,  difusão  e  circulação  dos  bens\n+VIII – executar outras tarefas correlatas.\n+IX –  apoiar  e  incentivar  à  produção,  difusão  e  circulação  dos  bens\n@@ -67,2 +58 @@\n-–\n-X       promover   o   acesso   ao   patrimônio   cultural   do   Município,\n+X  –   promover   o   acesso   ao   patrimônio   cultural   do   Município,\n@@ -82,2 +72 @@\n-–\n-XI      Promover  eventos  esportivos,  a  valorização  do  esporte,  e  a\n+XI  –  Promover  eventos  esportivos,  a  valorização  do  esporte,  e  a\n@@ -86,4 +75,2 @@\n-–\n-XII    Executar a política de desporto e turismo;\n-–\n-XIII    Elaborar estudos e políticas de investimentos do Município na\n+XII – Executar a política de desporto e turismo;\n+XIII – Elaborar estudos e políticas de investimentos do Município na\n@@ -92,2 +79 @@\n-–\n-XIV    Correlacionar as atividades desportivas e turísticas, salientando\n+XIV – Correlacionar as atividades desportivas e turísticas, salientando\n@@ -95,4 +81,2 @@\n-–\n-XV    Incentivar a realização de festividades populares;\n-–\n-XVI     Efetuar campanhas de divulgação, visando a conscientização\n+XV – Incentivar a realização de festividades populares;\n+XVI – Efetuar campanhas de divulgação, visando a conscientização\n@@ -100,2 +84 @@\n-–\n-XVII    Manter permanente contato com proprietários de hotéis, bares\n+XVII – Manter permanente contato com proprietários de hotéis, bares\n@@ -104,2 +87 @@\n-–\n-XVIII    Articular-se com órgãos federais e estaduais de turismo a fim\n+XVIII – Articular-se com órgãos federais e estaduais de turismo a fim\n@@ -107,2 +89 @@\n-–\n-XIX       Planejar,  coordenar  e  executar  políticas  de  fomento  ao\n+XIX  –  Planejar,  coordenar  e  executar  políticas  de  fomento  ao\n@@ -110,2 +91 @@\n-–\n-XX    Estimular o empreendedorismo, a inovação, a formalização de\n+XX – Estimular o empreendedorismo, a inovação, a formalização de\n@@ -113,2 +93 @@\n-–\n-XXI     Apoiar  e  fortalecer  o  comércio,  a  indústria,  os  serviços,  o\n+XXI –  Apoiar  e  fortalecer  o  comércio,  a  indústria,  os  serviços,  o\n@@ -116,2 +95 @@\n-–\n-XXII    Promover a atração de investimentos e a instalação de novos\n+XXII – Promover a atração de investimentos e a instalação de novos\n@@ -119,2 +97 @@\n-–\n-XXIII         Apoiar    a    qualificação    profissional,    a    capacitação\n+XXIII   –    Apoiar    a    qualificação    profissional,    a    capacitação\n@@ -122,2 +99 @@\n-–\n-XXIV    Estimular parcerias com instituições públicas e privadas para\n+XXIV – Estimular parcerias com instituições públicas e privadas para\n@@ -125,2 +101 @@\n-–\n-XXV    Promover políticas de desenvolvimento territorial sustentável,\n+XXV – Promover políticas de desenvolvimento territorial sustentável,\n@@ -128,2 +103 @@\n-–\n-XXVI      Incentivar  iniciativas  baseadas  na  criatividade,  inovação,\n+XXVI  –  Incentivar  iniciativas  baseadas  na  criatividade,  inovação,\n@@ -131,2 +105 @@\n-–\n-XXVII      Estimular  a  profissionalização  e  a  geração  de  renda  de\n+XXVII  –  Estimular  a  profissionalização  e  a  geração  de  renda  de\n@@ -135,2 +108 @@\n-–\n-XXVIII      Integrar  a  economia  criativa  às  estratégias  de  turismo,\n+XXVIII  –  Integrar  a  economia  criativa  às  estratégias  de  turismo,\n@@ -138,2 +110 @@\n-–\n-XXIX     Desenvolver programas, projetos e parcerias que articulem\n+XXIX –  Desenvolver programas, projetos e parcerias que articulem\n@@ -227,2 +198 @@\n-–\n-II,  da  Lei  Municipal  nº  314/1990,  passam  a  integrar  o  Grupo  X\n+II,  da  Lei  Municipal  nº  314/1990,  passam  a  integrar  o  Grupo  X –",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/sao-pedro-do-sul/decretos/2025/decreto-4509-2025-e5bfc0fd.md",
+      "codigo": "E5BFC0FD",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -46,4 +46,2 @@\n-–                        –\n-Municipal n° 4.028, de 03 de Dezembro de 2025, que deixarão de estar vinculadas aos órgãos 03    Secretaria Municipal de Administração e 08\n-–\n-Secretaria Municipal de Agricultura, Desenvolvimento Econômico e Meio Ambiente, e passarão a se vincular ao órgão 10    Secretaria Municipal de\n+Municipal n° 4.028, de 03 de Dezembro de 2025, que deixarão de estar vinculadas aos órgãos 03 – Secretaria Municipal de Administração e 08 –\n+Secretaria Municipal de Agricultura, Desenvolvimento Econômico e Meio Ambiente, e passarão a se vincular ao órgão 10 – Secretaria Municipal de",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4896-2025-8a7eb56c.md",
+      "codigo": "8A7EB56C",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4897-2025-9d122686.md",
+      "codigo": "9D122686",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -32,2 +32 @@\n-Ângelo “Procissão do Senhor Morto” e a “paixão,\n-Município de Santo\n+Município de Santo Ângelo “Procissão do Senhor Morto” e a “paixão,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4898-2025-d4798d38.md",
+      "codigo": "D4798D38",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -70,2 +70 @@\n-–\n-formada com Avenida Alfredo Leopoldo Fett     sul, com a Rua São\n+formada com Avenida Alfredo Leopoldo Fett – sul, com a Rua São",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4895-2025-2847684d.md",
+      "codigo": "2847684D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/coronel-bicaco/decretos/2025/decreto-209-2025-6c75b300.md",
+      "codigo": "6C75B300",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -40,2 +40 @@\n-–\n-Art. 1º    Determinar o horário de expediente do Gabinete do Prefeito,\n+Art. 1º – Determinar o horário de expediente do Gabinete do Prefeito,\n@@ -49,2 +48 @@\n-–\n-Art. 2º    Determinar o horário de expediente da Secretaria de Obras e\n+Art. 2º – Determinar o horário de expediente da Secretaria de Obras e\n@@ -55,2 +53 @@\n-–\n-Art. 3º    Determinar o horário de expediente da Secretaria de Saúde,\n+Art. 3º – Determinar o horário de expediente da Secretaria de Saúde,\n@@ -61,2 +58 @@\n-–\n-Parágrafo  Único      A  Unidade  Básica  de  Saúde  Centro  terá  seu\n+Parágrafo  Único  –  A  Unidade  Básica  de  Saúde  Centro  terá  seu\n@@ -66,2 +62 @@\n-–\n-Art. 4º    As disposições contidas neste decreto poderão ser revistas a\n+Art. 4º – As disposições contidas neste decreto poderão ser revistas a\n@@ -69,2 +64 @@\n-–\n-Art. 5º    Este Decreto entrará em vigor na data de sua publicação.\n+Art. 5º – Este Decreto entrará em vigor na data de sua publicação.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/sao-valentim-do-sul/decretos/2025/decreto-72-2025-7b7ced90.md",
+      "codigo": "7B7CED90",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2025-12-29\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5080-2025-b6a2a344.md",
+      "codigo": "B6A2A344",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -22,4 +22,2 @@\n-–             –\n-Ratifica o Termo de Convênio     Serviços     Parcela\n-–\n-Única    FPE nº 3239/2025, celebrado entre o Estado\n+Ratifica o Termo de Convênio – Serviços – Parcela\n+Única – FPE nº 3239/2025, celebrado entre o Estado\n@@ -36,2 +34 @@\n-–             –                   –\n-efeitos, o Termo de Convênio     Serviços     Parcela Única     FPE nº\n+efeitos, o Termo de Convênio – Serviços – Parcela Única – FPE nº\n@@ -43,2 +40 @@\n-–\n-Programa   RS   Qualificação         Recomeçar,   conforme   Processo\n+Programa   RS   Qualificação   –   Recomeçar,   conforme   Processo",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5084-2025-2879517b.md",
+      "codigo": "2879517B",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5083-2025-8b5925f8.md",
+      "codigo": "8B5925F8",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -27,2 +27 @@\n-–\n-Grande  do  Sul     CI/CENTRO,  para  o  exercício  de\n+Grande  do  Sul –  CI/CENTRO,  para  o  exercício  de\n@@ -37,2 +36 @@\n-–\n-Região Centro do Estado do Rio Grande do Sul    CI/CENTRO, com\n+Região Centro do Estado do Rio Grande do Sul – CI/CENTRO, com",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5085-2025-077a20ac.md",
+      "codigo": "077A20AC",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5081-2025-50cc1d84.md",
+      "codigo": "50CC1D84",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -34,2 +34 @@\n-–\n-Deficiência    FMDPD, instrumento de natureza contábil e financeira,\n+Deficiência – FMDPD, instrumento de natureza contábil e financeira,\n@@ -37,2 +36 @@\n-–\n-Deficiência    CMPD, instituído pela Lei Complementar nº 4.470, de\n+Deficiência – CMPD, instituído pela Lei Complementar nº 4.470, de\n@@ -53,2 +51 @@\n-–\n-Pessoa com Deficiência    CMPD.\n+Pessoa com Deficiência – CMPD.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5082-2025-69f58783.md",
+      "codigo": "69F58783",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/tupancireta/decretos/2025/decreto-7625-2025-977ee6cd.md",
+      "codigo": "977EE6CD",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -68,2 +68 @@\n-–\n-de Cadastramento Unificado de Fornecedores    SICAF, vinculada:\n+de Cadastramento Unificado de Fornecedores – SICAF, vinculada:",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/imbe/decretos/2025/decreto-4484-2025-947296fd.md",
+      "codigo": "947296FD",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/alecrim/decretos/2025/decreto-3454-2025-d91586f8.md",
+      "codigo": "D91586F8",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"\n@@ -24,2 +24 @@\n-–\n-EVENTO   ADVERSO   CHUVAS   INTENSAS\n+EVENTO   ADVERSO   CHUVAS   INTENSAS   –\n@@ -27,2 +26 @@\n-–\n-260/2022- MDR\n+260/2022- MDR –\n@@ -52,2 +50 @@\n-–\n-COMDEC emitiu parecer técnico favorável à decretação de Situação\n+– COMDEC emitiu parecer técnico favorável à decretação de Situação",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RS/butia/decretos/2025/decreto-0344-2025-477e4651.md",
+      "codigo": "477E4651",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2025-12-29\n@@ -13 +13 @@\n-sha256_texto_pdf: \"f3c7ea086f1c144f504bd569fd25dbd60747392af7842d976771d78a1978fdf0\"\n+sha256_texto_pdf: \"d95d30892f52bdfa79fa9c43a7bfd97a698d88135ed896424e9a34c9360b5c58\"",
+      "confirmada": true
+    }
+  ],
+  "acoes": [
+    {
+      "acao": "gravar",
+      "codigo": "477E4651",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/butia/decretos/2025/decreto-0344-2025-477e4651.md",
+      "destino": "municipais/RS/butia/decretos/2025/decreto-0344-2025-477e4651.md",
+      "sha256": "c4a004f0830b3c02bfecd62ef0d3d07b87643226a916331af0019510d30ff96c",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "BUTIÁ",
+        "titulo": "DECRETO Nº 0344/2025",
+        "tipo": "decreto",
+        "sha256_bloco": "6e4ff3f627d064b266000aa086f9e7acd35ab4ed334f04c33b324874779ae942"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D91586F8",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/alecrim/decretos/2025/decreto-3454-2025-d91586f8.md",
+      "destino": "municipais/RS/alecrim/decretos/2025/decreto-3454-2025-d91586f8.md",
+      "sha256": "7efd29ae742195ecac10a581e6d5e9f8624267a434683a1fe3de01b900b749b8",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "ALECRIM",
+        "titulo": "DECRETO Nº. 3.454, DE 31 DE DEZEMBRO DE 2025.",
+        "tipo": "decreto",
+        "sha256_bloco": "86acc4381cd4790c0172c37ad3fb64ad6b4b075e1f6a1b48c8b1aa1177c31290"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "947296FD",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/imbe/decretos/2025/decreto-4484-2025-947296fd.md",
+      "destino": "municipais/RS/imbe/decretos/2025/decreto-4484-2025-947296fd.md",
+      "sha256": "4f76320c10c0698a74c0b6849e8c39c1d06fdba3e74a40e68a246daf61de6ff6",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "IMBÉ",
+        "titulo": "DECRETO MUNICIPAL Nº 4.484, DE 29 DE DEZEMBRO DE 2025.",
+        "tipo": "decreto",
+        "sha256_bloco": "d318aa1c6b800ae6894780b5bed23133f9b4ab32490c444c8f55a8a03efab190"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8B5925F8",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5083-2025-8b5925f8.md",
+      "destino": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5083-2025-8b5925f8.md",
+      "sha256": "eab1fdbca7c84c782a5d43aef3f7ee9afb475328e8f7b88173bbc511985db5e5",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "LEI ORDINÁRIA Nº 5083 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "3f2b90b6a5c6e8876fb4b4de5f8becec7772ad824b152dd2f0d17a5984fd82eb"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "2879517B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5084-2025-2879517b.md",
+      "destino": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5084-2025-2879517b.md",
+      "sha256": "3cb9fa03ba353d976c91f29f1a1006bce7ae5a4804086a17d98e3bd3109af60e",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "LEI ORDINÁRIA Nº 5084 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "ca1a243c4f0054b75b6fc56f936fea2a6a35b899b95f4071099729d57901af38"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B6A2A344",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5080-2025-b6a2a344.md",
+      "destino": "municipais/RS/tupancireta/leis-ordinarias/2025/lei-ordinaria-5080-2025-b6a2a344.md",
+      "sha256": "34aac9d1949a951b67322dd36c1a9a2935cac3ad583c61e4c8091744ee517de4",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "LEI ORDINÁRIA Nº 5080 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "4c8868c55920ffa5fe847ff14ce00713617b067b8b503d3d31deca7a0e09970d"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "69F58783",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5082-2025-69f58783.md",
+      "destino": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5082-2025-69f58783.md",
+      "sha256": "67179d3fd2bb2a0d41006a0240415b197f284db62fc9c553cf07b050cbd0bc42",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "LEI COMPLEMENTAR Nº 5082 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei complementar",
+        "sha256_bloco": "f5eeb283f7bb1e254b8630d2c8fe92e830a19d3e0c48ef2f8044128c734745a3"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "50CC1D84",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5081-2025-50cc1d84.md",
+      "destino": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5081-2025-50cc1d84.md",
+      "sha256": "27de8b5482e44bc1da7f7d4890c1c94746885443c4b3ec63b069374de94aa737",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "LEI COMPLEMENTAR Nº 5081 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei complementar",
+        "sha256_bloco": "5de3d2afb50a7192db1f83f32860d0f96ab4508a11e58581fb2afed0b0f080d5"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "077A20AC",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5085-2025-077a20ac.md",
+      "destino": "municipais/RS/tupancireta/leis-complementares/2025/lei-complementar-5085-2025-077a20ac.md",
+      "sha256": "f28380eda996f5357bb9b83168ee6f3ac33664f9d757623db067e8e5db940676",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "LEI COMPLEMENTAR Nº 5085 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei complementar",
+        "sha256_bloco": "4c88680ef289b3964927771eb5de16c67b807b63b1b50cf36735878a9ed98bf1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "977EE6CD",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/tupancireta/decretos/2025/decreto-7625-2025-977ee6cd.md",
+      "destino": "municipais/RS/tupancireta/decretos/2025/decreto-7625-2025-977ee6cd.md",
+      "sha256": "ff4c40448f35d11312a171b7495965e4a64a6b13249b05f149d6c4887dd9408d",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TUPANCIRETÃ",
+        "titulo": "DECRETO Nº 7625 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "decreto",
+        "sha256_bloco": "3d71670b73b6909ac6992d08beeeb8bccaeb357b42a152aea025df99f0cde270"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7B7CED90",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/sao-valentim-do-sul/decretos/2025/decreto-72-2025-7b7ced90.md",
+      "destino": "municipais/RS/sao-valentim-do-sul/decretos/2025/decreto-72-2025-7b7ced90.md",
+      "sha256": "e38403cdacce1bbe358e447c89b35e13ce1916a48c1b83bac57eca9a33cafbeb",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SÃO VALENTIM DO SUL",
+        "titulo": "DECRETO MUNICIPAL Nº 72/2025, DE 29 DE DEZEMBRO",
+        "tipo": "decreto",
+        "sha256_bloco": "4993acb6f22280581eb02b27e197a6f2f4309c2b4aae49262fce4d49d88a5fbb"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "6C75B300",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/coronel-bicaco/decretos/2025/decreto-209-2025-6c75b300.md",
+      "destino": "municipais/RS/coronel-bicaco/decretos/2025/decreto-209-2025-6c75b300.md",
+      "sha256": "6f7c87d2dd1bcae71bedcc7ce9ef70e5d5e9927affcfcfc45e661e9bad6fcc08",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "CORONEL BICACO",
+        "titulo": "DECRETO Nº 209/2025, DE 03 DE DEZEMBRO DE 2025",
+        "tipo": "decreto",
+        "sha256_bloco": "98dbbdb66d29fdf0d922a2e2151d744691504a663cb84dbebea2a3c6ade5052a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "2847684D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4895-2025-2847684d.md",
+      "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4895-2025-2847684d.md",
+      "sha256": "e02701480dcce6bfb7a62764c27649df090a9fdb2f052ab7e4bbfce0b9d58e41",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SANTO ÂNGELO",
+        "titulo": "LEI Nº 4.895 DE 30 DE DEZEMBRO DE 2025.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "04e1d29d4a8110f827417307c2596414c46c7d17df285eb8f1e9fbb8beb6ff78"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D4798D38",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4898-2025-d4798d38.md",
+      "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4898-2025-d4798d38.md",
+      "sha256": "dfd6f34c83d94391be9fd47e009662c07fc89c6b23ce1c61ffefb56c445a4629",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SANTO ÂNGELO",
+        "titulo": "LEI Nº 4.898 DE 31 DE DEZEMBRO DE 2025.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "318de3cc8535dc7ece37db66109045071522b563512e3e23140ac5062e381620"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "9D122686",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4897-2025-9d122686.md",
+      "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4897-2025-9d122686.md",
+      "sha256": "3f1bf80a4d25338aaf4c332a8cf55ebdda2f312f1ac21269afaea256296b9e65",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SANTO ÂNGELO",
+        "titulo": "LEI Nº 4.897 DE 30 DE DEZEMBRO DE 2025.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "abc9be76cf7f6686b3cd9d20a56f237c8f4061507c55a378b24c10f0b95b6681"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8A7EB56C",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4896-2025-8a7eb56c.md",
+      "destino": "municipais/RS/santo-angelo/leis-ordinarias/2025/lei-ordinaria-4896-2025-8a7eb56c.md",
+      "sha256": "3380d617c4b3b7a82cfc7ef6d91eccd17ee1759252bd593842685f19974fe08e",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SANTO ÂNGELO",
+        "titulo": "LEI Nº 4.896 DE 30 DE DEZEMBRO DE 2025.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "1aed595158fc18de341150fc7308ed6446baf285b7d23cfbfafdd792fba9ed48"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "37FD79E4",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4044-2025-37fd79e4.md",
+      "destino": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4044-2025-37fd79e4.md",
+      "sha256": "2201c57ce8316fc4ab6face3e030c261201b45463f5de9c1ec08ac803fef23ce",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SÃO PEDRO DO SUL",
+        "titulo": "LEI MUNICIPAL Nº 4.044 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "ae3fb974bd9a66f9f0732cffd7625d1f102cb7f74d2f3f56e702868257364026"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7349BDD6",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4045-2025-7349bdd6.md",
+      "destino": "municipais/RS/sao-pedro-do-sul/leis-ordinarias/2025/lei-ordinaria-4045-2025-7349bdd6.md",
+      "sha256": "6c59e17c68cac6db147c29c61f9fe2d21558db5ac3daae61f9db7af33e089a7a",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SÃO PEDRO DO SUL",
+        "titulo": "LEI MUNICIPAL Nº 4.045 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "8c0047e6e64caf7dc0dccb4985630c964de103e00884ab9d37feb5d157a6777a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E5BFC0FD",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/sao-pedro-do-sul/decretos/2025/decreto-4509-2025-e5bfc0fd.md",
+      "destino": "municipais/RS/sao-pedro-do-sul/decretos/2025/decreto-4509-2025-e5bfc0fd.md",
+      "sha256": "0fcc165e14bf2f60294e065000e0ada28cdfde9d24bfac2a789c5e536cf1e68e",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SÃO PEDRO DO SUL",
+        "titulo": "DECRETO MUNICIPAL Nº 4.509 DE 31 DE DEZEMBRO DE 2025.",
+        "tipo": "decreto",
+        "sha256_bloco": "b258f73c3bae73141db10c7979c4221e57bcb90244b32309c4ae3e307c829f67"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D74C16B1",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/sapucaia-do-sul/decretos/2025/decreto-5301-2025-d74c16b1.md",
+      "destino": "municipais/RS/sapucaia-do-sul/decretos/2025/decreto-5301-2025-d74c16b1.md",
+      "sha256": "630f6f6ad4891c0f48bfdafbf847476e2e4af43577c28ff3ad09834bc0f513f8",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "SAPUCAIA DO SUL",
+        "titulo": "DECRETO Nº. 5.301, DE 23 DE DEZEMBRO DE 2025.",
+        "tipo": "decreto",
+        "sha256_bloco": "48d899ef0e1109060d430631f4aa9d1c1fd6431eaa09e6c7db4299e0b503231f"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "ECB4C2DF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/rio-grande/decretos/2025/decreto-22302-2025-ecb4c2df.md",
+      "destino": "municipais/RS/rio-grande/decretos/2025/decreto-22302-2025-ecb4c2df.md",
+      "sha256": "431530d94f58be1f5379dcc3cc53129575b2c29dac0c23083601f27960544ecd",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "RIO GRANDE",
+        "titulo": "DECRETO Nº 22.302 DE 31 DE DEZEMBRO DE 2025",
+        "tipo": "decreto",
+        "sha256_bloco": "8d2201a154d38e65653d39233dbd96c7d0eedc45c6f703deb85a6db36783e4af"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "65127637",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/travesseiro/decretos/2025/decreto-2426-2025-65127637.md",
+      "destino": "municipais/RS/travesseiro/decretos/2025/decreto-2426-2025-65127637.md",
+      "sha256": "621a32443e5dc2afcd38cb83396a133aae5e595e102694178b142f1dac996ec6",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "TRAVESSEIRO",
+        "titulo": "DECRETO Nº 2.426/2025, DE 31 DE DEZEMBRO DE 2025.",
+        "tipo": "decreto",
+        "sha256_bloco": "6180568f54c1bfb6bf52f8fa7339c8c129bd720defdac3035db0bf8218537971"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "FB5F5AF9",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7507-2025-fb5f5af9.md",
+      "destino": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7507-2025-fb5f5af9.md",
+      "sha256": "4f717bd7f8a62055b042ae72e644fde3ba8d3a7afdc0bec8910a6b9fe883e3c9",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "PELOTAS",
+        "titulo": "LEI N.º 7.507, DE 30 DE DEZEMBRO DE 2025.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "07c689ad4c1f2097651af46354141d03945a20550e7cd85925281641cf64da0d"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "DD1D4030",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7506-2025-dd1d4030.md",
+      "destino": "municipais/RS/pelotas/leis-ordinarias/2025/lei-ordinaria-7506-2025-dd1d4030.md",
+      "sha256": "2d1bfc5d15b913611dc83ae2144e864f16029c0ef1d6e13b8377a053cc1c3170",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "PELOTAS",
+        "titulo": "LEI N.º 7.506, DE 19 DE DEZEMBRO DE 2025.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "e5272e37f1ed366b7e2ed8124ba076ae170a90a912e46208b49759a82751292a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "571068AF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/RS/pelotas/decretos/2026/decreto-006-2026-571068af.md",
+      "destino": "municipais/RS/pelotas/decretos/2026/decreto-006-2026-571068af.md",
+      "sha256": "6de2b6c3552d87bb03bd2128f8bb065eef6c0a5ac1b405395336719e7edd58bd",
+      "prova_bloco": {
+        "uf": "RS",
+        "municipio": "PELOTAS",
+        "titulo": "DECRETO Nº 006/2026",
+        "tipo": "decreto",
+        "sha256_bloco": "679f2caacb5f1ec4c017ef7d0e0d472fea5acf63dec9d6a0c8fbbfa42781fb8a"
+      }
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "0C6E67C2",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/0C6E67C2.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/0C6E67C2.json",
+      "sha256": "8bd22f2fdb318aeaeb96626a938d29fe911325793e4da1605777e3003d75d3e4",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "6B0521AF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/6B0521AF.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/6B0521AF.json",
+      "sha256": "1a41278cb75a36bf08a0ca2df270ce4b3d56d8308ae329ecf494ae5c30158e04",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "C70E597C",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/C70E597C.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/C70E597C.json",
+      "sha256": "d3086ef31e4917387c80b1eac14a2d4129fe4b747389b47e289a9337273d8b84",
+      "cobertura": "extrato; texto integral e anexos externos pendentes de verificação"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "BE8B52B9",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/BE8B52B9.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/BE8B52B9.json",
+      "sha256": "77490e6f90ceb0fb682b1a6ab12aafd5e11661d2a43381c2053aac6e1e8f1596",
+      "cobertura": "extrato; texto integral e anexos externos pendentes de verificação"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "A3D56D80",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/A3D56D80.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/A3D56D80.json",
+      "sha256": "f0f7cf56ea98693a5ffb97f1a549fc2a46afa278d76b5af68d051f14efaeda4f",
+      "cobertura": "extrato; texto integral e anexos externos pendentes de verificação"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "CE66707B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/3574b3575a73312b53cd09639258221e30e0f1affaa4eeb17a6ab9c2db0dc600/geometria-colunas-v2/5c6521543adc4a09ac4fcdb61a8cb9d9/municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/CE66707B.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e/CE66707B.json",
+      "sha256": "1fb5b5be5033dfe97ddfd563925e09a403f544af5368ea5bdda63357b4f05ed6",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    }
+  ],
+  "falhas": [],
+  "preparado_em": "2026-12-31T14:26:07.505269",
+  "backup": "municipais/_referencias/reconciliacao-geometria/geometria-colunas-v2/f12da98f5d70387c969f0d48d68fe624748743844cf57f9085500a9c6d364e8e",
+  "aplicado_em": "2026-12-31T14:26:07.520177"
+}

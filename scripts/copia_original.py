@@ -89,30 +89,39 @@ class Arquivador:
 
     def _copiar(self, dados, base, nome):
         """URL da cópia, ou None se o envio falhou: a norma é gravada de qualquer jeito."""
-        esperado = (nome, str(len(dados)), hashlib.md5(dados).hexdigest())
         with self._trava:
             if self._falhas_seguidas >= FALHAS_SEGUIDAS_PARA_DESISTIR:
                 self._registrar(base, nome, "envio desligado após falhas seguidas")
                 return None
             item = base
             try:
-                for item in partes(base):
-                    arquivos = self._arquivos_de(item)
-                    if esperado in arquivos:
-                        break
-                    if len(arquivos) < ARQUIVOS_POR_ITEM:
-                        if arquivos and self._de_outra_conta(item):  # não é falha: não conta para desistir
-                            self._registrar(item, nome, "item de outra conta")
-                            return None
-                        self._cliente.enviar(dados, item, nome, {"title": item, "mediatype": "texts"})
-                        arquivos.add(esperado)
-                        break
+                item, remoto = self._procurar(dados, base, nome)
+                if not remoto:
+                    item = next(p for p in partes(base) if len(self._arquivos_de(p)) < ARQUIVOS_POR_ITEM)
+                    if self._arquivos_de(item) and self._de_outra_conta(item):  # não é falha: não conta para desistir
+                        self._registrar(item, nome, "item de outra conta")
+                        return None
+                    self._cliente.enviar(dados, item, nome, {"title": item, "mediatype": "texts"})
+                    self._arquivos_de(item).add((nome, str(len(dados)), hashlib.md5(dados).hexdigest()))
+                    remoto = nome
+                url = self._cliente.url_publica(item, remoto)
             except (ia.ErroInternetArchive, ValueError) as e:
                 self._falhas_seguidas += 1
                 self._registrar(item, nome, str(e)[:300])
                 return None
             self._falhas_seguidas = 0
-            return self._cliente.url_publica(item, nome)
+            return url
+
+    def _procurar(self, dados, base, nome):
+        """(item, nome de lá) de um arquivo com o mesmo conteúdo, com qualquer nome, ou (base, None)."""
+        conteudo = (str(len(dados)), hashlib.md5(dados).hexdigest())
+        for item in partes(base):
+            arquivos = self._arquivos_de(item)
+            iguais = sorted(n for n, tamanho, md5 in arquivos if (tamanho, md5) == conteudo)
+            if iguais:
+                return item, nome if nome in iguais else iguais[0]
+            if not arquivos:
+                return base, None
 
     def _de_outra_conta(self, item):
         """Só o dono escreve no item; sem dono informado (ingestão pendente), tenta o envio."""
@@ -176,6 +185,17 @@ def preservar(anteriores, dados):
             copia = valores.get("arquivo_copia")
             return [("arquivo_sha256", sha), ("arquivo_bytes", len(dados))] + ([("arquivo_copia", copia)] if copia else [])
     return []
+
+
+def url_da_copia(dados, normas, uf, ano, nome):
+    """URL da cópia do PDF de uma edição: a que uma das normas já cita, sem rede, ou a do envio; senão, None."""
+    citadas = (dict(preservar([texto], dados)).get("arquivo_copia") for texto in normas)
+    url = next(filter(None, citadas), None)
+    if not url and uf:
+        url = dict(campos(dados, uf, "diarios", ano, nome)).get("arquivo_copia")
+    if not url:
+        print(f"[aviso] sem cópia do PDF no Internet Archive: {nome}", file=sys.stderr, flush=True)
+    return url
 
 
 def campos(dados, esfera, pasta, ano, nome):

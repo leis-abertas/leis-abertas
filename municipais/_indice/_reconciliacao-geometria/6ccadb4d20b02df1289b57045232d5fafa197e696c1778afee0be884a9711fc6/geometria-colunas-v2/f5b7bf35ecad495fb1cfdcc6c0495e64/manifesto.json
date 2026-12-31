@@ -1,0 +1,193 @@
+{
+  "estado": "aplicado",
+  "extrator": "geometria-colunas-v2",
+  "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
+  "sha256_classificador": "8e5d18199008420932d40314d571378f67321cc2cd642df9b348b6fdf3ee1753",
+  "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_121469_2026-10-16_926fbfe43e844f941586f444a825a12d.pdf",
+  "data_circulacao": "2026-10-16",
+  "pdf": "municipais/_fonte/_passada/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6.pdf",
+  "sha256_pdf": "25e988bfd67c3b738a09b652961e8bdfa00dfe29fdd90f6c1ec4b4be0a72f887",
+  "cache_texto": "municipais/_fonte/_passada/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6.pdf.geometria-colunas-v2.b430d0546a6b600e.txt",
+  "cache_metadados": "municipais/_fonte/_passada/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
+  "anteriores": [
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18277-2026-0008021f.md",
+      "sha256": "ddb9493dea5cfa45eaf6845b964ef22990db1e5bca8537501a3aee9f99ff1f5b",
+      "codigo": "0008021F",
+      "numero": "18277",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "0008021F",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18277-2026-0008021f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22550-2026-38611349.md",
+      "sha256": "190207d833145d774ec1cfff8b55d4252af584c8ed3ba9ec1c53668bf167e77c",
+      "codigo": "38611349",
+      "numero": "22550",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "38611349",
+          "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22550-2026-38611349.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3286-2026-78bb88f6.md",
+      "sha256": "bd749251de2ab9c206bbf19eb95ff0284d998ad27eccaccfdc46481f928c4f73",
+      "codigo": "78BB88F6",
+      "numero": "3286",
+      "municipio": "NOVA UNIÃO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "78BB88F6",
+          "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3286-2026-78bb88f6.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3284-2026-8e3756d8.md",
+      "sha256": "4bc64075b71e70fdfbf2738840ca154c93f3c604772593d422c28307ccb10612",
+      "codigo": "8E3756D8",
+      "numero": "3284",
+      "municipio": "NOVA UNIÃO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8E3756D8",
+          "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3284-2026-8e3756d8.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3285-2026-82c52beb.md",
+      "sha256": "ce9f50741bda3b5d2705b7430456aef49c88f4b43d5c1cd8ac7aa670d039ac05",
+      "codigo": "82C52BEB",
+      "numero": "3285",
+      "municipio": "NOVA UNIÃO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "82C52BEB",
+          "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3285-2026-82c52beb.md"
+        }
+      ]
+    }
+  ],
+  "novos": 5,
+  "provas_especificas_aceitas": [],
+  "referencias_parciais": [],
+  "atos_no_pdf": 9,
+  "nao_normativos_confirmados": [],
+  "citacoes_confirmadas": [],
+  "substituicoes": [
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18277-2026-0008021f.md",
+      "codigo": "0008021F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-16\n@@ -13 +13 @@\n-sha256_texto_pdf: \"d7026b634498a0969228e8024b75fb69da1e5767e471d660ae69f0a8c36941c5\"\n+sha256_texto_pdf: \"1dd028423a236e6d6a9988662133b405289ddf8162efa1a0a96fad34511c9563\"\n@@ -24,2 +24 @@\n-–\n-Infraestrutura de Transporte e Habitação     FMITHA\n+Infraestrutura de Transporte e Habitação – FMITHA\n@@ -28,2 +27 @@\n-–\n-Transporte  e  Habitação      FMITHA,  no  âmbito  do\n+Transporte  e  Habitação  –  FMITHA,  no  âmbito  do\n@@ -37,2 +35 @@\n-–\n-Habitação        FMITHA,   no   âmbito   do   Município   de   Guajará-\n+Habitação  –   FMITHA,   no   âmbito   do   Município   de   Guajará-\n@@ -44,2 +41 @@\n-–\n-Habitação      FMITHA,  no  âmbito  da  relação  institucional  com  o\n+Habitação  –  FMITHA,  no  âmbito  da  relação  institucional  com  o\n@@ -47,2 +43 @@\n-–\n-Rondônia    DER/RO;\n+Rondônia – DER/RO;\n@@ -61,2 +56 @@\n-–\n-I        atuar   como   interlocutor   técnico   do   Município   junto   ao\n+I   –   atuar   como   interlocutor   técnico   do   Município   junto   ao\n@@ -64,2 +58 @@\n-–\n-Rondônia      DER/RO,  relativamente  às  demandas,  informações  e\n+Rondônia  –  DER/RO,  relativamente  às  demandas,  informações  e\n@@ -67,2 +60 @@\n-–\n-II     realizar e manter atualizada a alimentação do sistema eletrônico\n+II – realizar e manter atualizada a alimentação do sistema eletrônico\n@@ -72,2 +64 @@\n-–\n-III      acompanhar  os  prazos,  as  pendências  e  as  solicitações  de\n+III  –  acompanhar  os  prazos,  as  pendências  e  as  solicitações  de\n@@ -77,2 +68 @@\n-–\n-IV     comunicar  à  autoridade  competente  eventuais  inconsistências,\n+IV –  comunicar  à  autoridade  competente  eventuais  inconsistências,\n@@ -81,2 +71 @@\n-–\n-V    a presente nomeação não enseja em\n+V – a presente nomeação não enseja em",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22550-2026-38611349.md",
+      "codigo": "38611349",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"d7026b634498a0969228e8024b75fb69da1e5767e471d660ae69f0a8c36941c5\"\n+sha256_texto_pdf: \"1dd028423a236e6d6a9988662133b405289ddf8162efa1a0a96fad34511c9563\"\n@@ -42,2 +42 @@\n-–\n-Municipal  de  Saúde     SEMUSA  e  a  Associação  Tristão  da  Cunha,\n+Municipal  de  Saúde –  SEMUSA  e  a  Associação  Tristão  da  Cunha,\n@@ -52,2 +51 @@\n-–\n-I    Representante daSecretaria Municipal de Saúde (SEMUSA):\n+I – Representante daSecretaria Municipal de Saúde (SEMUSA):\n@@ -55,2 +53 @@\n-–\n-II        Representantes   profissionais   de   notória   especialização   e\n+II   –   Representantes   profissionais   de   notória   especialização   e\n@@ -61,2 +58 @@\n-–\n-III    Representantes do Conselho Municipal de Saúde (CMS):\n+III – Representantes do Conselho Municipal de Saúde (CMS):\n@@ -65,2 +61 @@\n-–\n-IV      Representante  da  Promoção  Social  da  Câmara  Municipal  de\n+IV  –  Representante  da  Promoção  Social  da  Câmara  Municipal  de",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3286-2026-78bb88f6.md",
+      "codigo": "78BB88F6",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"d7026b634498a0969228e8024b75fb69da1e5767e471d660ae69f0a8c36941c5\"\n+sha256_texto_pdf: \"1dd028423a236e6d6a9988662133b405289ddf8162efa1a0a96fad34511c9563\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3284-2026-8e3756d8.md",
+      "codigo": "8E3756D8",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"d7026b634498a0969228e8024b75fb69da1e5767e471d660ae69f0a8c36941c5\"\n+sha256_texto_pdf: \"1dd028423a236e6d6a9988662133b405289ddf8162efa1a0a96fad34511c9563\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3285-2026-82c52beb.md",
+      "codigo": "82C52BEB",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"d7026b634498a0969228e8024b75fb69da1e5767e471d660ae69f0a8c36941c5\"\n+sha256_texto_pdf: \"1dd028423a236e6d6a9988662133b405289ddf8162efa1a0a96fad34511c9563\"",
+      "confirmada": true
+    }
+  ],
+  "acoes": [
+    {
+      "acao": "gravar",
+      "codigo": "82C52BEB",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6/geometria-colunas-v2/f5b7bf35ecad495fb1cfdcc6c0495e64/municipais/RO/nova-uniao/decretos/2026/decreto-3285-2026-82c52beb.md",
+      "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3285-2026-82c52beb.md",
+      "sha256": "70cacd993d23ebff816649cd760a8a17dcf64eab3d542c04bb263cb9cf977938",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA UNIÃO",
+        "titulo": "DECRETO Nº 3.285 DE 16 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "b51c35ea7a7ebd22dc63eb351b803b9c83b47474d56db1316028d7efa122fab7"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8E3756D8",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6/geometria-colunas-v2/f5b7bf35ecad495fb1cfdcc6c0495e64/municipais/RO/nova-uniao/decretos/2026/decreto-3284-2026-8e3756d8.md",
+      "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3284-2026-8e3756d8.md",
+      "sha256": "a667e17d1e3d4f351343beba6ae4e0de8698d4c258cc965ed107804cde802588",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA UNIÃO",
+        "titulo": "DECRETO Nº 3.284 DE 16 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "14302ff5ce9ec28ce29150ea8eb6a7da4f41c88f79b0f5bcc587d98eeda5c7e8"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "78BB88F6",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6/geometria-colunas-v2/f5b7bf35ecad495fb1cfdcc6c0495e64/municipais/RO/nova-uniao/decretos/2026/decreto-3286-2026-78bb88f6.md",
+      "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3286-2026-78bb88f6.md",
+      "sha256": "1f33a790dd9fabe20f1c7df49ee731029ba3ea2400a64792ba102927eb430a77",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA UNIÃO",
+        "titulo": "DECRETO Nº 3.286 DE 16 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "0168bc081778160c4e0266054bf35284182c852182f43e4579ae026ceab79379"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "38611349",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6/geometria-colunas-v2/f5b7bf35ecad495fb1cfdcc6c0495e64/municipais/RO/porto-velho/decretos/2026/decreto-22550-2026-38611349.md",
+      "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22550-2026-38611349.md",
+      "sha256": "7c5a7635c4ee5e2725f323a4aaf90eb47ab0538784228440a61170530f01cb7f",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "DECRETO Nº 22.550, DE 16 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "c8502ec721a1b922527245e913cad1f49ac136b716de3dd8b821ad9495ab1a64"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "0008021F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/6ccadb4d20b02df1289b57045232d5fafa197e696c1778afee0be884a9711fc6/geometria-colunas-v2/f5b7bf35ecad495fb1cfdcc6c0495e64/municipais/RO/guajara-mirim/decretos/2026/decreto-18277-2026-0008021f.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18277-2026-0008021f.md",
+      "sha256": "cf116f71738d3280f3946bea3039fe02b07f6bfe1d530d0724952c9696ac7539",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO N. º 18.277/GAB-PREF/2026 GUAJARÁ-MIRIM",
+        "tipo": "decreto",
+        "sha256_bloco": "1259dcadb7f878009b13b8cbfb7485be7774f7f15a5f614b6f8691d06f595643"
+      }
+    }
+  ],
+  "falhas": [],
+  "preparado_em": "2026-12-31T14:26:07.865714",
+  "backup": "municipais/_referencias/reconciliacao-geometria/geometria-colunas-v2/25e988bfd67c3b738a09b652961e8bdfa00dfe29fdd90f6c1ec4b4be0a72f887",
+  "aplicado_em": "2026-12-31T14:26:07.868949"
+}

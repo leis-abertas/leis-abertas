@@ -38,6 +38,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import Limitador, yaml_str  # noqa: E402
+import pastas  # noqa: E402
 import copia_federal
 import copia_original
 import ritmo
@@ -203,6 +204,18 @@ def texto_do_pdf(caminho):
         os.unlink(saida)
 
 
+def caminho_do_precedente(tribunal, pasta, prefixo, numero, tipo):
+    nome = f"{prefixo}-{numero}.md"
+    if tribunal == "TNU":
+        return os.path.join(RAIZ, "tnu", pasta, nome)
+    if tribunal != "STF":
+        return os.path.join(RAIZ, "outros-tribunais", tribunal.lower(), nome)
+    serie = f"jurisprudencia/stf/{pasta}"
+    if serie == pastas.STF:
+        serie = pastas.pasta(serie, numero=numero, tipo=tipo)
+    return os.path.join(RAIZ, serie.removeprefix("jurisprudencia/"), nome)
+
+
 def bnp_stf(limite, refazer=False, tribunal="STF", atualizar_indice=False):
     tribunal = tribunal.upper()
     """Precedentes STF do Banco Nacional de Precedentes do CNJ, com paginação e JSON original."""
@@ -275,9 +288,7 @@ def bnp_stf(limite, refazer=False, tribunal="STF", atualizar_indice=False):
                     if not numero.isdigit():
                         raise RuntimeError("BNP sem número válido")
                     prefixo = "sumula-vinculante" if tipo == "SV" else ("tema" if tipo == "RG" else ("sumula" if tipo == "SUM" else tipo.lower()))
-                    destino = os.path.join(RAIZ, "stf", pasta, f"{prefixo}-{numero}.md") if tribunal == "STF" else (
-                        os.path.join(RAIZ, "tnu", pasta, f"{prefixo}-{numero}.md") if tribunal == "TNU" else
-                        os.path.join(RAIZ, "outros-tribunais", tribunal.lower(), f"{prefixo}-{numero}.md"))
+                    destino = caminho_do_precedente(tribunal, pasta, prefixo, numero, tipo)
                     versoes_anteriores = []
                     if os.path.exists(destino):
                         with open(destino, encoding="utf-8") as f:

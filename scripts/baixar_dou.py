@@ -42,6 +42,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
+import pastas  # noqa: E402
 import copia_federal
 import copia_original
 import ritmo
@@ -282,9 +283,12 @@ def tipo_de(ato):
     return TIPOS_NORMATIVOS.get((ato.get("artType") or "").strip().lower())
 
 
-def caminho_do_ato(ato, orgao, pasta, ano):
+def caminho_do_ato(ato, orgao, pasta, data):
+    """`.md` do ato; `data` é a da publicação no DOU."""
     slug = slugify(ato["urlTitle"])
-    antigo = os.path.join(RAIZ, orgao, pasta, ano, slug[:120] + ".md")
+    relativa = pastas.pasta(f"reguladores/{orgao}/{pasta}", data.year, data=data.isoformat())
+    destino = os.path.join(RAIZ, relativa.removeprefix("reguladores/"))
+    antigo = os.path.join(destino, slug[:120] + ".md")
     if len(slug) <= 120:
         return antigo
     # As URLs terminam no identificador do DOU; truncar esse trecho fundia atos distintos.
@@ -294,7 +298,7 @@ def caminho_do_ato(ato, orgao, pasta, ano):
                 return antigo
     identificador = re.search(r"-(\d+)$", slug)
     sufixo = identificador.group(1) if identificador else hashlib.sha256(slug.encode()).hexdigest()[:16]
-    return os.path.join(RAIZ, orgao, pasta, ano, slug[:100] + "-" + sufixo + ".md")
+    return os.path.join(destino, slug[:100] + "-" + sufixo + ".md")
 
 
 NUMERO = re.compile(r"n[ºo°]\s*([\d.]+)", re.I)
@@ -334,7 +338,7 @@ def processar(ato, data, limite, orgaos_alvo):
 
     pasta, tipo_nome = CANONICO[tipo_chave]
     ano = data.strftime("%Y")
-    md = caminho_do_ato(ato, orgao, pasta, ano)
+    md = caminho_do_ato(ato, orgao, pasta, data)
     slug = os.path.basename(md)[:-3]
     if os.path.exists(md):
         return "pulado", None

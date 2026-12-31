@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import AVISO_OCR, RAIZ_ESTADUAIS, decodificar, html_para_md  # noqa: E402
 from html2md import convert  # noqa: E402
+from pastas import pasta_da_norma  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 # cabeçalhos institucionais removidos por estado (os mesmos dos raspadores)
@@ -55,6 +56,11 @@ def reconverter_arquivo(md_path, fonte_path, uf):
     return False
 
 
+def caminho_do_md(base, uf, pasta_do_fonte, slug):
+    """O `.md` cujo original é `_fonte/<pasta_do_fonte>/<slug>.html.gz`."""
+    return os.path.join(base, pasta_da_norma(uf, pasta_do_fonte, slug), slug + ".md")
+
+
 def bases(alvos):
     if not alvos or "federal" in alvos:
         yield "federal", os.path.join(RAIZ, "federal")
@@ -73,7 +79,7 @@ def main():
                 if not arq.endswith(".html.gz"):
                     continue
                 fonte = os.path.join(dirpath, arq)
-                md = os.path.join(base, os.path.relpath(dirpath, fonte_raiz), arq[: -len(".html.gz")] + ".md")
+                md = caminho_do_md(base, uf, os.path.relpath(dirpath, fonte_raiz), arq[: -len(".html.gz")])
                 if not os.path.exists(md):
                     continue
                 vistos += 1

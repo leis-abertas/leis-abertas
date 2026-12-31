@@ -21,6 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pastas  # noqa: E402
 from datas import data_do_texto  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -96,7 +97,8 @@ def caminho_fonte(md):
     if len(partes) < 5 or partes[0] != "estaduais":
         return None
     uf, resto = partes[1], partes[2:]
-    base = os.path.join(RAIZ, "estaduais", uf, "_fonte", *resto)
+    base = os.path.join(RAIZ, "estaduais", uf, "_fonte",
+                        pastas.pasta_do_original("/".join(resto[:-1])), resto[-1])
     raiz_sem_ext = os.path.splitext(base)[0]
     for ext in (".html.gz", ".pdf.gz", ".gz"):
         if os.path.exists(raiz_sem_ext + ext):
@@ -110,16 +112,33 @@ def caminho_fonte(md):
     return None
 
 
+def campos_do_cabecalho(texto):
+    cab = texto.split("---\n", 2)[1]
+    return {chave: valor.strip().strip('"') for chave, valor in re.findall(r"^(\w+):(.*)$", cab, re.M)}
+
+
+def caminho_corrigido(rel, ano, campos):
+    """Para onde vai o `.md` depois que a data é corrigida para o ano `ano`."""
+    nome = os.path.basename(rel)
+    serie = pastas.serie_de(rel)
+    if serie is None:
+        return os.path.join(os.path.dirname(os.path.dirname(rel)), ano, nome)
+    campo = pastas.POR_MES.get(serie)
+    relativa = pastas.pasta(serie, ano, data=campos.get(campo, ""), numero=campos.get("numero", ""),
+                            tipo=campos.get("tipo", ""))
+    return f"{relativa}/{nome}"
+
+
 def mover_fonte(md_antigo, md_novo):
     """Move o original guardado junto com o .md, para o reconverter continuar achando."""
     origem = caminho_fonte(md_antigo)
     if not origem:
         return
-    destino = caminho_fonte(md_novo) or os.path.join(
-        os.path.dirname(origem).replace(
-            os.sep + os.path.basename(os.path.dirname(origem)),
-            os.sep + os.path.basename(os.path.dirname(md_novo))),
-        os.path.basename(origem))
+    destino = caminho_fonte(md_novo)
+    if not destino:
+        uf, *resto = os.path.relpath(os.path.dirname(md_novo), os.path.join(RAIZ, "estaduais")).split(os.sep)
+        destino = os.path.join(RAIZ, "estaduais", uf, "_fonte",
+                               pastas.pasta_do_original("/".join(resto)), os.path.basename(origem))
     if os.path.abspath(origem) == os.path.abspath(destino):
         return
     os.makedirs(os.path.dirname(destino), exist_ok=True)
@@ -156,7 +175,7 @@ def main(aplicar):
                 if plausivel(achada):
                     nova, razao = achada, "campo titulo"
             if not nova:
-                pasta = os.path.basename(dp)
+                pasta = pastas.ano_da_pasta(rel)
                 if ano_ok(pasta) and plausivel(f"{pasta}-{velha[5:]}"):
                     nova = f"{pasta}-{velha[5:]}"
                     razao = "ano da pasta + dia/mês originais"
@@ -184,7 +203,7 @@ def main(aplicar):
                 novo_texto = re.sub(r'^data: ?"?\d{4}-\d{2}-\d{2}"?$', f"data: {nova}", texto,
                                     count=1, flags=re.M)
                 ano = nova[:4]
-            destino = os.path.join(RAIZ, os.path.dirname(os.path.dirname(rel)), ano, f)
+            destino = os.path.join(RAIZ, caminho_corrigido(rel, ano, campos_do_cabecalho(novo_texto)))
             os.makedirs(os.path.dirname(destino), exist_ok=True)
             if os.path.exists(destino) and destino != p:
                 print(f"      COLISÃO, só o campo foi corrigido: {destino}")

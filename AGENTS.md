@@ -66,6 +66,7 @@ mkdir -p scripts/bin && swiftc -O scripts/ocr.swift -o scripts/bin/ocr
 
 **Fluxo:** um coletor baixa o original, `comum.py` e `html2md.py` o convertem, e o resultado é um `.md` com cabeçalho YAML na pasta da esfera. O original comprimido vai para `_fonte/`, o que permite refazer a conversão com `reconverter.py` sem baixar de novo.
 
+- **`scripts/pastas.py` é a única fonte das pastas divididas por mês, classe ou faixa** (as séries de `SERIES`); o resto é `<tipo>/<ano>/`. `dividir_pastas.py --aplicar` move o que estiver fora do lugar: rode-o depois de `normalizar.py --aplicar`, e antes de coletar num clone de legislação ainda na estrutura antiga, ou o coletor baixa tudo de novo.
 - **`scripts/repositorios.py` é a única fonte da tabela de links.** Um `os.walk` que parta de uma pasta acima deles precisa de `followlinks=True`, e o `rg`, de `--follow --no-ignore`.
 - **Todo coletor estende `Coletor`** (`scripts/coletor.py`): declara os `destinos` e implementa `coletar`; `rodar()` confere os links antes. Coletor novo entra na lista de `scripts/test_coletores_exigem_links.py`, que falha se faltar.
 - **`scripts/plano.py` é a única fonte de verdade do escopo.** Cada `Item` liga um tipo de norma a uma pasta, uma meta e uma fonte. `progresso.py` mede o acervo contra ele e acusa pastas que nenhum item cobre. Um tipo de norma novo entra primeiro ali. Mudar uma `meta` exige evidência do índice oficial; não a reduza ao volume coletado.

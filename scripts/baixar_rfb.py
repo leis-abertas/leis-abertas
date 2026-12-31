@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 
 from comum import AVISO_OCR, AVISO_OCR_IMAGEM, OCR_BIN, Rede, yaml_str, texto_pdf_para_md
+import pastas  # noqa: E402
 import copia_federal
 import copia_original
 import ritmo
@@ -276,6 +277,8 @@ def equivalentes():
     DOU.clear()
     METAS.clear()
     for path in RAIZ.rglob("*.md"):
+        if path.name == "README.md":
+            continue
         meta, corpo = metadados_md(path.read_text())
         if not meta:
             continue
@@ -417,11 +420,30 @@ def auditar_vigencia():
     return resumo
 
 
+def data_iso(data):
+    """O índice usa DD/MM/AAAA; o JSON do texto, AAAA-MM-DD."""
+    partes = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", data)
+    return f"{partes[3]}-{partes[2]}-{partes[1]}" if partes else data
+
+
+def caminho_do_texto(item):
+    """`.md` de um ato do Sijut; `item` precisa trazer `dataAto`, vazio se a fonte não informa."""
+    relativa = pastas.pasta("reguladores/rfb", item.get("anoAto") or "sem-ano",
+                            data=data_iso(item["dataAto"] or ""))
+    return RAIZ / relativa.removeprefix("reguladores/rfb/") / f"rfb-sijut-{int(item['idAto'])}.md"
+
+
+def conferir_mes(item, doc, path):
+    """A pasta vem do índice e o cabeçalho, do texto: uma divergência deixaria a norma fora da regra."""
+    do_texto = {**item, "dataAto": doc["epigrafe"].get("dataAto")}
+    if caminho_do_texto(do_texto) != path:
+        raise ValueError("data do índice e data do texto levam a pastas diferentes")
+
+
 def processar(rede, item):
     ident = int(item["idAto"])
-    data = item.get("dataAto", "")
     ano = str(item.get("anoAto") or "sem-ano")
-    path = RAIZ / ano / f"rfb-sijut-{ident}.md"
+    path = caminho_do_texto(item)
     if path.exists():
         return "skip"
     pendencia = RAIZ / "_indice/sijut/pendencias-estrutura" / f"{ident}.json"
@@ -443,6 +465,7 @@ def processar(rede, item):
     doc = doc_pendente if doc_pendente is not None else obter(rede, url)
     if doc.get("idAto") != ident:
         raise ValueError("identificador do texto difere do índice")
+    conferir_mes(item, doc, path)
     if doc_pendente is not None:
         class Offline:
             def get(self, *args, **kwargs):
@@ -523,12 +546,14 @@ def auditar_equivalencias():
                 rejeitado = pasta.parent / "equivalencias_rejeitadas" / path.name
                 salvar(rejeitado, path.read_bytes())
                 path.unlink()
-                resultado = processar(offline, {"idAto": doc["idAto"], "anoAto": doc["epigrafe"]["dataAto"][:4]})
+                item = {"idAto": doc["idAto"], "anoAto": doc["epigrafe"]["dataAto"][:4],
+                        "dataAto": doc["epigrafe"]["dataAto"]}
+                resultado = processar(offline, item)
                 if resultado not in ("ok", "skip"):
                     raise ValueError("reparo não criou texto próprio: " + resultado)
                 estado = "recuperadas"
                 registro["motivo"] = "identidade oficial ou corpo não comprovam equivalência anterior"
-                registro["arquivo_recuperado"] = str(Path(doc["epigrafe"]["dataAto"][:4]) / f"rfb-sijut-{doc['idAto']}.md")
+                registro["arquivo_recuperado"] = str(caminho_do_texto(item).relative_to(RAIZ))
             contagem[estado] += 1
             registro["decisao"] = estado
         except Exception as exc:

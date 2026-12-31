@@ -1,7 +1,9 @@
 """Prepara/reconcilia uma edição pelo PDF geométrico; não consulta rede nem Git.
 
 Por padrão grava somente candidatos e manifesto. --aplicar preserva cada versão anterior
-por hash antes de substituir/remover documentos da mesma fonte/edição.
+por hash antes de substituir/remover documentos da mesma fonte/edição. Norma publicada que
+mudaria de caminho ou de conteúdo, além das impressões e do baixado_em, só é substituída com
+--confirmar-substituicao CODIGO; enquanto faltar uma confirmação, nada da edição é gravado.
 """
 import argparse
 import fcntl
@@ -19,6 +21,7 @@ import baixar_municipal as municipal
 import copia_original
 from auditar_municipal import metadados
 from classificador_municipal import CLASSIFICADOR_SHA, PENDENTE, classificar, numero_da_epigrafe
+from comparar_normas_municipais import linhas_diferentes, sem_impressoes
 from comum import yaml_str
 from extrair_diario_municipal import VERSAO, SHA_EXTRATOR, caminhos_cache
 
@@ -100,7 +103,37 @@ def registrar_ledger(raiz,dados,manifesto):
     return ledger
 
 
-def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=(),revisao=None,citacoes_confirmadas=()):
+def diferenca_da_publicada(arquivo,publicada,destino,gerada):
+    """Caminho novo e/ou linhas diferentes; vazio se só as impressões mudam."""
+    partes=[] if destino==arquivo else ["caminho novo: "+destino]
+    antes,depois=sem_impressoes(publicada),sem_impressoes(gerada)
+    if antes!=depois:
+        partes.append(linhas_diferentes(antes,depois))
+    return "\n".join(partes)
+
+
+def avaliar_substituicoes(publicadas,candidatos,confirmados):
+    """publicadas: (arquivo, código, bytes); candidatos: {código: (destino, bytes)}. Devolve (substituições, falhas)."""
+    substituicoes=[]
+    falhas=[]
+    for arquivo,codigo,conteudo in publicadas:
+        if codigo not in candidatos:
+            continue
+        detalhe=diferenca_da_publicada(arquivo,conteudo,*candidatos[codigo])
+        if not detalhe:
+            continue
+        confirmada=codigo in confirmados
+        substituicoes.append({"arquivo":arquivo,"codigo":codigo,"detalhe":detalhe,"confirmada":confirmada})
+        if not confirmada:
+            falhas.append({"arquivo":arquivo,"codigo":codigo,
+                           "erro":"substituição de norma publicada exige --confirmar-substituicao"})
+    for codigo in sorted(set(confirmados)-{s["codigo"] for s in substituicoes}):
+        falhas.append({"codigo":codigo,"erro":"confirmação de substituição sem diferença; retire a opção desse código"})
+    return substituicoes,falhas
+
+
+def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=(),revisao=None,citacoes_confirmadas=(),
+             substituicoes_confirmadas=()):
     data=dt.date.fromisoformat(data)
     if data>dt.date.today():
         raise RuntimeError("data de circulação futura")
@@ -219,9 +252,12 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
                       "candidato":str(candidato),"destino":str(candidato.relative_to(trabalho)),
                       "sha256":referencia["sha256"],"cobertura":referencia["cobertura"]})
     antigos=[]
+    publicadas=[]
     for p in anteriores:
-        meta=metadados(p.read_text());codigo=meta.get("codigo_identificador")
-        registro={"arquivo":str(p.relative_to(raiz)),"sha256":digest(p),"codigo":codigo,
+        conteudo=p.read_bytes()
+        meta=metadados(conteudo.decode("utf-8"));codigo=meta.get("codigo_identificador")
+        publicadas.append((str(p.relative_to(raiz)),codigo,conteudo))
+        registro={"arquivo":str(p.relative_to(raiz)),"sha256":hashlib.sha256(conteudo).hexdigest(),"codigo":codigo,
                   "numero":meta.get("numero"),"municipio":meta.get("municipio"),
                   "candidatos_mesmo_tipo_numero":[
                       {"codigo":c,"destino":str(n.relative_to(trabalho))}
@@ -233,20 +269,21 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
             acoes.append({"acao":"retirar_caminho_anterior","arquivo":str(p.relative_to(raiz)),"codigo":codigo,
                           "motivo":"nova rota/título/código confirmado" if codigo in novos else "código sem candidato integral; classificação exige revisão",
                           "prova_bloco":blocos.get(codigo)})
+    candidatos={c:(str(p.relative_to(trabalho)),p.read_bytes()) for c,p in novos.items()}
+    substituicoes,pendencias=avaliar_substituicoes(publicadas,candidatos,substituicoes_confirmadas)
+    falhas+=pendencias
     tx,mt=caminhos_cache(pdf)
     dados={"estado":"preparado" if not falhas else "requer_revisao","extrator":VERSAO,"sha256_extrator":SHA_EXTRATOR,
            "sha256_classificador":CLASSIFICADOR_SHA,
            "fonte":fonte,"data_circulacao":str(data),"pdf":str(pdf),"sha256_pdf":digest(pdf),
            "cache_texto":str(tx),"cache_metadados":str(mt),"anteriores":antigos,"novos":len(novos),
-           "provas_especificas_aceitas":provas_aceitas,"referencias_parciais":referencias,"atos_no_pdf":len(blocos),"nao_normativos_confirmados":list(nao_normativos_confirmados),"citacoes_confirmadas":list(citacoes_confirmadas),"acoes":acoes,"falhas":falhas,"preparado_em":dt.datetime.now().isoformat()}
+           "provas_especificas_aceitas":provas_aceitas,"referencias_parciais":referencias,"atos_no_pdf":len(blocos),"nao_normativos_confirmados":list(nao_normativos_confirmados),"citacoes_confirmadas":list(citacoes_confirmadas),"substituicoes":substituicoes,"acoes":acoes,"falhas":falhas,"preparado_em":dt.datetime.now().isoformat()}
     if revisao:
         revisao_destino=trabalho/"revisao-independente.json"
         shutil.copyfile(revisao,revisao_destino)
         dados["revisao_independente"]={"arquivo":str(revisao_destino),"sha256":digest(revisao_destino)}
     salvar(manifesto,dados)
-    if aplicar:
-        if falhas:
-            raise RuntimeError("reconciliação não aplicada; manifesto contém falhas: "+str(manifesto))
+    if aplicar and not falhas:
         backup=raiz/"municipais/_referencias/reconciliacao-geometria"/VERSAO/dados["sha256_pdf"]
         for registro in antigos:
             origem=raiz/registro["arquivo"]
@@ -278,6 +315,13 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
     return dados,manifesto
 
 
+def relatar_substituicoes(substituicoes):
+    for s in substituicoes:
+        situacao="confirmada" if s["confirmada"] else "exige confirmação"
+        print(f"substituição ({situacao}): {s['arquivo']} | codigo_identificador {s['codigo']}")
+        print(s["detalhe"])
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pdf",type=Path,required=True)
@@ -290,8 +334,12 @@ def main():
     ap.add_argument("--revisao",type=Path,help="evidência independente preservada junto ao manifesto")
     ap.add_argument("--confirmar-nao-normativo",action="append",default=[],metavar="CODIGO",
                     help="código cuja retirada foi revisada no bloco oficial; repetível")
+    ap.add_argument("--confirmar-substituicao",action="append",default=[],metavar="CODIGO",
+                    help="código cuja norma publicada pode ser substituída pela gerada; repetível")
     a=ap.parse_args()
-    d,p=preparar(a.pdf,a.fonte,a.data,a.raiz,a.saida,a.aplicar,a.confirmar_nao_normativo,a.revisao,a.confirmar_citacao)
+    d,p=preparar(a.pdf,a.fonte,a.data,a.raiz,a.saida,a.aplicar,a.confirmar_nao_normativo,a.revisao,a.confirmar_citacao,
+                 a.confirmar_substituicao)
+    relatar_substituicoes(d["substituicoes"])
     print(json.dumps({"estado":d["estado"],"anteriores":len(d["anteriores"]),"novos":d["novos"],"falhas":len(d["falhas"]),"manifesto":str(p)},ensure_ascii=False))
     return int(bool(d["falhas"]))
 

@@ -19,6 +19,8 @@ da raiz do repositório.
 | [`classificador_municipal.py`](classificador_municipal.py) | Decide o que cada ato de um diário municipal é; seu SHA-256 vai no cabeçalho das normas |
 | [`vocabulario.py`](vocabulario.py) | Os tipos de norma canônicos, usados pelos coletores e pelo classificador |
 | [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
+| [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO` |
+| [`comparar_normas_municipais.py`](comparar_normas_municipais.py) | Compara a norma publicada com a gerada de novo; usado pelos dois acima |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
 | [`internet_archive_client.py`](internet_archive_client.py) | Envia originais ao Internet Archive e confere a cópia; chaves no `.env` |
 | [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |
@@ -39,7 +41,7 @@ O começo do nome indica a função:
 | `baixar_` | Coleta normas em uma fonte oficial |
 | `fila_` | Executa coletas em sequência, com retomada |
 | `converter_` | Gera o Markdown de um documento específico |
-| `auditar_`, `verificar_`, `conferir_` | Conferem documentos ou lotes |
+| `auditar_`, `verificar_`, `conferir_`, `comparar_` | Conferem documentos ou lotes |
 | `selecionar_`, `preparar_`, `materializar_`, `empacotar_` | Etapas da montagem de um lote |
 | `dividir_` | Redistribui arquivos entre pastas |
 | `atualizar_` | Atualizam campos de normas já publicadas, sem mudar o texto |

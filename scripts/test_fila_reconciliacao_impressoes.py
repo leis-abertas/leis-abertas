@@ -38,6 +38,7 @@ class ImpressoesDaFila(unittest.TestCase):
             registro = next(iter(json.loads((pasta / "saida/checkpoint.json").read_text()).values()))
 
         self.assertLessEqual({arquivo.name for arquivo in classificador.ARQUIVOS}, set(vistas))
+        self.assertIn("comparar_normas_municipais.py", vistas)
         self.assertEqual(classificador.CLASSIFICADOR_SHA, registro["sha256_classificador"])
 
 

@@ -19,6 +19,7 @@ from unittest import mock
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import comum  # noqa: E402
+import fila_organicas_sapl as fila  # noqa: E402
 import ritmo  # noqa: E402
 
 INICIO = calendar.timegm((2027, 1, 10, 5, 0, 0))  # 05:00 UTC
@@ -237,6 +238,25 @@ class RequisicaoTest(BaseRitmo):
 
     def test_urlopen_passa_pelo_ritmo(self):
         self.assertTrue(any(isinstance(h, ritmo.Ritmo) for h in urllib.request._opener.handlers))
+
+
+class FilaOrganicasTest(unittest.TestCase):
+    """Um host parado fica sem registro, para a próxima rodada, e a fila sai com erro."""
+
+    def test_host_parado_nao_conta_como_tentado(self):
+        for trabalhadores in ("1", "2"):
+            with self.subTest(trabalhadores=trabalhadores), tempfile.TemporaryDirectory() as raiz:
+                pasta = Path(raiz) / "municipais/_indice/organicas-sapl"
+                (pasta / "sigi").mkdir(parents=True)
+                casa = {"url": "https://sapl.x.sp.leg.br", "codigo_ibge": 1, "municipio": "X"}
+                (pasta / "sigi/catalogo.json").write_text(json.dumps({"candidatos_sapl": [casa]}))
+                parado = subprocess.CompletedProcess([], ritmo.CODIGO_PARADA)
+                with mock.patch.object(fila, "RAIZ", Path(raiz)), \
+                        mock.patch.object(fila.subprocess, "run", return_value=parado), \
+                        mock.patch.object(sys, "argv", ["fila", "--trabalhadores", trabalhadores]), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(fila.main(), 1)
+                self.assertEqual([f for f in pasta.glob("fila*.json")], [])
 
 
 class TodosOsColetoresTest(unittest.TestCase):

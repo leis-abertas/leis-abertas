@@ -211,7 +211,7 @@ class Ritmo(urllib.request.BaseHandler):
     def http_response(self, req, resposta):
         if resposta.code in STATUS_COM_ESPERA:
             segundos = _segundos_de_retry_after(resposta.headers.get("Retry-After"))
-            if segundos:
+            if segundos and segundos > 0:  # uma data já passada não pede espera
                 adiar(req.full_url, segundos)
         return resposta
 

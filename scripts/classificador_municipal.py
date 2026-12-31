@@ -290,6 +290,18 @@ TEXTO_DE_NORMA = re.compile(VERBOS_DE_NORMA + r"|\bDECRETO\s*:", re.I)
 ABRE_A_NORMA = re.compile(VERBOS_DE_NORMA + r"|\bresolve\s*(?::|$)|^\s*Art(?:igo|\.)?\s*1(?!\.?\d)", re.I | re.M)
 
 
+ARTIGO_PRIMEIRO = re.compile(r"^\s*Art(?:igo|\.)?\s*1(?!\.?\d)", re.I | re.M)
+# atos que citam leis e também se dividem em artigos, sem serem norma
+ATO_QUE_NAO_E_NORMA = re.compile(r"^\s*(?:PORT\.|(?:PORTARIA|EXTRATO|EDITAL|AVISO|CONTRATO)\b)", re.I | re.M)
+
+
+def citacao_suspeita(linhas, indice):
+    """Com forma de epígrafe e artigos abaixo, a linha descartada como citação pode ser a epígrafe de uma norma."""
+    return (e_epigrafe(linha_epigrafe(linhas, indice))
+            and bool(ARTIGO_PRIMEIRO.search("\n".join(linhas[indice + 1:])))
+            and not ATO_QUE_NAO_E_NORMA.search("\n".join(linhas[:indice])))
+
+
 def citacao_quebrada(linhas, indice):
     """A linha continua a frase da linha de cima, e não abre uma norma."""
     return continua_a_frase(linhas, indice) or citacao_em_ementa_de_portaria(linhas, indice)
@@ -297,8 +309,8 @@ def citacao_quebrada(linhas, indice):
 
 def continua_a_frase(linhas, indice):
     """Só a linha imediatamente anterior conta: uma linha em branco encerra a frase."""
-    # shortcut: sem TEXTO_DE_NORMA a citação descartada não deixa registro, inclusive a resolução que só diz
-    # "RESOLVE", verbo que portarias também usam; ampliar se outra norma sumir assim.
+    # shortcut: a citação descartada só fica registrada com TEXTO_DE_NORMA ou pela citacao_suspeita; norma sem
+    # "Art. 1º" no começo de uma linha ainda some sem registro. Ampliar se uma sumir assim.
     anterior = linhas[indice - 1].strip() if indice else ""
     if not anterior or ANUNCIA_A_NORMA.search(anterior):
         return False
@@ -338,7 +350,9 @@ def cabecalho_fica_pendente(linhas, indice, e_texto_de_norma):
     if e_texto_de_norma:
         # na norma, só a linha que continua a frase e não tem forma de epígrafe é descartada
         return not frase_aberta or e_epigrafe(linha_epigrafe(linhas, indice))
-    return not frase_aberta and not citacao_quebrada(linhas, indice)
+    if not frase_aberta and not citacao_quebrada(linhas, indice):
+        return True
+    return citacao_suspeita(linhas, indice)
 
 
 def cobertura_bloco(bloco):

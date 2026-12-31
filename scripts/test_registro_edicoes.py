@@ -121,13 +121,75 @@ class Passada(unittest.TestCase):
 
     def test_recusa_de_acesso_para_sem_gravar_a_linha(self):
         self.pdf.unlink()
-        recusa = urllib.error.HTTPError(FONTE, 403, "Forbidden", {}, None)
-        with mock.patch.object(passada.urllib.request, "urlopen", side_effect=recusa), \
-                mock.patch.object(passada.ritmo, "_falhas", None), \
-                contextlib.redirect_stderr(io.StringIO()), self.assertRaises(passada.ritmo.AcessoNaoPermitido):
-            self.percorrer()
+        for codigo in (401, 403, 429):
+            recusa = urllib.error.HTTPError(FONTE, codigo, "recusa", {}, None)
+            with self.subTest(codigo=codigo), \
+                    mock.patch.object(passada.urllib.request, "urlopen", side_effect=recusa), \
+                    mock.patch.object(passada.ritmo, "_falhas", None), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(passada.ritmo.AcessoNaoPermitido):
+                self.percorrer()
 
         self.assertEqual({}, registro.carregar(self.municipais))
+
+    def test_resposta_que_nao_e_pdf_nao_vai_para_o_disco(self):
+        self.pdf.unlink()
+        with mock.patch.object(passada.urllib.request, "urlopen", return_value=io.BytesIO(b"<html>")):
+            linha = self.percorrer()
+
+        self.assertEqual((registro.NAO_LIDA, False), (linha["situacao"], self.pdf.exists()))
+
+    def test_limite_nao_repete_so_as_nao_lidas(self):
+        boa = "https://exemplo/e"
+        self.pdf.unlink()
+        registro.registrar(self.municipais, {"fonte": FONTE, "situacao": registro.NAO_LIDA})
+        shutil.copyfile(self.norma, passada.caminho_do_pdf(self.raiz, boa))
+        passada.caminho_do_pdf(self.raiz, boa).write_bytes(PDF)
+        edicoes = {fonte: passada.Edicao(DATA, {None}) for fonte in (FONTE, boa)}
+        with extracao(EDICAO, "antigo"), contextlib.redirect_stdout(io.StringIO()):
+            passada.percorrer(self.raiz, edicoes, cadastro_por_uf(IBGE), limite=1)
+
+        self.assertEqual(registro.RECONCILIACAO, registro.carregar(self.municipais)[boa]["situacao"])
+
+    def test_outro_gravador_preserva_a_marca(self):
+        self.percorrer()
+        registro.registrar(self.municipais, registro.linha_da_edicao(FONTE, DATA, registro.JA_ATUAL, []))
+
+        self.assertEqual(passada.MARCA, registro.carregar(self.municipais)[FONTE]["passada"])
+
+    def test_segundo_passo_so_grava_so_impressoes_que_ainda_confere(self):
+        antes = self.norma.read_bytes()
+        casos = ((registro.RECONCILIACAO, EDICAO), (registro.SO_IMPRESSOES, EDICAO.replace("Texto", "Outro")))
+        for situacao, texto in casos:
+            registro.registrar(self.municipais, {"fonte": FONTE, "data_circulacao": DATA, "situacao": situacao})
+            with self.subTest(situacao=situacao), extracao(texto, "novo"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                passada.atualizar_impressoes(self.raiz)
+
+                self.assertEqual(antes, self.norma.read_bytes())
+                self.assertEqual(registro.RECONCILIACAO, registro.carregar(self.municipais)[FONTE]["situacao"])
+
+    def test_reconciliacao_aplicada_atualiza_a_linha_e_tira_a_falha_resolvida(self):
+        texto = EDICAO + PENDENTE
+        linha = self.percorrer(texto)
+        [alerta] = [a for a in passada.classificar(texto, cadastro_por_uf(IBGE), passada.dt.date.fromisoformat(DATA))
+                    if a.erro]
+        revisao = self.raiz / "revisao.json"
+        revisao.write_text(passada.municipal.json.dumps({"alertas": [{
+            "fonte": FONTE, "codigo": alerta.codigo, "confirmar_alerta_cabecalho": True,
+            "sha256_bloco": hashlib.sha256(alerta.bloco.encode()).hexdigest()}]}))
+        # o ledger da reconciliação lê o cache que o extrator falso não grava
+        _, cache = passada.impressoes.reconciliar.caminhos_cache(self.pdf)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(passada.municipal.json.dumps({"sha256_texto": "texto", "sha256_extrator": "novo"}))
+        with extracao(texto, "novo"):
+            dados, _ = passada.impressoes.reconciliar.preparar(
+                self.pdf, FONTE, DATA, self.raiz, self.raiz / "saida", aplicar=True, revisao=revisao,
+                citacoes_confirmadas=[alerta.codigo])
+        depois = registro.carregar(self.municipais)[FONTE]
+
+        self.assertEqual("aplicado", dados["estado"], dados["falhas"])
+        self.assertEqual((1, []), (len(linha["falhas"]), depois["falhas"]))
+        self.assertEqual((registro.JA_ATUAL, passada.MARCA), (depois["situacao"], depois["passada"]))
 
 
 class Gravadores(unittest.TestCase):

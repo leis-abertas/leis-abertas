@@ -109,6 +109,8 @@ def percorrer(raiz, edicoes, municipios, limite=None):
     municipais = raiz / "municipais"
     lidas = registro.carregar(municipais)
     pendentes = [fonte for fonte in sorted(edicoes) if lidas.get(fonte, {}).get("passada") != MARCA]
+    # as "não lida" vão para o fim: uma falha permanente não ocupa a vaga de um --limite
+    pendentes.sort(key=lambda fonte: lidas.get(fonte, {}).get("situacao") == registro.NAO_LIDA)
     print(f"{len(edicoes)} edições publicadas, {len(pendentes)} a ler", flush=True)
     for posicao, fonte in enumerate(pendentes[:limite], 1):
         try:

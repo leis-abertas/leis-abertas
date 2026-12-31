@@ -10,36 +10,81 @@ organização [`leis-abertas`](https://github.com/leis-abertas):
 | Repositório | Conteúdo |
 | --- | --- |
 | [`legislacao-federal`](https://github.com/leis-abertas/legislacao-federal) | Constituição, leis e decretos federais, órgãos reguladores, jurisprudência e tratados |
-| [`legislacao-<uf>`](https://github.com/leis-abertas?q=legislacao), como [`legislacao-sp`](https://github.com/leis-abertas/legislacao-sp) | Normas estaduais e municipais de cada UF |
+| [`legislacao-<uf>`](https://github.com/leis-abertas?q=legislacao), como [`legislacao-to`](https://github.com/leis-abertas/legislacao-to), do Tocantins | Normas estaduais e municipais de cada UF |
+
+### Por que vários repositórios
+
+A meta do projeto inclui cerca de 10,3 milhões de normas municipais. Só as de São Paulo somariam
+cerca de 5,3 GB (estimativa), e o GitHub recomenda que um repositório tenha menos de 5 GB e
+[no máximo 10 GB](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits).
+Com um repositório para o código, um para as normas federais e um por UF, a divisão não precisa ser
+refeita quando o acervo crescer, e você clona só o que vai usar. A análise está na
+[discussion #12](https://github.com/leis-abertas/leis-abertas/discussions/12).
+
+## O que há de diferente do ctresb/leis
+
+O projeto nasceu do [`ctresb/leis`](https://github.com/ctresb/leis), criado por João Davi. O acervo de
+normas copiado de lá é o mesmo. O que este projeto acrescenta:
+
+- **repositórios separados por esfera e UF**, ligados ao código por `scripts/ligar_repositorios.py`;
+- **pastas menores:** as que passavam de 3.000 arquivos foram
+  [divididas](scripts/pastas.py) por mês, classe ou faixa de números;
+- **ritmo de acesso por site**, registrado em
+  [`intervalos.json`](scripts/limites_de_requisicao/intervalos.json) e respeitado pelos coletores;
+- **cópia do original no Internet Archive** durante a coleta, se as chaves estiverem configuradas
+  (veja [Cópia do original](#cópia-do-original-no-internet-archive));
+- **OCR mais seguro:** se o OCR não está disponível, o PDF escaneado não é publicado incompleto;
+- **manutenção:** dependências declaradas no `pyproject.toml`, testes no GitHub Actions, um README
+  em cada pasta principal e o [`AGENTS.md`](AGENTS.md) para agentes de IA.
+
+O que ficou só no `ctresb/leis`: o histórico original, em que as 323.849 normas da base entraram
+**uma por commit**, assinadas por quem as promulgou e datadas do dia em que foram aprovadas, e os
+originais baixados e as provas de auditoria desse período.
 
 ## Como clonar
 
-Os clones ficam **lado a lado, na mesma pasta**. Para trabalhar com uma UF, bastam o código e o
-repositório dela:
+Os repositórios ficam **lado a lado**, numa pasta base:
 
-```sh
-git clone https://github.com/leis-abertas/leis-abertas
-git clone https://github.com/leis-abertas/legislacao-ac
-cd leis-abertas
-python3 -I scripts/ligar_repositorios.py
+```
+leis-abertas/            pasta base
+├── leis-abertas/        código, plano e issues
+├── legislacao-federal/
+├── legislacao-to/
+└── ...                  um repositório por UF
 ```
 
-Para o acervo completo, antes de ligar, clone também os outros 27 repositórios, a partir da mesma pasta:
+Um script faz tudo: cria a pasta base, clona o código e os repositórios de legislação e os liga.
+No macOS ou Linux:
 
 ```sh
-git clone https://github.com/leis-abertas/legislacao-federal
-for uf in al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to; do
-  git clone "https://github.com/leis-abertas/legislacao-$uf"
-done
+curl -fsSLO https://raw.githubusercontent.com/leis-abertas/leis-abertas/main/scripts/clonar_repositorios.sh
+sh clonar_repositorios.sh to      # só o Tocantins
+sh clonar_repositorios.sh         # acervo completo, mais de 1 milhão de arquivos
 ```
+
+No Windows:
+
+```bat
+curl -fsSLO https://raw.githubusercontent.com/leis-abertas/leis-abertas/main/scripts/clonar_repositorios.cmd
+clonar_repositorios.cmd to
+clonar_repositorios.cmd
+```
+
+Informe uma ou mais siglas de UF, e `federal` se quiser as normas federais. O script pula o que já foi
+clonado, então pode ser rodado de novo para acrescentar uma UF ou repetir o que falhou. Depois do
+primeiro uso, ele também está em `leis-abertas/leis-abertas/scripts/`.
+
+A ligação usa `python3 -I`, sem o `uv`, porque só precisa da biblioteca padrão. Os comandos que
+precisam de bibliotecas usam `uv run` (veja [Reproduzir e atualizar](#reproduzir-e-atualizar)).
+
+> [!NOTE]
+> No Windows, dá para clonar e ler as normas, mas a ligação e os scripts do acervo só são suportados
+> no macOS e Linux. O `legislacao-es` tem um arquivo com `"` no nome, que o Windows não aceita, e por
+> isso o checkout dele falha.
 
 `ligar_repositorios.py` cria, na raiz do repositório do código, links simbólicos (macOS e Linux) para
 os clones que existirem, e é por eles que os scripts leem e gravam as normas. Rode de novo depois de
 clonar outro repositório. Sem o link do destino, o coletor para antes de gravar e diz qual repositório clonar.
-
-O projeto nasceu do [`ctresb/leis`](https://github.com/ctresb/leis), criado por João Davi, que guarda
-o histórico original: as 323.849 normas da base entraram ali **uma por commit**, assinadas por quem
-as promulgou e datadas do dia em que foram aprovadas.
 
 O objetivo é maior do que o que já está aqui: **todo o ordenamento jurídico brasileiro** — leis,
 decretos, atos infralegais das agências e órgãos reguladores, tratados internalizados,

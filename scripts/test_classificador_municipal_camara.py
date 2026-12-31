@@ -34,12 +34,18 @@ class CamaraTest(unittest.TestCase):
                 self.assertEqual(["GLORINHA", municipio], municipios_dos_atos(PREFEITURA + DECRETO, bloco))
 
     def test_municipio_fora_do_cadastro_nao_herda_o_anterior(self):
-        for camara in ("CÂMARA DE VEREADORES DE NOVA IGUAL\n", "CÂMARA DE VEREADORES\n"):
+        for camara in ("CÂMARA DE VEREADORES DE NOVA IGUAL\n", "CÂMARA DE VEREADORES\n",
+                       "PODER LEGISLATIVO\nCÂMARA DE VEREADORES\n"):
             with self.subTest(camara=camara):
                 ato = list(classificar(f"{PREFEITURA}{DECRETO}Código Identificador:A\n"
                                        f"{ESTADO}{camara}{DECRETO}Código Identificador:B\n",
                                        MUNICIPIOS, dt.date(2026, 2, 16)))[1]
                 self.assertEqual((None, SEM_MUNICIPIO), (ato.municipio, ato.erro))
+
+    def test_nome_na_linha_de_baixo_num_ato_sem_epigrafe(self):
+        bloco = ESTADO + "MUNICÍPIO DE LAPA\nCÂMARA MUNICIPAL DE VEREADORES DE\nLAPA\nEXTRATO\n"
+
+        self.assertEqual(["LAPA", "LAPA"], municipios_dos_atos(bloco, "SECRETARIA\n" + DECRETO))
 
 
 if __name__ == "__main__":

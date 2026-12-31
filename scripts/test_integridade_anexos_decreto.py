@@ -253,4 +253,30 @@ class ObjetoAtualBibliografico(unittest.TestCase):
   for expr in ['Fica aprovada a relação que a este acompanha.', 'Ficam aprovadas as tabelas que a êste acompanham.']:
    self.check_current(expr)
 
+class PonteirosBibliograficos(unittest.TestCase):
+ def test_externa_nao_dispensa_atual_com_virgula(self):
+  text = 'Art. 1º Alteram-se as tabelas anexas à Lei nº 284, com as correções constantes das que acompanham o presente, decreto.\n\n<<ANEXO>>CLBR Vol. 02 Ano 1937 Pág. 223 Tabela.'
+  self.assertIsNotNone(gate(text, P))
+ def test_mencao_apenas_externa_permanece_controle(self):
+  text = 'Art. 1º Observam-se as tabelas anexas à Lei nº 284.\n\n<<ANEXO>>CLBR Vol. 02 Ano 1937 Pág. 223 Tabela.'
+  self.assertIsNone(gate(text, P))
+ def test_ponto_e_virgula_atual(self):
+  text = 'Art. 1º Observam-se as tabelas anexas à Lei nº 284 e as que acompanham este; decreto.\n\n<<ANEXO>>CLBR Vol. 02 Ano 1937 Pág. 223 Tabela.'
+  self.assertIsNotNone(gate(text, P))
+ def test_definicao_explicita_asterisco_escapado_permanece_controle(self):
+  self.assertIsNone(gate('Art. 1º Usar a expressão (\\*Ilegivel) no campo próprio.', P))
+ def test_termo_de_nao_dispensa_lacuna_escapada(self):
+  self.assertIsNotNone(gate('Art. 1º O termo de (\\*Ilegivel) será lavrado.', P))
+ def test_CLR_referencia_somente_externa_permanece_controle(self):
+  text = 'Art. 1º Observam-se as tabelas anexas à Lei nº 284.\n\n<<ANEXO>>CLR Vol. 02 Ano 1937 Pág. 223 Tabela.'
+  self.assertIsNone(gate(text, P))
+ def test_CLR_citacao_inline_nao_e_ponteiro_isolado(self):
+  text = 'Art. 1º Registrar a expressão <<ANEXO>>CLR Vol. 02 Ano 1937 Pág. 223 no campo referência do formulário.'
+  self.assertIsNone(gate(text, P))
+ def test_CLR_atual_com_lista_e_tabela_exige_revisao_sem_certificar_ausencia(self):
+  text = 'Art. 1º A relação acompanha o presente decreto.\n\n1) Maria.\n\n&lt;&lt;ANEXO&gt;&gt;CLR Vol. 02 Ano 1937 Pág. 223 Tabela.'
+  result = gate(text, SimpleNamespace(visual=[], structure=[('table', ())]))
+  self.assertIsNotNone(result)
+  self.assertIs(result['ausencia_propria_demonstrada'], False)
+
 if __name__=='__main__':unittest.main()

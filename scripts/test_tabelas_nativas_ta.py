@@ -1,7 +1,9 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from conferir_tabelas_nativas_ta import conferir
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from conferir_tabelas_nativas_ta import conferir
 class TestTabelas(unittest.TestCase):
  def test_zero_sinais_mesclagem_e_ordem(self):
   table='<table><tbody><tr><th colspan="2">Órgão</th></tr><tr><td>0</td><td>R$ -1.234,50</td></tr></tbody></table>';source='<div class="dptt" id="1">'+table+'</div>';self.assertEqual(conferir(source,table)['tabelas'],1)

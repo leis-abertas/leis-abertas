@@ -1,6 +1,7 @@
 """Granularidade: referências não equivalem a epígrafes de outros atos."""
 from pathlib import Path
 import unittest
+from pular import pular_se_faltar
 from granularidade_sapl import alertas_multiplos_atos, alertas_outras_publicacoes
 
 
@@ -31,10 +32,9 @@ class GranularidadeSAPLTest(unittest.TestCase):
         r = alertas_multiplos_atos(s, 'Lei', '1265')
         self.assertEqual([tuple(x['epigrafe_diversa']) for x in r], [('DECRETO', '65')])
 
+    @pular_se_faltar()
     def test_manaus_121_anexo_real_quando_presente(self):
         p = Path(__file__).resolve().parent.parent / 'municipais/AM/manaus/emendas-lei-organica/2025/emendas-lei-organica-121-2025-sapl-8035.md'
-        if not p.exists():
-            self.skipTest('captura oficial local não distribuída no Git')
         s = p.read_text().split('\n---\n', 1)[1].lstrip('\n').split('\n\n', 1)[1]
         r = alertas_multiplos_atos(s, 'Emenda à Loman', '121')
         self.assertTrue(any(x['epigrafe_diversa'] == ('PORTARIA', '65') for x in r), r)

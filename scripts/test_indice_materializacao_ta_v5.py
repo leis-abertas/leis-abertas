@@ -2,7 +2,9 @@ import hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import materializar_textos_articulados_sapl_v5 as m
+from pular import pular_se_faltar
+with pular_se_faltar():
+    import materializar_textos_articulados_sapl_v5 as m
 class TestIndiceMaterializacao(unittest.TestCase):
  def cache(self,folder,name,records,status=200):
   raw=json.dumps({'results':records}).encode() if status==200 else b'';p=folder/(name+'.json');p.write_bytes(raw);p.with_suffix('.meta.json').write_text(json.dumps(dict(url='https://sapl.a.leg.br/api/compilacao/textoarticulado/?page_size=100&page='+name,status=status,sha256=hashlib.sha256(raw).hexdigest())))

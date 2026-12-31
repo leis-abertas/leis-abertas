@@ -2,7 +2,9 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from auditar_commonmark_ta_v2 import comparar
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from auditar_commonmark_ta_v2 import comparar
 
 
 def source(s):

@@ -3,6 +3,7 @@ import re
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 from estruturar_organica_curitiba import estruturar, ROOT, SOURCE
 from converter_organica_curitiba import converter
 
@@ -17,7 +18,8 @@ class TestEstruturaCuritiba(unittest.TestCase):
         self.assertTrue(events)
 
     def test_snapshot_real_preserva_palavras_e_limites(self):
-        html = (ROOT / SOURCE).read_text()
+        with pular_se_faltar():
+            html = (ROOT / SOURCE).read_text()
         md, events = estruturar(html)
         anterior, _, _ = converter(html)
         self.assertEqual(re.findall(r'\w+', anterior), re.findall(r'\w+', md))

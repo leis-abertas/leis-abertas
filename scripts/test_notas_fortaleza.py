@@ -3,13 +3,15 @@ import json
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 from preservar_notas_fortaleza import reparar, ROOT, SOURCE
 
 
 class TestNotasFortaleza(unittest.TestCase):
     def setUp(self):
-        self.html = (ROOT / SOURCE).read_text()
-        self.old = (ROOT / 'municipais/_lotes/20261020-fortaleza-notas-constitucionalidade/documento-anterior.md').read_text().split('\n---\n', 1)[1].lstrip('\n').split('\n\n', 1)[1]
+        with pular_se_faltar():
+            self.html = (ROOT / SOURCE).read_text()
+            self.old = (ROOT / 'municipais/_lotes/20261020-fortaleza-notas-constitucionalidade/documento-anterior.md').read_text().split('\n---\n', 1)[1].lstrip('\n').split('\n\n', 1)[1]
 
     def test_tres_notas_literais_e_reversao_integral(self):
         new, notes = reparar(self.html, self.old)

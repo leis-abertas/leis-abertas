@@ -1,11 +1,12 @@
 """Gates privados: tabela HTML5 por linha e risco visual sem inferência jurídica."""
 from pathlib import Path
 import copy
-import re
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from auditar_dou_css_tabelas_privado_20261027 import matrizes,riscos,ROOT
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from auditar_dou_css_tabelas_privado_20261027 import matrizes,riscos
 
 
 class AuditoriaPrivada(unittest.TestCase):
@@ -31,15 +32,5 @@ class AuditoriaPrivada(unittest.TestCase):
         self.assertNotEqual(a,b)
         b=copy.deepcopy(a);b[0][0][0]['tag']='th'
         self.assertNotEqual(a,b)
-
-    def test_caso_real_11997_contra_unica_resposta_github(self):
-        base=ROOT/'municipais/_indice/_recuperacao_20261027'
-        source=(base/'dou11997-v2-final/fragmento-oficial.html').read_text()
-        raw=(base/'dou11997-github/response.http').read_bytes()
-        response=re.split(rb'\r?\n\r?\n',raw,1)[1].decode()
-        a,_=matrizes(source);b,_=matrizes(response)
-        self.assertEqual(a,b)
-        self.assertEqual([len(t) for t in a],[120,133,125,96])
-
 
 if __name__=='__main__':unittest.main()

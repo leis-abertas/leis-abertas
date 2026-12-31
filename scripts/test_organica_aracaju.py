@@ -6,11 +6,13 @@ import re
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 from converter_organica_aracaju import preparar, ROOT, PLAN
 
 
 class Aracaju(unittest.TestCase):
     @classmethod
+    @pular_se_faltar()
     def setUpClass(cls):
         cls.raw = json.loads(gzip.decompress((ROOT/'municipais/_lotes/20261021-aracaju-lo/extracao-integral.json.gz').read_bytes()))
         cls.groups = json.loads((ROOT/PLAN).read_text())['grupos']

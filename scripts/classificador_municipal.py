@@ -95,24 +95,65 @@ def municipio_oficial(municipios, uf, candidato, prefixo=False):
     return None
 
 
+# Num ato sem epígrafe, o cabeçalho de seção é "ESTADO DE …" seguido da entidade, no começo do ato.
+LINHAS_DO_INICIO = 4
+LINHAS_ENTRE_ESTADO_E_ENTIDADE = 2
+
+
+def cabecalhos_de_secao(linhas):
+    """Só os pares de estado e entidade: uma entidade sozinha numa linha do corpo não conta."""
+    trecho = []
+    for i, linha in enumerate(linhas):
+        estados = [a for a in linhas[max(0, i - LINHAS_ENTRE_ESTADO_E_ENTIDADE):i] if ESTADO.match(a)]
+        if estados and ENTIDADE.match(linha):
+            trecho += estados + linhas[i:i + 2]
+    return "\n".join(trecho)
+
+
+def cabecalho_no_inicio(linhas):
+    if linhas and (ESTADO.match(linhas[0]) or ENTIDADE.match(linhas[0])):
+        return cabecalhos_de_secao(linhas[:LINHAS_DO_INICIO])
+    return ""
+
+
+def uf_do_cabecalho(uf, cabecalho):
+    for e in ESTADO.finditer(cabecalho):
+        uf = UFS.get(normalizar_chave(e.group(1))) or uf
+    return uf
+
+
+def municipios_do_cabecalho(uf, cabecalho, municipios):
+    """O município de cada entidade do trecho, na ordem; None quando não está no cadastro."""
+    for e in ENTIDADE.finditer(cabecalho):
+        candidato = e.group(1)
+        proxima = cabecalho[e.end():].lstrip("\n").split("\n", 1)[0].strip()
+        nome = municipio_oficial(municipios, uf, candidato + " " + proxima) if proxima else None
+        yield nome or municipio_oficial(municipios, uf, candidato, prefixo=True)
+
+
 def atos(texto, municipios):
-    """Divide a edição em atos, carregando a UF e o município da seção corrente."""
+    """Divide a edição em atos, carregando a UF e o município da seção corrente.
+
+    Um par de estado e entidade no meio de um ato sem epígrafe, com outro município, deixa a seção
+    em dúvida: até o próximo cabeçalho, nenhum município é atribuído.
+    """
     uf = municipio = None
+    em_duvida = False
     pos = 0
     for m in CODIGO.finditer(texto):
         bloco = texto[pos:m.start()]
         pos = m.end()
         # Uma citação dentro da própria norma não pode mudar o município da seção.
         titulo, _, inicio = epigrafe(bloco)
-        cabecalho = bloco[:inicio] if titulo else bloco
-        for e in ESTADO.finditer(cabecalho):
-            uf = UFS.get(normalizar_chave(e.group(1))) or uf
-        for e in ENTIDADE.finditer(cabecalho):
-            candidato = e.group(1)
-            proxima = cabecalho[e.end():].lstrip("\n").split("\n", 1)[0].strip()
-            nome = municipio_oficial(municipios, uf, candidato + " " + proxima) if proxima else None
-            municipio = nome or municipio_oficial(municipios, uf, candidato, prefixo=True)
-        yield uf, municipio, bloco, m.group(1)
+        linhas = [linha.strip() for linha in bloco.split("\n") if linha.strip()]
+        cabecalho = bloco[:inicio] if titulo else cabecalho_no_inicio(linhas)
+        uf = uf_do_cabecalho(uf, cabecalho)
+        for municipio in municipios_do_cabecalho(uf, cabecalho, municipios):
+            em_duvida = False
+        if not titulo:
+            no_corpo = municipios_do_cabecalho(uf, cabecalhos_de_secao(linhas), municipios)
+            em_duvida = em_duvida or any(outro != municipio for outro in no_corpo)
+        yield uf, None if em_duvida else municipio, bloco, m.group(1)
 
 
 def linha_epigrafe(linhas, indice):

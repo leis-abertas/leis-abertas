@@ -2,6 +2,30 @@
 
 Escrevem nele o coletor, a reconciliação e a `passada_edicoes_municipais`. Edição que não está nele,
 ou está como "não lida", é "não verificada".
+
+Campos de uma linha:
+
+- `fonte`: o endereço do PDF, a chave da linha;
+- `data_circulacao`;
+- `situacao`: uma das de baixo;
+- `atos`: quantos atos a edição tem;
+- `falhas`: `codigo` e `erro` de cada ato com erro, com o mesmo motivo do `_falhas.jsonl`; vazia quando
+  nenhum tem;
+- `motivo`: por que a edição ficou "não lida";
+- `passada`: o classificador e o extrator com que a passada a leu.
+
+Linha "PDF diferente" não traz `atos` nem `falhas`. A "não lida" mantém os que já tinha.
+
+Situações:
+
+- "já atual": nenhuma norma publicada a atualizar. É a que o coletor e a reconciliação gravam;
+- "só impressões": há impressões a atualizar, e nenhuma norma fica para revisão;
+- "precisa de reconciliação": alguma norma fica para revisão, ou não tem `sha256_pdf` para comparar;
+- "PDF diferente": o PDF baixado não é o gravado nas normas;
+- "não lida": a passada não conseguiu baixar ou ler a edição.
+
+O coletor só grava aqui: não usa o registro para saber onde parou. Quem usa é a passada, que pula as
+linhas com a `passada` atual. "não lida" não leva a marca, e por isso é tentada de novo.
 """
 import fcntl
 import json

@@ -20,7 +20,6 @@ CONFIRMA = ("--aplicar", "--confirmar-substituicao", "AAA111")
 class Edicao(unittest.TestCase):
     """Publica uma edição numa pasta temporária e roda a reconciliação sobre ela; sem testes."""
 
-
     def setUp(self):
         base.Atualizacao.setUp(self)
         # o extrator falso não grava o cache que o ledger lê depois de aplicar
@@ -71,12 +70,14 @@ class Substituicao(Edicao):
             self.assertIn(self.norma.name, saida)
             self.assertIn("AAA111", saida)
             self.assertIn("-Art. 1º Texto — corrigido.", saida)
+            self.assertEqual("--aplicar" in extras, "nada foi gravado" in saida, saida)
 
     def test_com_confirmacao_substitui(self):
         self.editar("Art. 1º Texto.", "Art. 1º Texto — corrigido.")
         codigo, saida, manifesto = self.rodar(*CONFIRMA)
         self.assertEqual(0, codigo, saida)
         self.assertEqual("aplicado", manifesto["estado"])
+        self.assertNotIn("nada foi gravado", saida)
         self.assertNotIn("corrigido", self.norma.read_text())
         self.assertIn("-Art. 1º Texto — corrigido.", saida)
 

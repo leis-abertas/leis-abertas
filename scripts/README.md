@@ -9,6 +9,7 @@ da raiz do repositório.
 | Script | Para que serve |
 | --- | --- |
 | [`ligar_repositorios.py`](ligar_repositorios.py) | Cria os links para os repositórios de legislação clonados ao lado |
+| [`clonar_repositorios.sh`](clonar_repositorios.sh), [`.cmd`](clonar_repositorios.cmd) | Clonam o código e os repositórios de legislação, todos ou algumas UFs (macOS/Linux e Windows) |
 | [`repositorios.py`](repositorios.py) | A tabela desses links e a leitura do *index* de cada clone |
 | [`clones_de_teste.py`](clones_de_teste.py) | Monta repositórios temporários para os testes |
 | [`coletor.py`](coletor.py) | Classe base dos coletores: confere os links antes de coletar |

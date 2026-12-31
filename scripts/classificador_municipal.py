@@ -171,6 +171,25 @@ def atos(texto, municipios):
         yield uf, None if em_duvida else municipio, bloco, m.group(1)
 
 
+# Só a portaria sozinha na linha: "PORTARIA Nº. 260/2022- MDR" é citação na ementa de outro ato.
+PORTARIA_SOZINHA = re.compile(r"PORTARIA\s+N[.ºo°\s]{0,4}\d[\d.]*/\d{4}", re.I)
+FIM_DA_EMENTA = re.compile(r"(?:RESOLVE\b|CONSIDERANDO\b|Art\.)", re.I)
+
+
+def citacao_em_ementa_de_portaria(linhas, indice):
+    """A linha continua uma frase da ementa de uma portaria, e não abre uma norma."""
+    anteriores = [linha.strip() for linha in linhas[:indice] if linha.strip()]
+    # Em minúsculas: a ementa é toda em caixa alta, e "NA" também pede complemento.
+    if not anteriores or not termina_no_meio_da_frase(anteriores[-1].lower()):
+        return False
+    for linha in reversed(anteriores):
+        if FIM_DA_EMENTA.match(linha):
+            return False
+        if PORTARIA_SOZINHA.fullmatch(linha):
+            return True
+    return False
+
+
 def linha_epigrafe(linhas, indice):
     linha = linhas[indice].strip()
     if re.search(r"\bDE(?:\s+\d{1,2}(?:\s+DE)?)?$", linha, re.I) and indice + 1 < len(linhas):
@@ -197,7 +216,8 @@ def epigrafe(bloco):
     linhas = bloco.split("\n")
     for indice, bruta in enumerate(linhas):
         linha = linha_epigrafe(linhas, indice)
-        if 6 <= len(linha) <= 200 and (e_epigrafe(linha) or epigrafe_contextual(linhas, indice)):
+        if (6 <= len(linha) <= 200 and (e_epigrafe(linha) or epigrafe_contextual(linhas, indice))
+                and not citacao_em_ementa_de_portaria(linhas, indice)):
             for padrao, chave in TIPOS:
                 if padrao.match(linha):
                     numero = NUMERO.search(linha)
@@ -238,7 +258,8 @@ def cabecalho_normativo_pendente(bloco):
     possiveis = re.finditer(r"^\s*((?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d))", bloco, re.M|re.I)
     for possivel in possiveis:
         antes = bloco[:possivel.start(1)].split("\n")
-        if len(antes) < 2 or not termina_no_meio_da_frase(antes[-2]):
+        if ((len(antes) < 2 or not termina_no_meio_da_frase(antes[-2]))
+                and not citacao_em_ementa_de_portaria(antes, len(antes) - 1)):
             return bloco[possivel.start(1):].splitlines()[0]
     return ""
 

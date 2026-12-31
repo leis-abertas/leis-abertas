@@ -15,7 +15,9 @@ import urllib.parse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from baixar_federal import carregar_indice, montar, numero_oficial
-from comum import Rede, texto_pdf_para_md, yaml_str
+import copia_federal
+import copia_original
+from comum import Rede, texto_pdf_para_md
 import ritmo
 
 RAIZ = Path(__file__).resolve().parent.parent / "federal"
@@ -35,9 +37,20 @@ def obter(rede, url, path):
     return bruto
 
 
+def caminho_do_tomo(url):
+    return CACHE / (urllib.parse.urlparse(url).path.rsplit("/", 1)[-1] + ".gz")
+
+
+def campos_do_tomo(url, ano_do_tomo):
+    """O tomo serve a várias normas: vai uma vez só, para o item do ano em que começa."""
+    cache = caminho_do_tomo(url)
+    return copia_original.campos(gzip.decompress(cache.read_bytes()), "federal", "resolucoes-senado",
+                                 ano_do_tomo, cache.name)
+
+
 def extrair_pdf(rede, url):
     nome = urllib.parse.urlparse(url).path.rsplit("/", 1)[-1]
-    bruto = obter(rede, url, CACHE / (nome + ".gz"))
+    bruto = obter(rede, url, caminho_do_tomo(url))
     if not bruto.startswith(b"%PDF"):
         raise ValueError("fonte não é PDF: " + url)
     path = CACHE / (nome + ".txt.gz")
@@ -108,6 +121,9 @@ class ColetorRSFColetaneas(Coletor):
         self.ap = ap
         return ap.parse_args()
 
+    def regrava_normas(self, a):
+        return a.revalidar and not a.somente_auditar
+
     def destinos(self, a):
         return ["federal"]
 
@@ -115,6 +131,7 @@ class ColetorRSFColetaneas(Coletor):
         ap = self.ap
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(RAIZ / "_falhas_rsf_coletaneas.jsonl")
+        copia_original.registrar_falhas_em(RAIZ / "_falhas_rsf_coletaneas.jsonl")
         if a.limite_tomos < 0:
             ap.error("limite inválido")
         rede = Rede()
@@ -189,7 +206,7 @@ class ColetorRSFColetaneas(Coletor):
                     if not a.somente_auditar:
                         path = Path(info["md"])
                         path.parent.mkdir(parents=True, exist_ok=True)
-                        cab = "---\n" + "".join(k + ": " + ("null" if v is None else yaml_str(str(v))) + "\n" for k, v in meta.items()) + "---\n"
+                        cab = copia_federal.cabecalho_rsf(meta, campos_do_tomo(url, inicio))
                         novo = cab + "# " + d["normaNome"] + "\n\n" + corpo
                         if path.exists() and path.read_text() != novo:
                             antigo = path.read_bytes()

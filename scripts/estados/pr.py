@@ -157,7 +157,7 @@ def processar(it):
         ("versao_texto", "compilada (Casa Civil do Paraná)"),
         ("fonte", url),
     ]
-    gravar(md, fonte, trecho, meta, f"# {titulo}\n\n{corpo}")
+    gravar(md, fonte, trecho, meta, f"# {titulo}\n\n{corpo}", original=bruto)
     return "ok", None
 
 

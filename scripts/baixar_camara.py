@@ -23,6 +23,8 @@ from functools import lru_cache
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import Rede, decodificar, yaml_str, texto_pdf_para_md
+import copia_federal
+import copia_original
 import ritmo
 from html2md import convert
 
@@ -147,10 +149,25 @@ def identificar(d, tipo):
     return info
 
 
+def caminho_cache(url, extensao=".html"):
+    return CACHE / (hashlib.sha256(url.encode()).hexdigest() + extensao + ".gz")
+
+
+def caminho_original(url):
+    """Onde ficam os bytes como vieram da fonte. O `.html.gz` é o texto já decodificado, regravado em UTF-8."""
+    return caminho_cache(url, ".pdf" if url.lower().endswith(".pdf") else ".bruto.html")
+
+
+def original(url):
+    """Vazio quando só há o cache antigo: não é o original, então nada é enviado."""
+    path = caminho_original(url)
+    return gzip.decompress(path.read_bytes()) if path.exists() else b""
+
+
 def obter(rede, url):
     if urllib.parse.urlparse(url).hostname not in {"www.camara.leg.br", "www2.camara.leg.br"}:
         raise ValueError(f"fonte não autorizada: {url}")
-    path = CACHE / (hashlib.sha256(url.encode()).hexdigest() + ".html.gz")
+    path = caminho_cache(url)
     if path.exists():
         return gzip.decompress(path.read_bytes()).decode("utf-8")
     st, bruto, ct = rede.get(url, timeout=60)
@@ -160,9 +177,10 @@ def obter(rede, url):
     if any(x in s.lower() for x in ("verify you are human", "verifique que você é humano", "captcha-container")):
         raise RuntimeError(f"bloqueio da fonte: {url}")
     CACHE.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_bytes(gzip.compress(s.encode("utf-8")))
-    tmp.replace(path)
+    for destino, dados in ((caminho_original(url), bruto), (path, s.encode("utf-8"))):
+        tmp = destino.with_suffix(".tmp")
+        tmp.write_bytes(gzip.compress(dados))
+        tmp.replace(destino)
     return s
 
 
@@ -209,7 +227,7 @@ def corpo_norma(s):
 def corpo_pdf(rede, url):
     if urllib.parse.urlparse(url).hostname not in {"www.camara.leg.br", "www2.camara.leg.br"}:
         raise ValueError(f"fonte não autorizada: {url}")
-    path = CACHE / (hashlib.sha256(url.encode()).hexdigest() + ".pdf.gz")
+    path = caminho_cache(url, ".pdf")
     if path.exists():
         bruto = gzip.decompress(path.read_bytes())
     else:
@@ -302,6 +320,8 @@ def processar(rede, d, tipo="camara"):
                "url_metadados": d["url"], "baixado_em": dt.date.today().isoformat()}
     if info.get("urn"):
         valores["urn"] = info["urn"]
+    copia = copia_federal.campos(original(url_texto), path, caminho_original(url_texto).name)
+    valores = copia_federal.com_campos(valores, copia)
     linhas = ["---"]
     for k, v in valores.items():
         linhas.append(f"{k}: {'null' if v is None else str(v).lower() if isinstance(v, bool) else v if k in ('data', 'baixado_em') else yaml_str(v)}")
@@ -447,6 +467,7 @@ class ColetorCamara(Coletor):
         ap = self.ap
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(RAIZ / "_falhas_camara.jsonl")
+        copia_original.registrar_falhas_em(RAIZ / "_falhas_camara.jsonl")
         if a.completar_urns:
             return completar_urns()
         if a.auditar_indices:

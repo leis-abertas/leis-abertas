@@ -81,7 +81,8 @@ TIPOS_CANONICOS.update(tipo for _, tipo in CANONICO.values())
 
 ORDEM_CAMPOS = [
     "titulo", "uf", "tipo", "numero", "data", "ano", "ementa", "situacao", "revogada",
-    "versao_texto", "publicacao", "data_publicacao", "urn", "fonte", "arquivo", "baixado_em",
+    "versao_texto", "publicacao", "data_publicacao", "urn", "fonte", "arquivo", "arquivo_sha256", "arquivo_bytes", "arquivo_copia",
+    "baixado_em",
 ]
 
 CAMPO = re.compile(r"^(\w+):(.*)$")

@@ -170,6 +170,16 @@ class Conferencia(Base):
                 self.cliente(resposta).conferir(DADOS, "item", "a.pdf")
 
 
+class Conta(Base):
+    def test_dono_do_item_e_conta_das_chaves(self):
+        item = json.dumps({"metadata": {"uploader": "outra@x"}}).encode()
+        cliente = self.cliente((200, {}, item), (200, {}, b"{}"), (200, {}, b'{"username": "eu@x"}'), (200, {}, b"{}"))
+
+        self.assertEqual(("outra@x", None, "eu@x"), (cliente.dono("item"), cliente.dono("novo"), cliente.conta()))
+        with self.assertRaises(ia.ErroInternetArchive):  # chaves recusadas: sem usuário
+            cliente.conta()
+
+
 class CarregarCredenciais(unittest.TestCase):
     def arquivo(self, texto):
         pasta = tempfile.TemporaryDirectory()

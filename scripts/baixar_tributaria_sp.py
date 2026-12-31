@@ -13,6 +13,8 @@ import subprocess
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
+import copia_federal
+import copia_original
 from comum import Rede, yaml_str
 from html2md import convert
 
@@ -45,6 +47,10 @@ def transcricao_anexo(pdf, tabelas=None):
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
+
+
+def enviar_original(dados, nome):
+    return copia_original.campos(dados, 'SP', 'sao-paulo-decretos', 2026, nome)
 
 
 class ColetorTributariaSP(Coletor):
@@ -102,6 +108,8 @@ class ColetorTributariaSP(Coletor):
                 'fonte': URL, 'fonte_texto': URL, 'fonte_anexo': url_anexo,
                 'sha256_fonte': sha(html), 'sha256_anexo': sha(bruto), 'sha256_texto': sha(corpo.encode()),
                 'baixado_em': dt.date.today().isoformat()}
+        meta = copia_federal.com_campos(meta, enviar_original(html, origem.name))
+        enviar_original(bruto, anexo.name)  # o cabeçalho descreve o principal, o HTML
         saida = '\n'.join(['---'] + [k + ': ' + yaml_str(v) for k,v in meta.items()] + ['revogada: null', '---', '', '# ' + titulo, '', corpo, ''])
         destino.parent.mkdir(parents=True, exist_ok=True)
         with destino.open('x') as f:

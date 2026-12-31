@@ -12,7 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from baixar_federal import carregar_indice, montar, numero_oficial
 from baixar_rsf_coletaneas import MESES
-from comum import Rede, yaml_str
+import copia_federal
+import copia_original
+from comum import Rede
 import ritmo
 from html2md import convert
 
@@ -39,6 +41,11 @@ def extrair(html):
             continue
         blocos.append((m[1],data,corpo))
     return blocos
+
+
+def campos_da_pagina(bruto, nome_fonte):
+    """A página reúne resoluções de vários anos: vai uma vez só, para o item sem ano."""
+    return copia_original.campos(bruto, "federal", "resolucoes-senado", None, nome_fonte)
 
 
 class ColetorRSFConselhos(Coletor):
@@ -77,7 +84,7 @@ class ColetorRSFConselhos(Coletor):
                 if path.exists():
                     continue
                 meta={"titulo":d["normaNome"],"tipo":info["nome"],"numero":numero,"data":data,"ementa":d.get("ementa",""),"urn":info["urn"],"revogada":None,"versao_texto":"reprodução na página institucional oficial do Senado","fonte":url,"id_senado":d["id"],"sha256_html_fonte":hashlib.sha256(bruto).hexdigest(),"sha256_texto":hashlib.sha256(corpo.encode()).hexdigest(),"baixado_em":dt.date.today().isoformat()}
-                cab="---\n"+"".join(k+": "+("null" if v is None else yaml_str(str(v)))+"\n" for k,v in meta.items())+"---\n"
+                cab=copia_federal.cabecalho_rsf(meta,campos_da_pagina(bruto,cache.name))
                 path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_text(cab+"\n# "+d["normaNome"]+"\n\n"+corpo+"\n")
                 with (RAIZ/"_recuperacoes_rsf_conselhos.jsonl").open("a") as f:

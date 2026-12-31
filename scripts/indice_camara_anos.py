@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baixar_camara as camara
+import copia_original
 from comum import Rede
 import ritmo
 
@@ -70,6 +71,8 @@ def indice_ano(rede, ano, pasta):
 
 def coletar_textos(rede, docs):
     cont = {"ok": 0, "pulado": 0, "erro": 0}
+    copia_original.ativar()
+    copia_original.registrar_falhas_em(camara.RAIZ / "_falhas_camara.jsonl")
     for doc in docs:
         try:
             cont[camara.processar(rede, doc, "dlg")] += 1

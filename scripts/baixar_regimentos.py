@@ -7,7 +7,9 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
-from baixar_camara import corpo_norma, obter
+from baixar_camara import caminho_original, corpo_norma, obter, original
+import copia_federal
+import copia_original
 from comum import Rede, texto_pdf_para_md, yaml_str
 from html2md import convert
 
@@ -40,6 +42,7 @@ class ColetorRegimentos(Coletor):
                 continue
             if slug == "camara":
                 corpo = convert(corpo_norma(obter(rede, url)))
+                bruto, nome_fonte = original(url), caminho_original(url).name
             else:
                 pdf = cache / f"regimento-{slug}.pdf"
                 if not pdf.exists():
@@ -52,6 +55,7 @@ class ColetorRegimentos(Coletor):
                 r = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
                                    capture_output=True, check=True, timeout=60)
                 corpo = texto_pdf_para_md(r.stdout.decode("utf-8"))
+                bruto, nome_fonte = pdf.read_bytes(), pdf.name
             if len(corpo) < 50000 or not re.search(re.escape(artigo_final).replace(r"\ ", r"\s+"), corpo):
                 raise ValueError(f"extração incompleta: {slug}")
             valores = {"titulo": titulo, "tipo": "Regimento Interno", "numero": numero, "data": data,
@@ -59,6 +63,8 @@ class ColetorRegimentos(Coletor):
                        "fonte": url, "baixado_em": dt.date.today().isoformat()}
             if atualizado:
                 valores["atualizado_ate"] = atualizado
+            copia = copia_original.campos(bruto, "federal", "regimentos", data[:4], nome_fonte)
+            valores = copia_federal.com_campos(valores, copia)
             linhas = ["---"]
             for k, v in valores.items():
                 linhas.append(f"{k}: {str(v).lower() if isinstance(v, bool) else v if k in ('data', 'baixado_em') else yaml_str(v)}")

@@ -42,6 +42,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
+import copia_federal
+import copia_original
 import ritmo
 from datas import data_do_texto  # noqa: E402
 from html2md import convert  # noqa: E402
@@ -374,12 +376,13 @@ def processar(ato, data, limite, orgaos_alvo):
     data_na_fonte = assinatura if assinatura and assinatura > data.isoformat() else None
     if data_na_fonte:
         assinatura = ""
+    copia = copia_original.campos(bruto, "federal", f"reguladores-{orgao}-{pasta}", ano, os.path.basename(fonte))
     cab = ["---", f"titulo: {yaml_str(titulo)}", f"orgao: {yaml_str(ato.get('hierarchyStr') or '')}",
            f"tipo: {yaml_str(tipo_nome)}", f"numero: {yaml_str(num.group(1).replace('.', '') if num else '')}",
            f"data: {assinatura or yaml_str('')}", "revogada: null", 'versao_texto: "publicação original"',
            f"publicacao: {yaml_str('DOU de ' + data.strftime('%d/%m/%Y') + ', seção 1, p. ' + str(ato.get('numberPage') or ''))}",
            f"data_publicacao: {data.isoformat()}", f"edicao: {yaml_str(ato.get('editionNumber') or '')}",
-           f"fonte: {yaml_str(url)}", f"sha256_html_fonte: {sha_fonte}",
+           f"fonte: {yaml_str(url)}", *copia_federal.linhas(copia), f"sha256_html_fonte: {sha_fonte}",
            f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
     if data_na_fonte:
         cab[-2:-2] = [f"data_na_fonte: {data_na_fonte}",
@@ -418,6 +421,7 @@ class ColetorDOU(Coletor):
         ap = self.ap
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+        copia_original.registrar_falhas_em(os.path.join(RAIZ, "_falhas.jsonl"))
 
         de = dt.date.fromisoformat(a.de)
         ate = min(dt.date.fromisoformat(a.ate), dt.datetime.now(ZoneInfo("America/Recife")).date())

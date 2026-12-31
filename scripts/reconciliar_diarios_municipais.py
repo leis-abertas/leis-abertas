@@ -16,6 +16,7 @@ import sys
 import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baixar_municipal as municipal
+import copia_original
 from auditar_municipal import metadados
 from comum import yaml_str
 from extrair_diario_municipal import VERSAO, SHA_EXTRATOR, caminhos_cache
@@ -111,6 +112,8 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
     municipal.MUNICIPIOS.clear()
     municipal.municipios_ibge()
     texto=municipal.texto_do_pdf(str(pdf))
+    # a reconciliação não usa a rede: a cópia da edição vem dos documentos que ela substitui
+    municipal.EXTRACAO_ATUAL["copia"]=copia_original.preservar([p.read_text() for p in anteriores],Path(pdf).read_bytes())
     municipal.RAIZ=str(trabalho/"municipais")
     blocos={};falhas=[];referencias=[]
     for uf,cidade,bloco,codigo in municipal.atos(texto):

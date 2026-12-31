@@ -11,6 +11,7 @@ import re
 import sys
 from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import copia_original
 from auditar_textos_articulados_sapl import conferir
 from auditar_epigrafes_literais_sapl import numero, normal
 from auditar_municipal import metadados
@@ -18,6 +19,15 @@ from comum import normalizar_chave, slugify, yaml_str
 from repositorios import exigir_links
 import datetime as dt
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def campos_do_original(prova, uf, municipio, categoria, ano):
+    """Envia o HTML capturado, conferido pelo hash da prova, e devolve os campos `arquivo_*`."""
+    bruto = (ROOT / prova['arquivo']).read_bytes()
+    if sha(bruto) != prova['sha256']:
+        raise ValueError('HTML capturado diverge da prova')
+    nome = Path(prova['arquivo']).name
+    return dict(copia_original.campos(bruto, uf, municipio + '-' + categoria, ano, nome))
 
 
 def sha(b):
@@ -49,6 +59,8 @@ def main():
     ibge = {str(r['id']): r for r in json.loads(ibge_path.read_text())}
     exigir_links(*{f"municipais/{ibge[c['codigo_ibge']]['regiao-imediata']['regiao-intermediaria']['UF']['sigla']}" for c in candidates})
     a.saida.mkdir(exist_ok=False)
+    copia_original.ativar()
+    copia_original.registrar_falhas_em(ROOT / 'municipais/_falhas.jsonl')
     hosts = sorted({r['host'] for r in candidates})
     ta_index = {}
     houses = {}
@@ -128,7 +140,7 @@ def main():
                 raise ValueError('Destino já existe')
             cuts = ', '.join(details['cortes_de_vigencia_declarados']) or 'corte de atualização não declarado'
             version = ('versão padrão pública do texto articulado oficial, capturada em 20/10/2026; ' + cuts + '; dispositivos desativados excluídos, marcadores de revogação e notas preservados; HTML integral com histórico mantido; sem certificação de vigência integral')
-            meta = {'titulo': details['titulo_literal'], 'tipo': details['tipo_canonico'], 'tipo_na_fonte': details['tipo_oficial'], 'numero': str(norm['numero']), 'data': norm['data'], 'municipio': city['nome'], 'uf': uf, 'codigo_ibge': str(city['id']), 'origem_data': 'número e data confirmados na epígrafe literal do HTML oficial e nas APIs de norma e texto articulado', 'versao_texto': version, 'fonte': url, 'fonte_texto': candidate['prova_frontend']['url_final'], 'sha256_fonte': candidate['prova_frontend']['sha256'], 'sha256_texto': sha(body.encode()), 'baixado_em': '2026-10-20'}
+            meta = {'titulo': details['titulo_literal'], 'tipo': details['tipo_canonico'], 'tipo_na_fonte': details['tipo_oficial'], 'numero': str(norm['numero']), 'data': norm['data'], 'municipio': city['nome'], 'uf': uf, 'codigo_ibge': str(city['id']), 'origem_data': 'número e data confirmados na epígrafe literal do HTML oficial e nas APIs de norma e texto articulado', 'versao_texto': version, 'fonte': url, **campos_do_original(candidate['prova_frontend'], uf, city['nome'], details['categoria'], norm['ano']), 'fonte_texto': candidate['prova_frontend']['url_final'], 'sha256_fonte': candidate['prova_frontend']['sha256'], 'sha256_texto': sha(body.encode()), 'baixado_em': '2026-10-20'}
             result = '\n'.join(['---'] + [k + ': ' + yaml_str(v) for k, v in meta.items()] + ['revogada: null', '---', '', '# ' + meta['titulo'], '', body, ''])
             target.parent.mkdir(parents=True, exist_ok=True)
             with target.open('x') as f:

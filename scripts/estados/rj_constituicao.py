@@ -4,11 +4,13 @@ import fcntl
 import gzip
 import hashlib
 import html
+import io
 import json
 import os
 import re
 import sys
 import urllib.parse
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,6 +34,22 @@ def obter(route):
         raise RuntimeError(f"ALERJ HTTP {st}: {route}")
     cache.write_bytes(gzip.compress(raw))
     return raw
+
+
+def zip_das_secoes(secoes):
+    """Os mesmos bytes a cada execução (data fixa, sem compressão), para o envio não se repetir."""
+    saida = io.BytesIO()
+    with zipfile.ZipFile(saida, "w") as pacote:
+        for numero, secao in enumerate(secoes, 1):
+            entrada = zipfile.ZipInfo(f"secao-{numero:03d}.html", date_time=(1980, 1, 1, 0, 0, 0))
+            entrada.create_system = 3
+            pacote.writestr(entrada, secao)
+    return saida.getvalue()
+
+
+def gravar_compilacao(md, fonte, secoes, meta, corpo_md):
+    """A junção não é um arquivo da fonte: a cópia é um .zip com as seções como baixadas."""
+    gravar(md, fonte, b"\n".join(secoes), meta, corpo_md, original=zip_das_secoes(secoes))
 
 
 class ColetorRJConstituicao(Coletor):
@@ -92,7 +110,7 @@ class ColetorRJConstituicao(Coletor):
                 ("tipo", "Constituição Estadual"), ("numero", ""), ("data", "1989-10-05"),
                 ("ementa", ""), ("versao_texto", "Compilação ALERJ; data-limite global não declarada"),
                 ("fonte", BASE)]
-        gravar(md, fonte, b"\n".join(fontes), meta, "# Constituição do Estado do Rio de Janeiro\n\n" + corpo)
+        gravar_compilacao(md, fonte, fontes, meta, "# Constituição do Estado do Rio de Janeiro\n\n" + corpo)
         print(f"[RJ] salvo: {len(docs)} seções, {len(corpo)} caracteres", flush=True)
 
 

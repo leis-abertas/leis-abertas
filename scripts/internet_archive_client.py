@@ -148,6 +148,9 @@ class InternetArchiveClient:
         self._abrir = abrir or ritmo.criar_opener().open
         self._dormir = dormir
 
+    def url_publica(self, item, nome):
+        return f"{URL_PUBLICA}/{_caminho(item, nome)}"
+
     def enviar(self, dados, item, nome, metadados=None):
         """Envia os bytes como o arquivo `nome` do item, criando o item se preciso."""
         if not dados:
@@ -163,18 +166,50 @@ class InternetArchiveClient:
             **_cabecalhos_de_metadados(metadados or {}),
         }
         self._pedir("PUT", f"{URL_ENVIO}/{caminho}", cabecalhos, dados)
-        return Copia(f"{URL_PUBLICA}/{caminho}", hashlib.sha256(dados).hexdigest(), len(dados))
+        return Copia(self.url_publica(item, nome), hashlib.sha256(dados).hexdigest(), len(dados))
 
     def conferir(self, dados, item, nome):
         """True se o item já tem `nome` com o mesmo tamanho e MD5; False se falta ou difere."""
         _caminho(item, nome)
-        resposta = self._pedir("GET", f"{URL_METADADOS}/{item}", {})
+        return (nome, str(len(dados)), hashlib.md5(dados).hexdigest()) in self.listar(item)
+
+    def listar(self, item):
+        """{(nome, tamanho, md5)} dos arquivos que o item já tem; vazio se ele não existe."""
+        metadados = self._metadados(item)
         try:
-            arquivos = json.loads(resposta).get("files", [])
-            existentes = {(a.get("name"), str(a.get("size")), a.get("md5")) for a in arquivos}
-        except (ValueError, TypeError, AttributeError) as e:  # não é JSON ou não tem o formato esperado
+            return {(a.get("name"), str(a.get("size")), a.get("md5")) for a in metadados.get("files", [])}
+        except (TypeError, AttributeError) as e:
             raise ErroInternetArchive(f"resposta de metadados ilegível para o item {item}") from e
-        return (nome, str(len(dados)), hashlib.md5(dados).hexdigest()) in existentes
+
+    def dono(self, item):
+        """A conta que criou o item (o campo público `uploader`), ou None se ele não diz."""
+        try:
+            return self._metadados(item).get("metadata", {}).get("uploader")
+        except AttributeError as e:
+            raise ErroInternetArchive(f"resposta de metadados ilegível para o item {item}") from e
+
+    def conta(self):
+        """O usuário das chaves, no mesmo formato do `uploader` dos itens."""
+        autorizacao = f"LOW {self._credenciais.acesso}:{self._credenciais.segredo}"
+        resposta = self._pedir("GET", f"{URL_ENVIO}/?check_auth=1", {"Authorization": autorizacao})
+        usuario = self._objeto(resposta, "da conta").get("username")
+        if not usuario:
+            raise ErroInternetArchive("o Internet Archive não informou a conta das chaves")
+        return usuario
+
+    def _metadados(self, item):
+        if not ITEM_VALIDO.fullmatch(item):
+            raise ValueError(f"identificador de item inválido: {item!r}")
+        return self._objeto(self._pedir("GET", f"{URL_METADADOS}/{item}", {}), f"de metadados do item {item}")
+
+    def _objeto(self, resposta, origem):
+        try:
+            objeto = json.loads(resposta)
+        except ValueError as e:
+            raise ErroInternetArchive(f"resposta {origem} ilegível") from e
+        if not isinstance(objeto, dict):
+            raise ErroInternetArchive(f"resposta {origem} ilegível")
+        return objeto
 
     def _pedir(self, metodo, url, cabecalhos, dados=None):
         """Faz o pedido, repetindo só o que é temporário."""

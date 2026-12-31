@@ -175,8 +175,9 @@ def reconciliar(uf, aplicar=False):
         if normalizar(corpo_antigo) != normalizar(corpo_alias):
             raise ValueError(f"corpos divergentes exigem revisão manual: {alias}")
         ma, mb = metadados(antigo), metadados(alias)
-        if {k: v for k, v in ma.items() if k != "baixado_em"} != {
-                k: v for k, v in mb.items() if k != "baixado_em"}:
+        ignorados = ("baixado_em", "arquivo_sha256", "arquivo_bytes", "arquivo_copia")  # não são a identidade
+        if {k: v for k, v in ma.items() if k not in ignorados} != {
+                k: v for k, v in mb.items() if k not in ignorados}:
             raise ValueError(f"metadados divergentes exigem revisão manual: {alias}")
         limpar = corpo_antigo != corpo_alias
         registros.append({"preservado": str(antigo), "removido": str(alias),

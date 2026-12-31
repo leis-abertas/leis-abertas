@@ -12,7 +12,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
-from comum import Rede, documento_para_md, normalizar_chave, yaml_str
+import copia_original
+from comum import Rede, com_campos_da_copia, documento_para_md, normalizar_chave, yaml_str
 
 RAIZ = Path(__file__).resolve().parent.parent
 CATALOGO = [{
@@ -81,7 +82,8 @@ class ColetorCapitaisDocumentos(Coletor):
             meta = {k: item[k] for k in ('titulo','tipo','numero','data','municipio','uf','codigo_ibge','versao_texto','fonte','fonte_texto')}
             meta.update({'sha256_fonte': hashlib.sha256(bruto).hexdigest(),
                          'sha256_texto': hashlib.sha256(corpo.encode()).hexdigest(), 'baixado_em': dt.date.today().isoformat()})
-            texto = '\n'.join(['---'] + [k + ': ' + yaml_str(v) for k,v in meta.items()]
+            copia = copia_original.campos(bruto, uf, slug + '-' + item['categoria'], item['data'][:4], item['cache'])
+            texto = '\n'.join(['---'] + [k + ': ' + yaml_str(v) for k,v in com_campos_da_copia(list(meta.items()), copia)]
                               + ['revogada: null', '---', '', '# ' + item['titulo'], '', corpo, ''])
             destino.parent.mkdir(parents=True, exist_ok=True)
             with destino.open('x') as f:

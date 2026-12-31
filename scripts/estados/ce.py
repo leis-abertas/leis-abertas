@@ -85,7 +85,7 @@ def processar(id_):
         ("versao_texto", "texto do BELT (Assembleia Legislativa)"),
         ("fonte", url),
     ]
-    gravar(md, fonte, texto_html, meta, f"# {titulo}\n\n{corpo}")
+    gravar(md, fonte, texto_html, meta, f"# {titulo}\n\n{corpo}", original=bruto)
     return "ok", None
 
 

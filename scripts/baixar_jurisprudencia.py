@@ -25,6 +25,7 @@ import csv
 import html
 import hashlib
 import datetime as dt
+import functools
 import json
 import os
 import re
@@ -37,6 +38,8 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import Limitador, yaml_str  # noqa: E402
+import copia_federal
+import copia_original
 import ritmo
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jurisprudencia"))
@@ -54,6 +57,16 @@ def registrar_falha(fonte, erro, url=""):
         f.write(json.dumps({"fonte": fonte, "url": url, "erro": str(erro),
                             "data": dt.datetime.now().isoformat()}, ensure_ascii=False) + "\n")
     print(f"{fonte}: falhou: {str(erro)[:160]}", flush=True)
+
+
+def linhas_da_copia(dados, pasta, nome, ano=None):
+    """Envia o original e devolve as linhas `arquivo_*` do cabeçalho."""
+    return copia_federal.linhas(copia_original.campos(dados, "federal", "jurisprudencia-" + pasta, ano, nome))
+
+
+def linhas_do_arquivo(caminho, pasta, ano=None):
+    with open(caminho, "rb") as f:
+        return linhas_da_copia(f.read(), pasta, os.path.basename(caminho), ano)
 
 
 def cortar(texto, cabecalho):
@@ -210,6 +223,7 @@ def bnp_stf(limite, refazer=False, tribunal="STF", atualizar_indice=False):
                       "ordenacao": "Text", "nr": "", "pagina": pagina, "tamanhoPagina": 50,
                       "orgaos": [tribunal], "tipos": especies}
             cache = os.path.join(RAIZ, "_fonte", "bnp", (pasta if tribunal == "STF" else tribunal.lower() + "-" + pasta) + "-todos", f"pagina-{pagina}.json")
+            bruto_resposta = b""
             try:
                 if os.path.exists(cache) and not refazer and not atualizar_indice:
                     with open(cache, encoding="utf-8") as f:
@@ -249,6 +263,8 @@ def bnp_stf(limite, refazer=False, tribunal="STF", atualizar_indice=False):
                     if len(vistos) < dados["total"]:
                         raise RuntimeError("BNP encerrou paginação antes do total informado")
                     break
+                copia = functools.cache(lambda dados=bruto_resposta: linhas_da_copia(
+                    dados, "bnp", hashlib.sha256(dados).hexdigest() + ".json"))
                 for registro in dados["resultados"]:
                     if registro["orgao"] != tribunal or registro["tipo"] not in especies:
                         raise RuntimeError("BNP retornou registro fora do filtro")
@@ -276,6 +292,7 @@ def bnp_stf(limite, refazer=False, tribunal="STF", atualizar_indice=False):
                                 with open(destino + ".tmp", "w", encoding="utf-8") as f:
                                     f.write(anterior + adicional)
                                 os.replace(destino + ".tmp", destino)
+                                copia()  # a versão nova também é um original; o cabeçalho fica como está
                                 cont["ok"] += 1
                             continue
                     titulo = f"{tipos[tipo]} nº {numero} do {tribunal}"
@@ -285,7 +302,7 @@ def bnp_stf(limite, refazer=False, tribunal="STF", atualizar_indice=False):
                            f"id_bnp: {yaml_str(registro['id'])}",
                            f"atualizacao_fonte: {yaml_str(registro.get('ultimaAtualizacao', ''))}",
                            'versao_texto: "Banco Nacional de Precedentes do CNJ"', f"fonte: {yaml_str(url)}",
-                           f"baixado_em: {dt.date.today().isoformat()}", "---", "", f"# {titulo}", ""]
+                           *copia(), f"baixado_em: {dt.date.today().isoformat()}", "---", "", f"# {titulo}", ""]
                     for campo, titulo_campo in [("questao", "Questão"), ("tese", "Tese"), ("situacao", "Situação")]:
                         if registro.get(campo):
                             cab.extend([f"## {titulo_campo}", "", registro[campo], ""])
@@ -322,6 +339,7 @@ def tnu_sumulas(limite, refazer=False):
     if [int(m.group(1)) for m in itens] != list(range(1, 84)):
         raise RuntimeError("seção histórica TNU não contém exatamente os enunciados 1 a 83")
     cont = {"ok": 0, "pulado": 0}
+    copia = functools.cache(lambda: linhas_do_arquivo(pdf, "tnu"))
     for i, m in enumerate(itens):
         numero = m.group(1)
         corpo = limpar(secao[m.end():itens[i + 1].start() if i + 1 < len(itens) else len(secao)])
@@ -334,7 +352,7 @@ def tnu_sumulas(limite, refazer=False):
                f"numero: {yaml_str(numero)}", 'data:',
                'versao_texto: "enunciado reproduzido na edição histórica CJF de 2016"',
                'situacao: "situação atual não verificada; texto histórico de 2016"',
-               f"fonte: {yaml_str(url)}", f"baixado_em: {dt.date.today().isoformat()}"]
+               f"fonte: {yaml_str(url)}", *copia(), f"baixado_em: {dt.date.today().isoformat()}"]
         if re.search(r"[Cc]ancelad[ao]", corpo):
             cab.append('revogada: true')
         cab.extend(["---", "", f"# {titulo}", "", corpo, ""])
@@ -359,6 +377,7 @@ def tnu_sumulas_complementares(limite, refazer=False):
     if [n["numero"] for n in dados["sumulas"]] != list(range(84, 90)):
         raise RuntimeError("complemento TNU sem sequência 84–89")
     cont = {"ok": 0, "pulado": 0}
+    copia = functools.cache(lambda: linhas_do_arquivo(pdf, "tnu"))
     for n in dados["sumulas"]:
         destino = os.path.join(RAIZ, "tnu", "sumulas", f"sumula-{n['numero']}.md")
         if os.path.exists(destino) and not refazer:
@@ -373,6 +392,8 @@ def tnu_sumulas_complementares(limite, refazer=False):
         if n.get("data_cancelamento"):
             meta["data_cancelamento"] = n["data_cancelamento"]
         cab = ["---"] + [f"{k}: {yaml_str(v)}" for k, v in meta.items()]
+        depois_da_fonte = list(meta).index("fonte") + 2  # o "---" ocupa a primeira linha
+        cab[depois_da_fonte:depois_da_fonte] = copia()
         if n.get("data_cancelamento"):
             cab.append("revogada: true")
         cab.extend(["---", "", f"# {titulo}", "", n["texto"], ""])
@@ -409,6 +430,7 @@ def regimentos(limite, refazer=False):
             cab = ["---", f"titulo: {yaml_str(titulo)}", f"tribunal: {yaml_str(slug.upper())}",
                    'tipo: "Regimento interno"', 'numero: ""', f"data: {data}", 'revogada: false',
                    f"versao_texto: {yaml_str(versao)}", f"fonte: {yaml_str(url)}",
+                   *linhas_do_arquivo(pdf, "regimentos", data[:4]),
                    f"baixado_em: {dt.date.today().isoformat()}", "---", "", f"# {titulo}", "", corpo, ""]
             os.makedirs(os.path.dirname(destino), exist_ok=True)
             with open(destino + ".tmp", "w", encoding="utf-8") as f:
@@ -465,7 +487,7 @@ def stm_sumulas(limite, refazer=False):
         cab = ["---", f"titulo: {yaml_str(titulo)}", 'tribunal: "STM"', 'tipo: "Súmula"',
                f"numero: {yaml_str(numero)}", "data:",
                f"revogada: {'true' if cancelada else 'false'}",
-               'versao_texto: "publicação do tribunal"', f"fonte: {yaml_str(url)}",
+               'versao_texto: "publicação do tribunal"', f"fonte: {yaml_str(url)}", *linhas_do_arquivo(pdf, "stm"),
                f"baixado_em: {dt.date.today().isoformat()}", "---", "", f"# {titulo}", "", corpo, ""]
         os.makedirs(os.path.dirname(destino), exist_ok=True)
         with open(destino + ".tmp", "w", encoding="utf-8") as f:
@@ -497,6 +519,7 @@ def tcu_sumulas(limite, refazer=False):
             raise RuntimeError("Súmula TCU sem número válido")
         grupos.setdefault(linha["NUMERO"], []).append(linha)
     cont = {"ok": 0, "pulado": 0}
+    copia = functools.cache(lambda: linhas_do_arquivo(cache, "tcu"))
     for numero, historico in grupos.items():
         destino = os.path.join(RAIZ, "outros-tribunais", "tcu", f"sumula-{numero}.md")
         if os.path.exists(destino) and not refazer:
@@ -509,7 +532,7 @@ def tcu_sumulas(limite, refazer=False):
         cab = ["---", f"titulo: {yaml_str(titulo)}", 'tribunal: "TCU"', 'tipo: "Súmula"',
                f"numero: {yaml_str(numero)}", f"data: {data}",
                f"revogada: {'true' if atual['VIGENTE'] == 'false' else 'false'}",
-               'versao_texto: "dados abertos do tribunal"', f"fonte: {yaml_str(url)}",
+               'versao_texto: "dados abertos do tribunal"', f"fonte: {yaml_str(url)}", *copia(),
                f"baixado_em: {dt.date.today().isoformat()}", "---", "", f"# {titulo}", ""]
         for registro in historico:
             cab.extend(["## Registro " + registro["KEY"], ""])
@@ -557,6 +580,7 @@ def stj_repetitivos(limite, refazer=False):
     for linha in linhas:
         if linha["tipoPrecedente"] == "Tema":
             grupos.setdefault(linha["numeroPrecedente"], []).append(linha)
+    copia = functools.cache(lambda: linhas_do_arquivo(cache, "stj"))
     for numero, historico in grupos.items():
         historico.sort(key=lambda r: (r["dataJulgamento"], int(r["sequencialPrecedente"])), reverse=True)
         linha = historico[0]
@@ -572,7 +596,7 @@ def stj_repetitivos(limite, refazer=False):
                'tipo: "Tema repetitivo"', f"numero: {yaml_str(numero)}",
                f"data: {linha['dataJulgamento']}", f"situacao: {yaml_str(linha['situacao'])}",
                f"sequencial_precedente: {yaml_str(linha['sequencialPrecedente'])}",
-               'versao_texto: "dados abertos do tribunal"', f"fonte: {yaml_str(recurso['url'])}",
+               'versao_texto: "dados abertos do tribunal"', f"fonte: {yaml_str(recurso['url'])}", *copia(),
                f"fonte_atualizada_em: {yaml_str(recurso['last_modified'])}",
                f"baixado_em: {dt.date.today().isoformat()}", "---", "", f"# {titulo}", ""]
         # Todos os campos não vazios são preservados; nenhuma data de afetação vira julgamento.
@@ -599,12 +623,16 @@ class ColetorJurisprudencia(Coletor):
         ap.add_argument("--somente", choices=["cadernos", "stj-repetitivos", "tcu-sumulas", "stm-sumulas", "tnu-sumulas", "regimentos", "bnp-stf", "bnp-outros"], help="limita a coleta à fonte indicada")
         return ap.parse_args()
 
+    def regrava_normas(self, a):
+        return a.refazer
+
     def destinos(self, a):
         return ["jurisprudencia"]
 
     def coletar(self, a):
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+        copia_original.registrar_falhas_em(os.path.join(RAIZ, "_falhas.jsonl"))
         limite = Limitador()
         cont = {"ok": 0, "pulado": 0}
 
@@ -668,6 +696,7 @@ class ColetorJurisprudencia(Coletor):
                 if len(bloco) > len(melhor.get(numero, "")):
                     melhor[numero] = bloco
 
+            copia = functools.cache(lambda pdf=pdf, tribunal=tribunal: linhas_do_arquivo(pdf, tribunal))
             n_ok = n_pulado = 0
             for numero, bloco in sorted(melhor.items(), key=lambda x: (len(x[0]), x[0])):
                 slug = f"{prefixo}-{numero.lower()}"
@@ -681,7 +710,7 @@ class ColetorJurisprudencia(Coletor):
                 cab = ["---", f"titulo: {yaml_str(titulo)}", f"tribunal: {yaml_str(tribunal.upper())}",
                        f"tipo: {yaml_str(tipo)}", f"numero: {yaml_str(numero)}", f"data: {data}",
                        f"revogada: {'true' if cancelada_no_caderno(corpo, tribunal, numero) else 'false'}", 'versao_texto: "caderno consolidado do tribunal"',
-                       f"fonte: {yaml_str(url)}", f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
+                       f"fonte: {yaml_str(url)}", *copia(), f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
                 os.makedirs(os.path.dirname(md), exist_ok=True)
                 tmp = md + ".tmp"
                 with open(tmp, "w", encoding="utf-8") as f:

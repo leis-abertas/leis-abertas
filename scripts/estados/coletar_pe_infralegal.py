@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 # -I não inclui a pasta do script, onde estão os módulos vizinhos
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 import pe
+import copia_original
 from comum import UA, caminhos, decodificar, html_para_md
 from datas import data_do_texto
 from coletor import Coletor
@@ -79,6 +80,7 @@ class ColetorColetarPEInfralegal(Coletor):
         if not re.fullmatch(r'\d{8}-\d{3}', args.lote) or not 1 <= args.limite <= 2000:
             parser.error('lote AAAAMMDD-NNN; limite entre 1 e 2000')
         raiz = Path(__file__).resolve().parents[2]
+        copia_original.registrar_falhas_em(raiz / 'estaduais/PE/_falhas.jsonl')
         lock = (raiz / 'estaduais/PE/_indice/retomada-lacunas-20261020.lock').open('a')
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         ids, chaves = existentes(raiz)

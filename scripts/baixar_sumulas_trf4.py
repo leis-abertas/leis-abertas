@@ -1,6 +1,7 @@
 """Súmulas do catálogo oficial TRF4, inclusive canceladas, com precedentes referenciados."""
 import argparse
 import datetime as dt
+import functools
 import hashlib
 import html
 import json
@@ -11,6 +12,8 @@ from urllib.parse import urljoin
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from comum import Rede, yaml_str
+import copia_federal
+import copia_original
 import ritmo
 
 RAIZ = Path(__file__).resolve().parent.parent / "jurisprudencia"
@@ -55,11 +58,15 @@ class ColetorSumulasTrf4(Coletor):
         ap.add_argument("--refazer", action="store_true")
         return ap.parse_args()
 
+    def regrava_normas(self, a):
+        return a.refazer
+
     def destinos(self, a):
         return ["jurisprudencia"]
 
     def coletar(self, a):
         ritmo.definir_rps(a.rps)
+        copia_original.registrar_falhas_em(RAIZ / "_indice/trf4/falhas.jsonl")
         cache = RAIZ / "_fonte/trf4/sumulas.html"
         try:
             if not cache.exists():
@@ -76,6 +83,8 @@ class ColetorSumulasTrf4(Coletor):
                 "sha256": hashlib.sha256(bruto).hexdigest(), "total": len(itens),
                 "processado_em": dt.date.today().isoformat(), "sumulas": itens}, ensure_ascii=False))
             ok = pulado = 0
+            # um envio só: todas as súmulas saem do mesmo catálogo
+            copia = functools.cache(lambda: copia_original.campos(bruto, "federal", "jurisprudencia-trf4", None, cache.name))
             for n in itens:
                 p = RAIZ / "trf4/sumulas" / f"sumula-{n['numero']}.md"
                 if p.exists() and not a.refazer:
@@ -89,6 +98,7 @@ class ColetorSumulasTrf4(Coletor):
                 if publicacao:
                     dia, mes, ano = publicacao.groups()
                     meta["data_publicacao"] = dt.date(int(ano), int(mes), int(dia)).isoformat()
+                meta = copia_federal.com_campos(meta, copia())
                 corpo = "\n\n".join(n["linhas"])
                 if n["precedentes"]:
                     corpo += "\n\n## Precedentes\n\n" + "\n".join(f"- [{label}]({url})" for url, label in n["precedentes"])

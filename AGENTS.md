@@ -10,19 +10,29 @@ São ~1,49 milhão de arquivos versionados e um `.git` de ~8,5 GB. Não percorra
 
 ## Comandos
 
-Rode tudo a partir da raiz, sempre com `python3 -I`. Não há build, lint, CI nem arquivo de dependências.
+Rode tudo a partir da raiz. Não há build, lint nem CI.
+
+As dependências ficam no `pyproject.toml` e são instaladas com o [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv sync                    # só a coleta
+uv sync --group auditoria  # coleta e auditorias
+uv sync --group test       # coleta, auditorias e testes
+```
+
+Use `uv run python -I` nos scripts que precisam de bibliotecas, com `--group auditoria` ou `--group test` conforme o caso: o `python3` do sistema não enxerga o ambiente instalado. Os demais rodam com `python3 -I`.
 
 ```sh
 # um arquivo de teste
-python3 -I -m unittest discover -s scripts -p test_progresso_integralidade.py
-python3 -I -m unittest discover -s scripts/estados -p test_ba_numero_epigrafe.py
+uv run --group test python -I -m unittest discover -s scripts -p test_progresso_integralidade.py
+uv run --group test python -I -m unittest discover -s scripts/estados -p test_ba_numero_epigrafe.py
 
 # um só teste, por parte do nome
-python3 -I -m unittest discover -s scripts -p test_progresso_integralidade.py -k excesso
+uv run --group test python -I -m unittest discover -s scripts -p test_progresso_integralidade.py -k excesso
 
 # toda a suíte (segundos); são dois diretórios
-python3 -I -m unittest discover -s scripts -p 'test_*.py'
-python3 -I -m unittest discover -s scripts/estados -p 'test_*.py'
+uv run --group test python -I -m unittest discover -s scripts -p 'test_*.py'
+uv run --group test python -I -m unittest discover -s scripts/estados -p 'test_*.py'
 
 # auditar uma pasta ou exatamente o que vai entrar no próximo commit
 python3 -I scripts/auditar.py estaduais/MS
@@ -35,7 +45,7 @@ python3 -I scripts/progresso.py --conferir
 mkdir -p scripts/bin && swiftc -O scripts/ocr.swift -o scripts/bin/ocr
 ```
 
-- **A suíte completa já falha na `main`.** Parte dos testes precisa de `markdown_it`, `lxml`, `cssselect2`, `tinycss2`, `pypdf` ou `pdfplumber`; outros falham por motivos próprios. Compare com o resultado de antes da sua mudança.
+- **A suíte completa já falha na `main`.** Há testes que dependem de arquivos ausentes num clone novo e outros que falham por motivos próprios. Compare com o resultado de antes da sua mudança.
 - `normalizar.py`, `corrigir_ocr.py` e `corrigir_datas_invalidas.py` só simulam, a menos que recebam `--aplicar`. **`reconverter.py` e `relatorio.py` gravam direto.**
 - O hook em `.githooks/pre-commit` atualiza `PROGRESSO.md` e `progresso.svg` e os inclui no commit. Ele só roda com `git config core.hooksPath .githooks`.
 

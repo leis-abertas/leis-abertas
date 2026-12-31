@@ -335,8 +335,10 @@ vazia. Reprocessar o lote exige GPU NVIDIA.
 
 ## Reproduzir e atualizar
 
-**Requisitos:** macOS, Python 3 e `pdftotext` (poppler). A reconstrução geométrica dos
-diários municipais requer também `pypdf` no mesmo Python. Para o OCR, usa-se o
+**Requisitos:** macOS, Python 3.14, [uv](https://docs.astral.sh/uv/) e `pdftotext` (poppler).
+As bibliotecas Python são instaladas com `uv sync` (coleta); `--group auditoria` e `--group test`
+acrescentam as de auditoria e de teste. A reconstrução geométrica dos diários municipais usa o
+`pypdf` desse ambiente, por isso roda com `uv run`. Para o OCR, usa-se o
 framework Vision via `swiftc -O scripts/ocr.swift -o scripts/bin/ocr`.
 
 Para JPEG/TIFF/PNG, o conversor pode usar Tesseract 5 com o modelo português
@@ -351,6 +353,7 @@ python3 -I scripts/baixar_federal.py
 python3 -I scripts/estados/sp.py                # um estado por script
 python3 -I scripts/estados/sapl.py baixar PB    # estados com SAPL
 python3 -I scripts/estados/spl_agape.py ES      # ES e SE
+uv run python -I scripts/baixar_municipal.py    # diários municipais
 
 # manter em ordem
 python3 -I scripts/reconverter.py [UF ...]      # regenera os .md a partir de _fonte

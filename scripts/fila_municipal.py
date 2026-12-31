@@ -1,6 +1,6 @@
 """Fila sequencial do calendário público; aguarda um coletor ativo antes de iniciar.
 
-    python3 -I scripts/fila_municipal.py --aguardar-pid 1234
+    uv run python -I scripts/fila_municipal.py --aguardar-pid 1234
 """
 import argparse
 import datetime as dt

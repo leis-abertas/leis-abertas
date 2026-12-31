@@ -108,7 +108,7 @@ def coletar():
     tamanho = 0
 
     for dp, dn, fn in os.walk(RAIZ):
-        dn[:] = [d for d in dn if not d.startswith("_") and d not in ("scripts", "fonte", ".git")]
+        dn[:] = [d for d in dn if not d.startswith(("_", ".")) and d not in ("scripts", "fonte")]
         for f in fn:
             if not f.endswith(".md") or f in ("README.md", "COBERTURA.md"):
                 continue

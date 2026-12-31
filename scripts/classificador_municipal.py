@@ -107,6 +107,10 @@ def municipio_oficial(municipios, uf, candidato, prefixo=False):
     return None
 
 
+# "CÂMARA MUNICIPAL DE VEREADORES DE Y": o que vem depois de "VEREADORES" é que nomeia o município.
+VEREADORES = re.compile(r"^VEREADORES\b(?:\s+D[AEO]S?\b(?:\s+(?:MUNIC[ÍI]PIO|CIDADE)\s+D[AEO]S?\b)?)?\s*", re.I)
+
+
 # Num ato sem epígrafe, o cabeçalho de seção é "ESTADO DE …" seguido da entidade, no começo do ato.
 LINHAS_DO_INICIO = 4
 LINHAS_ENTRE_ESTADO_E_ENTIDADE = 2
@@ -128,12 +132,13 @@ def sem_expediente(linhas):
 
 def cabecalhos_de_secao(linhas):
     """Só os pares de estado e entidade: uma entidade sozinha numa linha do corpo não conta."""
-    trecho = []
+    indices = set()
     for i, linha in enumerate(linhas):
-        estados = [a for a in linhas[max(0, i - LINHAS_ENTRE_ESTADO_E_ENTIDADE):i] if e_linha_de_estado(a)]
+        estados = [j for j in range(max(0, i - LINHAS_ENTRE_ESTADO_E_ENTIDADE), i) if e_linha_de_estado(linhas[j])]
         if estados and ENTIDADE.match(linha):
-            trecho += estados + linhas[i:i + 2]
-    return "\n".join(trecho)
+            # sem repetir linhas: a entidade e a câmara abaixo dela formam um trecho só
+            indices.update(estados, range(i, min(i + 2, len(linhas))))
+    return "\n".join(linhas[i] for i in sorted(indices))
 
 
 def cabecalho_no_inicio(linhas):
@@ -148,13 +153,27 @@ def uf_do_cabecalho(uf, cabecalho):
     return uf
 
 
+def abre_a_secao(acima):
+    """Depois do último estado não vem nenhuma entidade: não há município de cima a manter."""
+    for linha in reversed(acima.split("\n")):
+        if ENTIDADE.match(linha.strip()):
+            return False
+        if e_linha_de_estado(linha.strip()):
+            return True
+    return False
+
+
 def municipios_do_cabecalho(uf, cabecalho, municipios):
     """O município de cada entidade do trecho, na ordem; None quando não está no cadastro."""
     for e in ENTIDADE.finditer(cabecalho):
         candidato = e.group(1)
         proxima = cabecalho[e.end():].lstrip("\n").split("\n", 1)[0].strip()
-        nome = municipio_oficial(municipios, uf, candidato + " " + proxima) if proxima else None
-        yield nome or municipio_oficial(municipios, uf, candidato, prefixo=True)
+        juntas = VEREADORES.sub("", candidato + " " + proxima)
+        nome = municipio_oficial(municipios, uf, juntas) if proxima else None
+        nome = nome or municipio_oficial(municipios, uf, VEREADORES.sub("", candidato), prefixo=True)
+        # a câmara que não diz o município não desmente a entidade de cima
+        if nome or candidato.upper() != "VEREADORES" or abre_a_secao(cabecalho[:e.start()]):
+            yield nome
 
 
 def atos(texto, municipios):

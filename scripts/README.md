@@ -1,0 +1,54 @@
+# Scripts
+
+Código que baixa, converte, audita e mede o acervo. Os requisitos e os comandos de uso estão em
+[Reproduzir e atualizar](../README.md#reproduzir-e-atualizar), no README da raiz. Rode tudo a partir
+da raiz do repositório.
+
+## Por onde começar
+
+| Script | Para que serve |
+| --- | --- |
+| [`plano.py`](plano.py) | Define o escopo: cada tipo de norma, sua pasta, meta e fonte |
+| [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
+| [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |
+| [`ocr.swift`](ocr.swift) | OCR de PDFs escaneados, com o framework Vision do macOS |
+| [`auditar.py`](auditar.py) | Confere o formato e a origem dos arquivos; `--staged` examina o próximo commit |
+| [`normalizar.py`](normalizar.py) | Padroniza pastas, tipos e cabeçalhos |
+| [`progresso.py`](progresso.py) | Gera `PROGRESSO.md` e `progresso.svg` |
+| [`relatorio.py`](relatorio.py) | Gera `COBERTURA.md` |
+| [`estatisticas.py`](estatisticas.py) | Gera `estatisticas.html` |
+| [`fila.sh`](fila.sh) | Encadeia as coletas longas, uma fila por servidor de origem |
+
+## Como os nomes se organizam
+
+O começo do nome indica a função:
+
+| Prefixo | Função |
+| --- | --- |
+| `baixar_` | Coleta normas em uma fonte oficial |
+| `fila_` | Executa coletas em sequência, com retomada |
+| `converter_` | Gera o Markdown de um documento específico |
+| `auditar_`, `verificar_`, `conferir_` | Conferem documentos ou lotes |
+| `selecionar_`, `preparar_`, `materializar_`, `empacotar_` | Etapas da montagem de um lote |
+| `corrigir_`, `recuperar_`, `preservar_` | Corrigem ou recuperam textos |
+| `test_` | Testes automatizados |
+
+Scripts com data, versão (`_v2`) ou `privado` no nome foram feitos para um lote específico. Eles
+ficam aqui para que o lote possa ser verificado de novo. Para uma coleta nova, prefira os scripts sem
+esses sufixos.
+
+## Subpastas
+
+- `estados/`: coletores dos estados e do DF, com seus testes, manifestos e snapshots de lotes.
+- `dados/`: manifestos, hashes, listas e resultados que os scripts leem ou registram.
+
+## Testes
+
+Para rodar um arquivo de teste:
+
+```sh
+python3 -I -m unittest discover -s scripts -p test_progresso_integralidade.py
+```
+
+O README de cada pasta não é uma norma. Um script novo que percorra os `.md` do acervo deve ignorar
+os arquivos `README.md`.

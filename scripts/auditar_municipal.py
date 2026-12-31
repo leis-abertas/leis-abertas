@@ -67,7 +67,8 @@ def main():
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
             try:
                 for nome in sorted(set(dados.decode().split("\0")) - alterados):
-                    if not nome.endswith(".md") or any(c.startswith("_") for c in Path(nome).parts):
+                    if (not nome.endswith(".md") or Path(nome).name == "README.md"
+                            or any(c.startswith("_") for c in Path(nome).parts)):
                         continue
                     processo.stdin.write((":" + nome + "\n").encode())
                     processo.stdin.flush()
@@ -88,6 +89,7 @@ def main():
             if a.lista:
                 nomes = a.lista.read_text().replace("\0", "\n").splitlines()
                 arquivos = [a.raiz / n for n in nomes if n.startswith("municipais/") and n.endswith(".md")
+                            and Path(n).name != "README.md"
                             and not any(c.startswith("_") for c in Path(n).parts)]
             else:
                 arquivos = sorted(p for p in (a.raiz / "municipais").glob("*/*/**/*.md")

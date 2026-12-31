@@ -80,7 +80,8 @@ def documentos(alvos, staged):
                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         try:
             for nome in nomes.decode().split("\0"):
-                if (not nome.endswith(".md") or nome.split("/")[0] not in BASES
+                if (not nome.endswith(".md") or Path(nome).name == "README.md"
+                        or nome.split("/")[0] not in BASES
                         or any(p.startswith(("_", ".")) for p in Path(nome).parts)):
                     continue
                 processo.stdin.write((":" + nome + "\n").encode())
@@ -103,7 +104,7 @@ def documentos(alvos, staged):
             for raiz, dirs, arquivos in os.walk(RAIZ / alvo):
                 dirs[:] = [d for d in dirs if not d.startswith(("_", "."))]
                 for nome in arquivos:
-                    if nome.endswith(".md"):
+                    if nome.endswith(".md") and nome != "README.md":
                         path = Path(raiz) / nome
                         yield str(path.relative_to(RAIZ)), path.read_text(encoding="utf-8")
 

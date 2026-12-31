@@ -54,6 +54,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repositorios import LIGACOES, exigir_links  # noqa: E402
 from coletor import Coletor  # noqa: E402
+import copia_original  # noqa: E402
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
 import ritmo
 from extrair_diario_municipal import VERSAO, caminhos_cache, texto_colunas_cache
@@ -340,7 +341,7 @@ def texto_do_pdf(caminho):
     global EXTRACAO_ATUAL
     texto = texto_colunas_cache(caminho)
     _, meta = caminhos_cache(caminho)
-    EXTRACAO_ATUAL = json.loads(meta.read_text())
+    EXTRACAO_ATUAL = {**json.loads(meta.read_text()), "pdf": str(caminho)}
     return texto
 
 
@@ -534,6 +535,15 @@ def data_da_epigrafe(linha, ano_padrao):
     return ""
 
 
+def campos_da_edicao(uf, data_edicao):
+    """O PDF é enviado uma vez por edição: todas as normas recebem os mesmos campos."""
+    pdf = EXTRACAO_ATUAL.get("pdf")
+    if pdf and "copia" not in EXTRACAO_ATUAL:
+        EXTRACAO_ATUAL["copia"] = copia_original.campos(Path(pdf).read_bytes(), uf, "diarios", data_edicao.year,
+                                                        os.path.basename(pdf))
+    return EXTRACAO_ATUAL.get("copia", [])
+
+
 def gravar(uf, municipio, titulo, chave, bloco, codigo, data_edicao, link):
     municipio = municipio_oficial(uf, municipio)
     if not municipio:
@@ -585,6 +595,7 @@ def gravar(uf, municipio, titulo, chave, bloco, codigo, data_edicao, link):
         raise RuntimeError("documento existente exige reconciliação por fonte/edição+código: " + md)
     if not EXTRACAO_ATUAL.get("sha256_pdf"):
         raise RuntimeError("extração sem proveniência verificável do PDF")
+    copia = [f"{k}: {yaml_str(v)}" for k, v in campos_da_edicao(uf, data_edicao)]
     cab = ["---", f"titulo: {yaml_str(titulo)}", f"uf: {yaml_str(uf)}",
            f"municipio: {yaml_str(municipio)}", f"tipo: {yaml_str(tipo_nome)}",
            f"numero: {yaml_str(numero)}", f"data: {data if data else yaml_str('')}", f"ano: {yaml_str(ano)}",
@@ -594,7 +605,7 @@ def gravar(uf, municipio, titulo, chave, bloco, codigo, data_edicao, link):
            f"publicacao: {yaml_str('Diário Oficial de ' + data_edicao.strftime('%d/%m/%Y'))}",
            f"data_publicacao: {data_edicao.isoformat()}",
            f"codigo_identificador: {yaml_str(codigo)}", f"fonte: {yaml_str(link)}",
-           f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
+           *copia, f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
     if data_na_fonte:
         cab[-2:-2] = [f"data_na_epigrafe: {yaml_str(data_na_fonte)}",
                       f"observacao_data: {yaml_str(observacao_data)}"]
@@ -661,6 +672,7 @@ class ColetorMunicipal(Coletor):
 
         os.makedirs(RAIZ, exist_ok=True)
         falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
+        copia_original.registrar_falhas_em(falhas_path)
         total = {"ok": 0, "pulado": 0, "sem_norma": 0, "referencias_parciais": 0, "sem_edicao": 0, "erro": 0}
         with open(falhas_path, "a", encoding="utf-8") as falhas:
             for slug, url in lista:

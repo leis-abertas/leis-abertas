@@ -10,7 +10,8 @@ from urllib.parse import urlsplit
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
-from comum import Rede, documento_para_md, normalizar_chave, yaml_str
+import copia_original
+from comum import Rede, com_campos_da_copia, documento_para_md, normalizar_chave, yaml_str
 import ritmo
 from granularidade_sapl import alertas_multiplos_atos, alertas_outras_publicacoes
 
@@ -119,6 +120,7 @@ def executar(fontes, modo="organicas", max_documentos=0):
     for nome, uf, host in fontes:
         rede = rede_host(host)
         cache = RAIZ / "_indice/organicas-sapl" / host
+        copia_original.registrar_falhas_em(cache / "falhas.jsonl")
         def obter(url, destino):
             if destino.exists():
                 return destino.read_bytes()
@@ -255,7 +257,8 @@ def executar(fontes, modo="organicas", max_documentos=0):
                                 meta["ano_na_fonte"] = ano_documento
                                 titulo = "Lei Orgânica do Município da Lapa, de 4 de abril de 1990" if host == "sapl.lapa.pr.leg.br" else "Lei Orgânica do Município de Igarapava, de 1990"
                                 meta["titulo"] = titulo
-                            cab = ["---"] + [f"{k}: {yaml_str(v)}" for k, v in meta.items()] + ["---", "", f"# {titulo}", "", corpo, ""]
+                            copia = copia_original.campos(b, uf, f"{nome}-{categoria}", ano, fonte.name)
+                            cab = ["---"] + [f"{k}: {yaml_str(v)}" for k, v in com_campos_da_copia(list(meta.items()), copia)] + ["---", "", f"# {titulo}", "", corpo, ""]
                             arq = pasta_municipio / categoria / ano / f"{categoria}-{normalizar_chave(numero)}-{ano}-sapl-{n['id']}.md"
                             escrever(arq, "\n".join(cab).encode())
                             fontes_md.add(identity)

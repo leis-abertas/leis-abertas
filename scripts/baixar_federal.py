@@ -26,6 +26,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import AVISO_OCR, AVISO_SEM_TEXTO, extrair_texto, ocr_pdf, texto_pdf_para_md  # noqa: E402
+import copia_federal
+import copia_original
 import ritmo
 from html2md import convert  # noqa: E402
 from integridade_html_federal import Visivel
@@ -341,6 +343,7 @@ def processar(d, *, revisao_identidade=False):
         metadados_brutos = f.read()
     if hashlib.sha256(metadados_brutos).hexdigest() != meta.captura["sha256"]:
         raise ValueError("hash da captura de metadados diverge da resposta associada")
+    copia = copia_federal.campos(html, info["md"], os.path.basename(info["fonte"]))
     cab = [
         "---",
         f"titulo: {yaml_str(d['normaNome'].strip())}",
@@ -355,6 +358,7 @@ def processar(d, *, revisao_identidade=False):
         f"versao_texto: {yaml_str(versao.get(enc.get('version'), enc.get('version')))}",
         f"urn: {yaml_str(urn)}",
         f"fonte: {yaml_str('https://normas.leg.br/?urn=' + urn)}",
+        *copia_federal.linhas(copia),
         f"baixado_em: {dt.date.today().isoformat()}",
         "---",
         "",
@@ -444,6 +448,7 @@ class ColetorFederal(Coletor):
         ap = self.ap
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+        copia_original.registrar_falhas_em(os.path.join(RAIZ, "_falhas.jsonl"))
         if a.workers <= 0:
             ap.error("workers deve ser positivo")
         try:

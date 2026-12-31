@@ -195,6 +195,28 @@ e seus tachados; `html2md.convert(..., exclude_struck=True)` é uma opção expl
 padrão. As regressões podem ser verificadas com
 `python3 -I -m unittest discover -s scripts -p test_vigencia.py`.
 
+### Cópia do original no Internet Archive
+
+> [!WARNING]
+> Com as duas chaves no `.env` (veja o [`.env.sample`](.env.sample)), **rodar um coletor publica os
+> originais no Internet Archive**. Vale também para `indice_camara_anos.py` e
+> `materializar_textos_articulados_sapl.py`, este com o HTML já capturado em disco. O item é público e
+> não pode ser apagado pela API. Sem as chaves, a coleta não envia nada e não grava os campos abaixo.
+
+| Campo | Conteúdo |
+| --- | --- |
+| `arquivo_sha256` | SHA-256 do original enviado |
+| `arquivo_bytes` | tamanho dele em bytes |
+| `arquivo_copia` | link de download da cópia; falta quando o envio falhou (registrado no `_falhas.jsonl`) |
+
+Eles vêm logo depois de `fonte` e `arquivo`. Cada item reúne uma fonte e um ano, como
+`leis-abertas-sp-leis-ordinarias-1990`; quando chega a 500 arquivos, os seguintes vão para
+`…-p2`, `…-p3` e assim por diante. Na Constituição do RJ, publicada em várias páginas, a
+cópia é um `.zip` com todas elas, e os três campos são os do `.zip`. Coletar de novo sem as chaves (`--refazer`, `--revalidar`)
+regrava o cabeçalho sem esses campos; por isso o coletor pede confirmação antes.
+Só a conta que criou um item escreve nele: o que já é de outra conta é pulado e registrado no
+`_falhas.jsonl`.
+
 ---
 
 ## O histórico do git

@@ -17,6 +17,8 @@ import urllib.request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from comum import AVISO_OCR, Rede, decodificar, ocr_pdf, texto_pdf_para_md, yaml_str
+import copia_federal
+import copia_original
 import ritmo
 from html2md import convert
 
@@ -187,6 +189,7 @@ def processar(rede, d):
     if d.get("titulo_indice"):
         valores["titulo_indice"] = d["titulo_indice"]
     valores["versao_texto"] = "transcrição da fonte oficial; inclui referências históricas"
+    valores = copia_federal.com_campos(valores, campos_da_copia(d, bruto))
     linhas = ["---"]
     for k, v in valores.items():
         linhas.append(f"{k}: {str(v).lower() if isinstance(v, bool) else v if k == 'baixado_em' else yaml_str(v)}")
@@ -196,6 +199,11 @@ def processar(rede, d):
     tmp.write_text("\n".join(linhas), encoding="utf-8")
     tmp.replace(destino)
     return "ok"
+
+
+def campos_da_copia(d, bruto):
+    nome = hashlib.sha256(d["url"].encode()).hexdigest() + ".gz"
+    return copia_original.campos(bruto, "federal", "tratados-" + d["categoria"], None, nome)
 
 
 def atualizar_metadados(destino, d):
@@ -232,6 +240,7 @@ class ColetorTratados(Coletor):
         ap = self.ap
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(RAIZ / "_falhas.jsonl")
+        copia_original.registrar_falhas_em(RAIZ / "_falhas.jsonl")
         if a.workers < 1:
             ap.error("workers deve ser positivo")
         rede = Rede()

@@ -93,7 +93,7 @@ def processar(it):
         ("publicacao", f"DOE nº {diarios[0].get('numero')}, {diarios[0].get('data')}" if diarios and diarios[0].get("numero") else ""),
         ("fonte", f"https://legisla.casacivil.go.gov.br/pesquisa_legislacao/{it['id']}"),
     ]
-    gravar(md, fonte, html, meta, f"# {titulo}\n\n{html_para_md(html)}")
+    gravar(md, fonte, html, meta, f"# {titulo}\n\n{html_para_md(html)}", original=dados)
     return "ok", None
 
 

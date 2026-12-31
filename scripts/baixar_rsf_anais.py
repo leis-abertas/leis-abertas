@@ -15,7 +15,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from baixar_federal import carregar_indice,montar,numero_oficial
 from baixar_rsf_coletaneas import blocos,markdown
-from comum import Rede,yaml_str
+import copia_federal
+from comum import Rede
 
 RAIZ=Path(__file__).resolve().parent.parent/"federal"
 CACHE=RAIZ/"_fonte/senado-anais"
@@ -81,7 +82,7 @@ class ColetorRSFAnais(Coletor):
             print("auditado",path,hashlib.sha256(corpo.encode()).hexdigest())
             return
         meta={"titulo":d["normaNome"],"tipo":info["nome"],"numero":numero_oficial(d),"data":info["data"],"ementa":d.get("ementa",""),"urn":info["urn"],"revogada":None,"versao_texto":"transcrição oficial dos Anais do Senado; texto promulgado com fecho próprio","fonte":a.url+f"#page={a.pagina}","id_senado":d["id"],"sha256_pdf_fonte":hashlib.sha256(bruto).hexdigest(),"sha256_texto":hashlib.sha256(corpo.encode()).hexdigest(),"baixado_em":dt.date.today().isoformat()}
-        cab="---\n"+"".join(k+": "+("null" if v is None else yaml_str(str(v)))+"\n" for k,v in meta.items())+"---\n"
+        cab=copia_federal.cabecalho_rsf(meta,copia_federal.campos(bruto,path,cache.name))
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(cab+"# "+d["normaNome"]+"\n\n"+corpo+"\n")
         with (RAIZ/"_recuperacoes_rsf_anais.jsonl").open("a") as f:

@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+import copia_original
 import ritmo  # noqa: F401 — toda requisição passa a respeitar o intervalos.json
 from html2md import HEADINGS, LABEL, convert
 
@@ -190,11 +191,28 @@ def caminhos(uf, pasta, ano, slug):
     )
 
 
-def gravar(md_path, fonte_path, html_bruto, meta, corpo_md):
+def campos_da_copia(md_path, fonte_path, original):
+    """Envia o original de estaduais/<uf>/<pasta>/<ano>/ e devolve os campos `arquivo_*`."""
+    uf, *pasta, _ = os.path.relpath(md_path, RAIZ_ESTADUAIS).split(os.sep)
+    ano = pasta.pop() if pasta and (pasta[-1].isdigit() or pasta[-1] == "sem-ano") else None
+    return copia_original.campos(original, uf, "-".join(pasta), ano, os.path.basename(fonte_path))
+
+
+def com_campos_da_copia(meta, campos):
+    """Os campos `arquivo_*` entram logo depois de `fonte` e `arquivo`."""
+    fim = max((i + 1 for i, (chave, _) in enumerate(meta) if chave in ("fonte", "arquivo")), default=len(meta))
+    return [*meta[:fim], *campos, *meta[fim:]]
+
+
+def gravar(md_path, fonte_path, html_bruto, meta, corpo_md, original=None):
     """Grava o HTML bruto (gzip) e o .md com front matter. `meta` é uma lista de pares (chave, valor)."""
     os.makedirs(os.path.dirname(fonte_path), exist_ok=True)
+    guardado = html_bruto if isinstance(html_bruto, bytes) else html_bruto.encode("utf-8")
     with gzip.open(fonte_path, "wb") as f:
-        f.write(html_bruto if isinstance(html_bruto, bytes) else html_bruto.encode("utf-8"))
+        f.write(guardado)
+    # `original` é o arquivo como baixado, quando o _fonte/ guarda só um texto tirado dele; b"" não envia
+    original = guardado if original is None else original
+    meta = com_campos_da_copia(meta, campos_da_copia(md_path, fonte_path, original))
     linhas = ["---"]
     for k, v in meta:
         if isinstance(v, bool):
@@ -232,6 +250,7 @@ def executar(uf, itens, processar, workers=4):
     os.makedirs(os.path.join(RAIZ_ESTADUAIS, uf), exist_ok=True)
     falhas_path = os.path.join(RAIZ_ESTADUAIS, uf, "_falhas.jsonl")
     ritmo.registrar_paradas_em(falhas_path)
+    copia_original.registrar_falhas_em(falhas_path)
     cont = collections.Counter({"ok": 0, "pulado": 0, "sem_texto": 0, "erro": 0})
     inicio = time.time()
     with ThreadPoolExecutor(workers) as ex, open(falhas_path, "a", encoding="utf-8") as falhas:

@@ -130,6 +130,7 @@ def processar(r):
         conteudo = ET.fromstring(dados).findtext(".//conteudo") or "" if st == 200 and dados else ""
     except ET.ParseError:
         conteudo = ""
+    original = dados
     # A página HTML oficial também serve o original; nunca trocar uma compilação por original.
     if len(re.sub(r"\W", "", html_para_md(conteudo))) < 20 and not r["LinkTextoAtualizado"]:
         url_html = f"https://www.almg.gov.br/legislacao-mineira/texto/{r['Tipo']}/{r['Numero']}/{r['Ano']}/"
@@ -145,6 +146,7 @@ def processar(r):
             parser.feed(pagina.decode("utf-8", errors="replace"))
             conteudo = "".join(parser.partes)
             url = url_html
+            original = pagina
     if not conteudo.strip():
         return "sem_texto", {"norma": slug, "url": url, "motivo": "conteúdo vazio"}
     corpo = html_para_md(conteudo)
@@ -180,7 +182,7 @@ def processar(r):
         if not os.path.exists(backup):
             with gzip.open(backup, "wb") as f:
                 f.write(anterior_vazio.encode("utf-8"))
-    gravar(md, fonte, conteudo, meta, f"# {titulo}\n\n{corpo}")
+    gravar(md, fonte, conteudo, meta, f"# {titulo}\n\n{corpo}", original=original)
     return "ok", None
 
 

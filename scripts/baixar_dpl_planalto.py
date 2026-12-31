@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from baixar_camara import equivalencias, gravar_json
 from comum import Rede, decodificar, yaml_str
+import copia_federal
+import copia_original
 import ritmo
 from html2md import convert
 from identidade_decreto import extrair_epigrafe_decreto, numero_normalizado
@@ -111,6 +113,7 @@ def processar(rede, d):
                "fonte_indice": INDICE, "baixado_em": dt.date.today().isoformat()}
     if urn:
         valores["urn"] = urn
+    valores = copia_federal.com_campos(valores, copia_federal.campos(bruto, destino, fonte.name))
     linhas = ["---"]
     for chave, valor in valores.items():
         linhas.append(f"{chave}: {str(valor).lower() if isinstance(valor, bool) else valor if chave in ('data', 'baixado_em') else yaml_str(valor)}")
@@ -138,6 +141,7 @@ class ColetorDPLPlanalto(Coletor):
         ap = self.ap
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(RAIZ / "_falhas_dpl_planalto.jsonl")
+        copia_original.registrar_falhas_em(RAIZ / "_falhas_dpl_planalto.jsonl")
         if a.workers < 1:
             ap.error("workers deve ser positivo")
         rede = Rede()

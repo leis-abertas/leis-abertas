@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 from baixar_federal import carregar_indice, montar, numero_oficial
 from baixar_rsf_coletaneas import blocos, markdown
-from comum import Rede, yaml_str
+import copia_federal
+from comum import Rede
 
 RAIZ = Path(__file__).resolve().parent.parent / "federal"
 CACHE = RAIZ / "_fonte/senado-anais"
@@ -137,7 +138,7 @@ class ColetorRSFDiarios(Coletor):
                 "sha256_pdf_fonte": sha_pdf, "sha256_extracao_original": raw_sha,
                 "sha256_texto": hashlib.sha256(corpo.encode()).hexdigest(),
                 "sha256_texto_normativo": hashlib.sha256(normativo.encode()).hexdigest(), "baixado_em": dt.date.today().isoformat()}
-        cab = "---\n" + "".join(k + ": " + ("null" if v is None else yaml_str(str(v))) + "\n" for k, v in meta.items()) + "---\n"
+        cab = copia_federal.cabecalho_rsf(meta, copia_federal.campos(bruto, path, cache_pdf.name))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(cab + "# " + d["normaNome"] + "\n\n" + corpo + "\n")
         with (RAIZ / "_recuperacoes_rsf_diarios.jsonl").open("a") as f:

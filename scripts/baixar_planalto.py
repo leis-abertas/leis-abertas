@@ -27,6 +27,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import Limitador, decodificar  # noqa: E402
+import copia_federal
+import copia_original
 import ritmo
 from html2md import convert  # noqa: E402
 
@@ -148,9 +150,11 @@ def baixar(limite, pasta, nome, rel, titulo, tipo, numero, data, ementa, refazer
         raise ValueError(f"fonte sem corpo normativo extraível: {url}")
     historica = pasta == "constituicoes-historicas"
     revogada = historica or bool(re.search(r"Revogad[oa]\s+pel[oa]\s+(?:Decreto|Lei)", corpo.split("Art. 1", 1)[0], re.I))
+    copia = copia_federal.campos(bruto, md, os.path.basename(fonte))
     cab = ["---", f"titulo: {yaml_str(titulo)}", f"tipo: {yaml_str(tipo)}", f"numero: {yaml_str(numero)}",
            f"data: {data}", f"ementa: {yaml_str(ementa)}", f"revogada: {'true' if revogada else 'false'}",
            f"versao_texto: {yaml_str('texto histórico' if revogada else 'compilada (texto vigente)')}", f"fonte: {yaml_str(url)}",
+           *copia_federal.linhas(copia),
            f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
     os.makedirs(os.path.dirname(md), exist_ok=True)
     tmp = md + ".tmp"
@@ -208,6 +212,15 @@ def extrair_anexos(html, url, rede):
         partes.append("## Anexo\n\n" + aviso + texto_pdf_para_md(texto))
         fontes.append(fonte)
     return "\n\n".join(partes), fontes, usou_ocr
+
+
+def enviar_anexos(fontes, md):
+    """Cada anexo vai ao item da norma; os campos do cabeçalho continuam sendo os do HTML."""
+    import hashlib
+    for fonte in fontes:
+        cache = os.path.join(RAIZ, "_fonte", "planalto-pendencias", hashlib.sha256(fonte.encode()).hexdigest() + ".pdf.gz")
+        with gzip.open(cache, "rb") as f:
+            copia_federal.campos(f.read(), md, os.path.basename(cache))
 
 
 def complementar_pendencias(maximo=0, tipos=None):
@@ -312,6 +325,8 @@ def complementar_pendencias(maximo=0, tipos=None):
                 valores["fonte_indice"] = indice_lct
             if excecao_lct4:
                 valores["observacao_fonte"] = "Cabeçalho Planalto: Lei nº 4 de 18/9/1940; índice oficial LCT, fecho e publicação indicam 20/9/1940. Corpo preservado."
+            valores = copia_federal.com_campos(valores, copia_federal.campos(bruto, info["md"], cache.name))
+            enviar_anexos(fontes_anexos, info["md"])
             cab = "---\n" + "".join(f"{k}: {str(v).lower() if isinstance(v, bool) else yaml_str(v)}\n" for k, v in valores.items()) + "---\n"
             path = Path(info["md"])
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -341,12 +356,16 @@ class ColetorPlanalto(Coletor):
         ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
         return ap.parse_args()
 
+    def regrava_normas(self, a):
+        return a.refazer
+
     def destinos(self, a):
         return ["federal"]
 
     def coletar(self, a):
         ritmo.definir_rps(a.rps)
         ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas_planalto.jsonl"))
+        copia_original.registrar_falhas_em(os.path.join(RAIZ, "_falhas_planalto.jsonl"))
         if a.pendencias:
             return complementar_pendencias(a.limite, set(a.tipos.split(",")))
         limite = Limitador()

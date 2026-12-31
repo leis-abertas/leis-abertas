@@ -23,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor import Coletor  # noqa: E402
 
 from comum import AVISO_OCR, AVISO_OCR_IMAGEM, OCR_BIN, Rede, yaml_str, texto_pdf_para_md
+import copia_federal
+import copia_original
 import ritmo
 from html2md import convert
 
@@ -43,6 +45,22 @@ def acesso_recusado(exc):
     """Interrompe a fonte em recusas HTTP explícitas, incluindo limite de taxa."""
     return (getattr(exc, "code", None) in {401, 403, 429}
             or re.search(r"\bHTTP(?: Error)?\s+(?:401|403|429)\b", str(exc), re.I) is not None)
+
+
+def cache_sijut(url, sufixo):
+    return RAIZ / "_fonte" / "sijut" / (hashlib.sha256(url.encode()).hexdigest() + sufixo)
+
+
+def campos_do_cache(cache, ano):
+    return copia_original.campos(gzip.decompress(cache.read_bytes()), "federal", "reguladores-rfb", ano, cache.name)
+
+
+def enviar_originais(doc, url, ano):
+    """Envia a resposta da API e os anexos em PDF; o cabeçalho fica com os campos da resposta."""
+    principal = campos_do_cache(cache_sijut(url, ".json.gz"), ano)
+    for anexo in doc.get("_anexos_pdf", []):
+        campos_do_cache(anexo, ano)
+    return principal
 
 
 def obter(rede, url, payload=None):
@@ -68,7 +86,7 @@ def obter(rede, url, payload=None):
 
 def anexo_pdf(rede, doc, anexo):
     url = CORPO + str(doc["idAto"]) + "/anexo/" + str(anexo["idArquivoBinario"])
-    cache = RAIZ / "_fonte" / "sijut" / (hashlib.sha256(url.encode()).hexdigest() + ".pdf.gz")
+    cache = cache_sijut(url, ".pdf.gz")
     if cache.exists():
         bruto = gzip.decompress(cache.read_bytes())
     else:
@@ -76,6 +94,7 @@ def anexo_pdf(rede, doc, anexo):
         if status != 200 or not bruto.startswith(b"%PDF"):
             raise ValueError(f"anexo PDF inválido HTTP {status}: {url}")
         salvar(cache, gzip.compress(bruto))
+    doc.setdefault("_anexos_pdf", []).append(cache)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "anexo.pdf"
         path.write_bytes(bruto)
@@ -459,7 +478,8 @@ def processar(rede, item):
     if doc.get("_anexos_graficos"):
         meta["anexos_graficos"] = "; ".join(doc["_anexos_graficos"])
         meta["observacao_anexos"] = "Anexo gráfico original preservado; OCR parcial não substitui a representação visual"
-    cab = "---\n" + "".join(f"{k}: {'null' if v is None else str(v).lower() if isinstance(v, bool) else yaml_str(str(v))}\n" for k, v in meta.items()) + "---\n"
+    meta = copia_federal.com_campos(meta, enviar_originais(doc, url, ano))
+    cab = "---\n" + "".join(f"{k}: {'null' if v is None else str(v).lower() if isinstance(v, bool) else yaml_str(v if k == 'arquivo_bytes' else str(v))}\n" for k, v in meta.items()) + "---\n"
     salvar(path, (cab + "# " + doc["epigrafeCompleta"] + "\n\n" + corpo + "\n").encode())
     EQUIVALENTES.setdefault(hash_corpo, []).append(path)
     METAS[path] = meta
@@ -628,6 +648,7 @@ class ColetorRFB(Coletor):
     def coletar(self, args):
         ritmo.definir_rps(args.rps)
         ritmo.registrar_paradas_em(RAIZ / "_falhas_sijut.jsonl")
+        copia_original.registrar_falhas_em(RAIZ / "_falhas_sijut.jsonl")
         if args.auditar_vigencia:
             auditar_vigencia()
             return 0

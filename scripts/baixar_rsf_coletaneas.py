@@ -59,7 +59,7 @@ def extrair_pdf(rede, url):
     with tempfile.TemporaryDirectory() as pasta:
         pdf = Path(pasta) / "tomo.pdf"
         pdf.write_bytes(bruto)
-        proc = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, timeout=120, check=True)
+        proc = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, timeout=120, check=True)
     texto = proc.stdout.decode("utf-8")
     path.write_bytes(gzip.compress(texto.encode()))
     return texto, hashlib.sha256(bruto).hexdigest()

@@ -166,7 +166,7 @@ def processar(rede, d):
         pdf = RAIZ / "_fonte" / (hashlib.sha256(d["url"].encode()).hexdigest() + ".pdf")
         if not pdf.exists():
             pdf.write_bytes(bruto)
-        r = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
+        r = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
                            capture_output=True, check=True, timeout=60)
         t = r.stdout.decode("utf-8")
         paginas = max(1, t.count("\f"))

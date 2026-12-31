@@ -619,7 +619,7 @@ def gravar(uf, municipio, titulo, chave, bloco, codigo, data_edicao, link):
 
 def verificar_edicao_reconciliada(link):
     resultado = subprocess.run(
-        ["rtk", "proxy", "rg", "-l", "-F", "--follow", "--no-ignore",
+        ["rg", "-l", "-F", "--follow", "--no-ignore",
          "--glob", "*.md", "--glob", "!_*",
          "fonte: " + yaml_str(link), RAIZ], capture_output=True, text=True)
     if resultado.returncode not in (0, 1):

@@ -249,13 +249,7 @@ class BuscaMunicipalTest(unittest.TestCase):
         silencio(ligar_repositorios.main, arvore.raiz)
         escrever(arvore.pasta / 'legislacao-ac/municipais/cidade/lei.md', 'fonte: "https://exemplo/d"\n')
         escrever(arvore.pasta / 'legislacao-ac/municipais/_fonte/copia.md', 'fonte: "https://exemplo/d"\n')
-        executar = subprocess.run
-
-        def sem_rtk(comando, **opcoes):
-            return executar(comando[2:] if comando[0] == 'rtk' else comando, **opcoes)
-
-        with patch.object(subprocess, 'run', sem_rtk):
-            achados = reconciliar.arquivos_da_fonte(arvore.raiz, 'https://exemplo/d')
+        achados = reconciliar.arquivos_da_fonte(arvore.raiz, 'https://exemplo/d')
         self.assertEqual(achados, [arvore.raiz / 'municipais/AC/cidade/lei.md'])
 
 

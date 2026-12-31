@@ -63,7 +63,7 @@ class ColetorRSFAnais(Coletor):
         with tempfile.TemporaryDirectory() as tmp:
             pdf=Path(tmp)/"anais.pdf"
             pdf.write_bytes(bruto)
-            texto=subprocess.check_output(["rtk","proxy","pdftotext","-f",str(a.pagina),"-l",str(a.pagina),"-raw",str(pdf),"-"],timeout=60).decode()
+            texto=subprocess.check_output(["pdftotext","-f",str(a.pagina),"-l",str(a.pagina),"-raw",str(pdf),"-"],timeout=60).decode()
         fonte_texto=CACHE/(hashlib.sha256(bruto).hexdigest()+f"-page{a.pagina}-"+hashlib.sha256(texto.encode()).hexdigest()+".raw.txt.gz")
         if not a.auditar and not fonte_texto.exists():
             fonte_texto.write_bytes(gzip.compress(texto.encode()))

@@ -243,7 +243,7 @@ def corpo_pdf(rede, url):
     with tempfile.TemporaryDirectory() as pasta:
         pdf = Path(pasta) / "norma.pdf"
         pdf.write_bytes(bruto)
-        proc = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
+        proc = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
                               capture_output=True, timeout=60, check=True)
     corpo = texto_pdf_para_md(proc.stdout.decode("utf-8"))
     if len(corpo.strip()) < 200 or "\x00" in corpo or not re.search(r"\bArt(?:igo)?[*.\s]{0,8}(?:\d|[úu]nico)", corpo, re.I):

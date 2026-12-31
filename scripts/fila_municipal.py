@@ -32,7 +32,7 @@ for ano in range(a.ano_inicial, a.ano_final - 1, -1):
     if inicio > fim:
         continue
     print(f"ANO {ano}", flush=True)
-    r = subprocess.run(["rtk", "proxy", sys.executable, "-I", "scripts/baixar_municipal.py",
+    r = subprocess.run([sys.executable, "-I", "scripts/baixar_municipal.py",
                         "--de", inicio.isoformat(), "--ate", fim.isoformat()], cwd=raiz)
     if r.returncode == CODIGO_SEM_LINK:
         sys.exit(CODIGO_SEM_LINK)  # o ano seguinte pararia no mesmo lugar

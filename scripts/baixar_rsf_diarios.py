@@ -100,7 +100,7 @@ class ColetorRSFDiarios(Coletor):
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "diario.pdf"
             pdf.write_bytes(bruto)
-            texto = subprocess.check_output(["rtk", "proxy", "pdftotext", "-f", str(primeira_pdf), "-l", str(ultima_pdf), "-raw", str(pdf), "-"], timeout=60).decode()
+            texto = subprocess.check_output(["pdftotext", "-f", str(primeira_pdf), "-l", str(ultima_pdf), "-raw", str(pdf), "-"], timeout=60).decode()
         raw_sha = hashlib.sha256(texto.encode()).hexdigest()
         raw_cache = CACHE / f"diario{args.diario}-{'pp' if args.parcial else 'page'}{intervalo}-{raw_sha}.raw.txt.gz"
         if not args.auditar and not raw_cache.exists():

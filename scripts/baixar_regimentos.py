@@ -52,7 +52,7 @@ class ColetorRegimentos(Coletor):
                     tmp = pdf.with_suffix(".tmp")
                     tmp.write_bytes(bruto)
                     tmp.replace(pdf)
-                r = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
+                r = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
                                    capture_output=True, check=True, timeout=60)
                 corpo = texto_pdf_para_md(r.stdout.decode("utf-8"))
                 bruto, nome_fonte = pdf.read_bytes(), pdf.name

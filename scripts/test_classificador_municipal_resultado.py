@@ -61,11 +61,13 @@ def coletar(pasta, texto):
                   verificar_edicao_reconciliada=lambda link: None)
     with mock.patch.multiple(municipal, **falsos), mock.patch.object(sys, "argv", ["x"]), \
             mock.patch.object(municipal.ritmo, "registrar_paradas_em"), \
-            contextlib.redirect_stdout(io.StringIO()):
+            contextlib.redirect_stdout(io.StringIO()) as saida:
         try:
             municipal.main()
         except SystemExit:
             pass
+    # edição com ato em falha é parcial: o fila_municipal.py não pode dar o período por completo
+    assert ("FIM PARCIAL" in saida.getvalue()) == (pasta / "_falhas.jsonl").stat().st_size > 0, saida.getvalue()
     registros = [json.loads(linha) for linha in (pasta / "_falhas.jsonl").read_text().splitlines()]
     return sorted(md.name for md in pasta.glob("PR/**/*.md")), [r.get("erro") for r in registros]
 

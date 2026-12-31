@@ -1,0 +1,1636 @@
+{
+  "estado": "aplicado",
+  "extrator": "geometria-colunas-v2",
+  "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
+  "sha256_classificador": "823e38f88d9573ffeb86dbd3186f8ec9b90a7f181569720322270d3c8af4aa2b",
+  "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+  "data_circulacao": "2026-05-12",
+  "pdf": "municipais/_fonte/_passada/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b.pdf",
+  "sha256_pdf": "9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1",
+  "cache_texto": "municipais/_fonte/_passada/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b.pdf.geometria-colunas-v2.b430d0546a6b600e.txt",
+  "cache_metadados": "municipais/_fonte/_passada/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
+  "anteriores": [
+    {
+      "arquivo": "municipais/AM/ipixuna/leis-ordinarias/2026/lei-ordinaria-286-2026-1d98bbad.md",
+      "sha256": "80a398a8d0f65d8cc02d61385138398f06048ec65cf4f014ccfc3a0139390567",
+      "codigo": "1D98BBAD",
+      "numero": "286",
+      "municipio": "IPIXUNA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "1D98BBAD",
+          "destino": "municipais/AM/ipixuna/leis-ordinarias/2026/lei-ordinaria-286-2026-1d98bbad.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/humaita/resolucoes/2026/resolucao-07-2026-de12321a.md",
+      "sha256": "fcaa9f9661a93f70f3ae94270c24ce4522dcf006107cdfe5c5a57f0a0e61e6b9",
+      "codigo": "DE12321A",
+      "numero": "07",
+      "municipio": "HUMAITÁ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "DE12321A",
+          "destino": "municipais/AM/humaita/resolucoes/2026/resolucao-07-2026-de12321a.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tefe/decretos/2026/decreto-044-2026-434281fb.md",
+      "sha256": "0ca40538bf19d81b126c163c5231a9cb66bf38fbd21ca025163bad590c3c2968",
+      "codigo": "434281FB",
+      "numero": "044",
+      "municipio": "TEFÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "434281FB",
+          "destino": "municipais/AM/tefe/decretos/2026/decreto-044-2026-434281fb.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-651-2026-129745cf.md",
+      "sha256": "8a8e63a488d3c92554ab4c7401d15f2944e2b197dad5782fe75eb3a704da16d7",
+      "codigo": "129745CF",
+      "numero": "651",
+      "municipio": "ITAMARATI",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "129745CF",
+          "destino": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-651-2026-129745cf.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-650-2026-7d10112a.md",
+      "sha256": "6f0e46315b0f1a9b73284b4aa59a80384b0cc4fa36e5fbf6741d174e9255b270",
+      "codigo": "7D10112A",
+      "numero": "650",
+      "municipio": "ITAMARATI",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7D10112A",
+          "destino": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-650-2026-7d10112a.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-193-2026-221f0d98.md",
+      "sha256": "bfc3b799ff7ed752e43bb24be9cb96f75b5876453d8efa8b082c4486d7da3bfa",
+      "codigo": "221F0D98",
+      "numero": "193",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "221F0D98",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-193-2026-221f0d98.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-194-2026-134f2086.md",
+      "sha256": "e176e15752102302e0d96af8dcfbf4a7b36c47835979ae0e645659aa76845140",
+      "codigo": "134F2086",
+      "numero": "194",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "134F2086",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-194-2026-134f2086.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-197-2026-4addeb86.md",
+      "sha256": "fc83b6f98575654ec5658371c613ea605ed188506e9078e046966fd3d4d67144",
+      "codigo": "4ADDEB86",
+      "numero": "197",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "4ADDEB86",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-197-2026-4addeb86.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-201-2026-d41f4c7f.md",
+      "sha256": "5cec4ce3e25cd45a8bf9b7f1eb5a3db418d37fb8313fce4f06a1072fc0293c16",
+      "codigo": "D41F4C7F",
+      "numero": "201",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D41F4C7F",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-201-2026-d41f4c7f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-202-2026-9f6f14af.md",
+      "sha256": "cbe8e4e6b4ebad5fbb195e7cd4475f3db4fddc56640974aab1a412bf4919d5c8",
+      "codigo": "9F6F14AF",
+      "numero": "202",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "9F6F14AF",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-202-2026-9f6f14af.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-196-2026-576a9e94.md",
+      "sha256": "325891c75efb57f6b14cf3ea7ed0cf6cbf0358cbde1d091b684a6e422914c12f",
+      "codigo": "576A9E94",
+      "numero": "196",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "576A9E94",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-196-2026-576a9e94.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-192-2026-4096d8e6.md",
+      "sha256": "e83e5f02b11568386adbf04381d4e0bef7599b90530fe912f56647bd484379f8",
+      "codigo": "4096D8E6",
+      "numero": "192",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "4096D8E6",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-192-2026-4096d8e6.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-195-2026-ab012d67.md",
+      "sha256": "489a9dff7efe0629adaf95ce17a02a86e905d9a05cdcb3450d0503547e562e77",
+      "codigo": "AB012D67",
+      "numero": "195",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "AB012D67",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-195-2026-ab012d67.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-199-2026-e9493547.md",
+      "sha256": "c74ec55980827b106a8d975df42ce1e785b8cfeba82da0c572ea47ccded88f9d",
+      "codigo": "E9493547",
+      "numero": "199",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E9493547",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-199-2026-e9493547.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-200-2026-69aac0cd.md",
+      "sha256": "4f937713ba2e80ddb5c28bc3cc7b0c277926464cf104fe5043d903f5578bb76c",
+      "codigo": "69AAC0CD",
+      "numero": "200",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "69AAC0CD",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-200-2026-69aac0cd.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-191-2026-2b9cd65f.md",
+      "sha256": "7fe666a46d9d6394fec8214e101104d0d7c1fc67fec274e660603ad1695e1f8f",
+      "codigo": "2B9CD65F",
+      "numero": "191",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "2B9CD65F",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-191-2026-2b9cd65f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-198-2026-9009ae99.md",
+      "sha256": "c17cdf52395a0dbb892d2561731a2489377b6daa8ba8890499baa136fde8463a",
+      "codigo": "9009AE99",
+      "numero": "198",
+      "municipio": "TABATINGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "9009AE99",
+          "destino": "municipais/AM/tabatinga/decretos/2026/decreto-198-2026-9009ae99.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/fonte-boa/leis-ordinarias/2026/lei-ordinaria-005-2026-0a95f62f.md",
+      "sha256": "84ed42291044a0e0a8e8217564b094866a26f016ffa2b6a8837ac277d3269f3e",
+      "codigo": "0A95F62F",
+      "numero": "005",
+      "municipio": "FONTE BOA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "0A95F62F",
+          "destino": "municipais/AM/fonte-boa/leis-ordinarias/2026/lei-ordinaria-005-2026-0a95f62f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/eirunepe/decretos/2026/decreto-050-2026-68e3df14.md",
+      "sha256": "6ee465105753ce46cd5219b43172e67ce723629a68f41ce23bebdae01776e399",
+      "codigo": "68E3DF14",
+      "numero": "050",
+      "municipio": "EIRUNEPÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "68E3DF14",
+          "destino": "municipais/AM/eirunepe/decretos/2026/decreto-050-2026-68e3df14.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/eirunepe/decretos/2026/decreto-048-2026-745d9193.md",
+      "sha256": "f3c6783ebcc2d26b8fafc2ce5a59038fe938a08b17b4972fec360b131621f58f",
+      "codigo": "745D9193",
+      "numero": "048",
+      "municipio": "EIRUNEPÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "745D9193",
+          "destino": "municipais/AM/eirunepe/decretos/2026/decreto-048-2026-745d9193.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/eirunepe/decretos/2026/decreto-049-2026-3590798f.md",
+      "sha256": "c020185cc26b77daa033b30a4176de932025f3fd17878474cba3853eaaefd512",
+      "codigo": "3590798F",
+      "numero": "049",
+      "municipio": "EIRUNEPÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3590798F",
+          "destino": "municipais/AM/eirunepe/decretos/2026/decreto-049-2026-3590798f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/parintins/leis-ordinarias/2026/lei-ordinaria-1047-2026-cb9c4564.md",
+      "sha256": "c89c64916aee83dabc7b45c57f5feb8331012f9d39be3dc9b9a8c93863916bc5",
+      "codigo": "CB9C4564",
+      "numero": "1047",
+      "municipio": "PARINTINS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "CB9C4564",
+          "destino": "municipais/AM/parintins/leis-ordinarias/2026/lei-ordinaria-1047-2026-cb9c4564.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/parintins/decretos/2026/decreto-45-2026-be7da994.md",
+      "sha256": "6b851a40e3367fb8f07bf40ea99adb42bef85e222d5c9f08139f5c74b499eb30",
+      "codigo": "BE7DA994",
+      "numero": "45",
+      "municipio": "PARINTINS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "BE7DA994",
+          "destino": "municipais/AM/parintins/decretos/2026/decreto-45-2026-be7da994.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-002-2026-bcf7ac1e.md",
+      "sha256": "a5ef73937d6067b65fd91e76bbfab4c41a42d3fe0cdcab833787b8201bc43a17",
+      "codigo": "BCF7AC1E",
+      "numero": "002",
+      "municipio": "ENVIRA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "BCF7AC1E",
+          "destino": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-002-2026-bcf7ac1e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-001-2026-c7b2b1fa.md",
+      "sha256": "553b41504bcbfeb679ac77802a80078880f6266adcc392bd3e6ef29cc6686884",
+      "codigo": "C7B2B1FA",
+      "numero": "001",
+      "municipio": "ENVIRA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "AB81EB6A",
+          "destino": "municipais/AM/manicore/decretos-legislativos/2026/decreto-legislativo-001-2026-ab81eb6a.md"
+        },
+        {
+          "codigo": "C7B2B1FA",
+          "destino": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-001-2026-c7b2b1fa.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/itacoatiara/decretos/2026/decreto-274-2026-33ed2ada.md",
+      "sha256": "c25f6b128d242f36f6d85d35112233d0b5b1f40f4bcc51598acee53ef0a80284",
+      "codigo": "33ED2ADA",
+      "numero": "274",
+      "municipio": "ITACOATIARA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "33ED2ADA",
+          "destino": "municipais/AM/itacoatiara/decretos/2026/decreto-274-2026-33ed2ada.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/japura/decretos/2026/decreto-168-2026-43d6b4fa.md",
+      "sha256": "0dda4dfec1081fd885f7f03a318093978400d6288cc01daf391c67bc76509acd",
+      "codigo": "43D6B4FA",
+      "numero": "168",
+      "municipio": "JAPURÁ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "43D6B4FA",
+          "destino": "municipais/AM/japura/decretos/2026/decreto-168-2026-43d6b4fa.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/rio-preto-da-eva/decretos/2026/decreto-013-2026-d7bf6cd9.md",
+      "sha256": "d6ea2a9b8651f237b9ca939285fc75da8661f3704bead894579afd8b09e33e25",
+      "codigo": "D7BF6CD9",
+      "numero": "013",
+      "municipio": "RIO PRETO DA EVA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D7BF6CD9",
+          "destino": "municipais/AM/rio-preto-da-eva/decretos/2026/decreto-013-2026-d7bf6cd9.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/caapiranga/leis-ordinarias/2026/lei-ordinaria-004-2026-cfae5068.md",
+      "sha256": "fc5b1a63f2cb35422b7e31af05b49a24578302b9a5b1e1d1ad60bfae1f74fc4e",
+      "codigo": "CFAE5068",
+      "numero": "004",
+      "municipio": "CAAPIRANGA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "CFAE5068",
+          "destino": "municipais/AM/caapiranga/leis-ordinarias/2026/lei-ordinaria-004-2026-cfae5068.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/barreirinha/decretos/2026/decreto-316-2026-7de93ec4.md",
+      "sha256": "7ef98cea42c535d67c8946a2314613fbd8fcf8fe1f09cdc6f9c1e71d6edfe53a",
+      "codigo": "7DE93EC4",
+      "numero": "316",
+      "municipio": "BARREIRINHA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7DE93EC4",
+          "destino": "municipais/AM/barreirinha/decretos/2026/decreto-316-2026-7de93ec4.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/santa-isabel-do-rio-negro/decretos/2026/decreto-67-2026-9cac9cfd.md",
+      "sha256": "5cc085f05f2765d5b8c04f91b3d88bc2cddc7176515437056da1956dc64cff28",
+      "codigo": "9CAC9CFD",
+      "numero": "67",
+      "municipio": "SANTA ISABEL DO RIO NEGRO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "9CAC9CFD",
+          "destino": "municipais/AM/santa-isabel-do-rio-negro/decretos/2026/decreto-67-2026-9cac9cfd.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-336-2026-b0bf1034.md",
+      "sha256": "ccaed35e6251574c01db87899390b59dfeea9ed0f92aa8eb92eb85bf565b5bfb",
+      "codigo": "B0BF1034",
+      "numero": "336",
+      "municipio": "MANACAPURU",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B0BF1034",
+          "destino": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-336-2026-b0bf1034.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-334-2026-6dfabb0f.md",
+      "sha256": "cb6e5c92a206c3beac8f47e67b1c19eebbe172e5de5b29e7f2fbd2ee2cf53011",
+      "codigo": "6DFABB0F",
+      "numero": "334",
+      "municipio": "MANACAPURU",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "6DFABB0F",
+          "destino": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-334-2026-6dfabb0f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-335-2026-c0025e97.md",
+      "sha256": "4a56e271d84648f0c653b0d0864b48f207263346f0b2b0adc20131a0a0a752f2",
+      "codigo": "C0025E97",
+      "numero": "335",
+      "municipio": "MANACAPURU",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "C0025E97",
+          "destino": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-335-2026-c0025e97.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/maues/decretos/2026/decreto-040-2026-a2f537e3.md",
+      "sha256": "424091c6afdbeedae59c4dd2620833c77d583ca391d8d7f5def970021981a0bf",
+      "codigo": "A2F537E3",
+      "numero": "040",
+      "municipio": "MAUÉS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "A2F537E3",
+          "destino": "municipais/AM/maues/decretos/2026/decreto-040-2026-a2f537e3.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/AM/manicore/decretos-legislativos/2026/decreto-legislativo-001-2026-ab81eb6a.md",
+      "sha256": "079d2c19fde48d0278a24a148ceaf019e55c3fdac1da2780375c213bd8fba3b5",
+      "codigo": "AB81EB6A",
+      "numero": "001",
+      "municipio": "MANICORÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "AB81EB6A",
+          "destino": "municipais/AM/manicore/decretos-legislativos/2026/decreto-legislativo-001-2026-ab81eb6a.md"
+        },
+        {
+          "codigo": "C7B2B1FA",
+          "destino": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-001-2026-c7b2b1fa.md"
+        }
+      ]
+    }
+  ],
+  "novos": 36,
+  "provas_especificas_aceitas": [
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "B8DF4BCF",
+      "sha256_bloco": "de436f611af51e05e464d9fcfc716c0102089cdd433af0cf7bbf833b7a683f9e",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "6080A6AF",
+      "sha256_bloco": "c3248a8b98f8bbd26ece8a29dd1f8246eb0c402325b86bc0f9be224ded47f360",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "3EE7400A",
+      "sha256_bloco": "57fd496491ff4f89aa0eef7b379c66f57f328b354961ae50bdae56abfb7103ab",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "1C49CFD6",
+      "sha256_bloco": "d2549ac2990e242dcc50e8722e72a9fcb829c811584c65e7392cd0925b2d699d",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "37A04E09",
+      "sha256_bloco": "a826ed996d5ba955d826c83d6f6dff92cf67ae21636d82d44a3d1f4724f193fc",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "E276BCFF",
+      "sha256_bloco": "80872b29d48ebcb73f6fa4cd387afa2167fd0654a5eb9355e38e6472a5814c3f",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "008D7934",
+      "sha256_bloco": "1402319d7a7c62012169d44111f9fcb1bae85e932bb865cc8f3576c44ad1cab1",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "76843A6E",
+      "sha256_bloco": "d63f345772ced788ef2df8fbf2436db7b178da970b7d7eadeff6d2a60a91f98d",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "5C61EE52",
+      "sha256_bloco": "168237028f23ccfef741be60e069fc3b3341f9440f02e2c024ff392f86c60d24",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "A1B069DB",
+      "sha256_bloco": "3c5e930c852dc1d468fe7a622b7b9c324d4998ace8836091ab10eb0a8aa98311",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "84DA27D1",
+      "sha256_bloco": "74b210daef7afccab6c94f6ec4237539259232a72e7610eb9c9c5952f98c921b",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "1AF964EE",
+      "sha256_bloco": "246e0334daa3397795489cb8f227743f43ed027e79a2c002a73231327e634d5f",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "221457FE",
+      "sha256_bloco": "e7f31070a37d426ee7bab1ef406df2b01ed9c912f02fdbd57d93fdc584e57e9b",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "A5DD2A4C",
+      "sha256_bloco": "b47a9bf6724d06041156c3b0d186ca4b59aeb5c50985e610ef6e22385b6dc21d",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+      "codigo": "5DB74B1C",
+      "sha256_bloco": "04726374249d72ff3ac32108f7567c62e3a1829ef346043af22df81fb3b17c7c",
+      "confirmar_alerta_cabecalho": true
+    }
+  ],
+  "referencias_parciais": [
+    {
+      "codigo": "EEBA6AAF",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/EEBA6AAF.json",
+      "sha256": "f5cb02cd1cd042e84555e80956462bdd954aa5f86c4e2567895db164a6fd6770",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "84723106",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/84723106.json",
+      "sha256": "9f3ad2c4ebceeb59862418c5b20da4f0e3285e16a38ec35e172f76b19ee607ee",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "88E8CD65",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/88E8CD65.json",
+      "sha256": "4d062e0e0185537c72bfbe3cea02c2971d07ace4ec863b7c5baf281e43f880e0",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "CC004776",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/CC004776.json",
+      "sha256": "8b7aa224d528e8b70360e56372b7c5d7f82a21c742e91f731f2dd155190b6901",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "DBD13F09",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/DBD13F09.json",
+      "sha256": "c2e9e1537867cf3c5c6d9be26b3ae63f399adb2e8f064f126fd37c9072109a7e",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "530B4229",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/530B4229.json",
+      "sha256": "4b22981181ab9fc8037e6152fb54b8bca009802b1296d4482f9173d4ba3ad5dc",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "71037C91",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/71037C91.json",
+      "sha256": "1a896d7eed6e92144636c6822574a57e50ae2ded4f20d5a78df254365932fd00",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "D1E3026B",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/D1E3026B.json",
+      "sha256": "880faf7ed962cf7e5ed4119fb052b5c5b6c829f4da717fca2dd1d8814c3a2178",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "C3820FB2",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/C3820FB2.json",
+      "sha256": "250e0b81ed81e351ab77a54f356ef1f8ebff5f48f48ae4f5e2c10bdc741b222c",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "AC9BA669",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/AC9BA669.json",
+      "sha256": "af46a0eee393a846cb1ef564009e196e209149faca96edfd11651b31804b215b",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "36FDCD25",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/36FDCD25.json",
+      "sha256": "3ce5a6250d67a276f96bfba47cb09f3b20b109ba15b004de13862e329ea0f4ba",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "53E753C0",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/53E753C0.json",
+      "sha256": "31e8463630dd43d2017bb56cbe0ed35359fad9699c52254b0d832bae001122bf",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "D28685A6",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/D28685A6.json",
+      "sha256": "c2995cf1565a88f19ef45aefc9a8aad749d67986c59da53862192460022f0276",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "676CC42C",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/676CC42C.json",
+      "sha256": "f3c874a8e393a9da7382740329590b24f6bee2b05ec1f62744f32c55902ea448",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "B1F24BE7",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/B1F24BE7.json",
+      "sha256": "3b72b639a5609cd281f604d07696e9ff68e303a7890ded4d871b2e956428265f",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "72C21D3E",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/72C21D3E.json",
+      "sha256": "d4b6235d7e61a8f789062aae97438d21959091fdefc892f35826cfbb397542bc",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "3D9FDCD6",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/3D9FDCD6.json",
+      "sha256": "15e589b96d6d257397e7ff509758ee918e635e127d880a26aef7d94844913eeb",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "A74516C3",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/A74516C3.json",
+      "sha256": "219ef736b40e1f9e30570bd17d1b7d582acba9bc229b9cd275e70d840a215202",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "DD1E1B78",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/DD1E1B78.json",
+      "sha256": "e42538237e46959f495bd154b07c2d230e111f97e6e951a32e66038773b936d7",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "1F0F7542",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/1F0F7542.json",
+      "sha256": "0f8631b7525ba05f5132b8374ea49ffcf12c7e880fcfc6da62fa568169073528",
+      "vinculos_mesma_edicao": []
+    }
+  ],
+  "atos_no_pdf": 405,
+  "nao_normativos_confirmados": [],
+  "citacoes_confirmadas": [
+    "008D7934",
+    "1AF964EE",
+    "1C49CFD6",
+    "221457FE",
+    "37A04E09",
+    "3EE7400A",
+    "5C61EE52",
+    "5DB74B1C",
+    "6080A6AF",
+    "76843A6E",
+    "84DA27D1",
+    "A1B069DB",
+    "A5DD2A4C",
+    "B8DF4BCF",
+    "E276BCFF"
+  ],
+  "substituicoes": [
+    {
+      "arquivo": "municipais/AM/ipixuna/leis-ordinarias/2026/lei-ordinaria-286-2026-1d98bbad.md",
+      "codigo": "1D98BBAD",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-05-11\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -46,2 +46 @@\n-–\n-I      contratação  por  tempo  determinado,  para  atender  necessidade\n+I  –  contratação  por  tempo  determinado,  para  atender  necessidade\n@@ -50,4 +49,2 @@\n-–\n-II    observância da disponibilidade orçamentária e financeira;\n-–\n-III     exigência de formação específica em curso de Bombeiro Civil,\n+II – observância da disponibilidade orçamentária e financeira;\n+III – exigência de formação específica em curso de Bombeiro Civil,\n@@ -59,18 +56,9 @@\n-–\n-I    atuar na prevenção e combate a incêndios;\n-–\n-II    realizar atividades de busca, salvamento e resgate;\n-–\n-III    prestar atendimento pré-hospitalar;\n-–\n-IV    atuar em situações de emergência e calamidade pública;\n-–\n-V    realizar inspeções preventivas;\n-–\n-VI    atuar em eventos públicos;\n-–\n-VII    promover ações educativas;\n-–\n-VIII    elaborar relatórios operacionais;\n-–\n-IX    executar outras atividades correlatas.\n+I – atuar na prevenção e combate a incêndios;\n+II – realizar atividades de busca, salvamento e resgate;\n+III – prestar atendimento pré-hospitalar;\n+IV – atuar em situações de emergência e calamidade pública;\n+V – realizar inspeções preventivas;\n+VI – atuar em eventos públicos;\n+VII – promover ações educativas;\n+VIII – elaborar relatórios operacionais;\n+IX – executar outras atividades correlatas.\n@@ -78,6 +66,3 @@\n-–\n-I    integração com os órgãos de segurança pública e defesa civil;\n-–\n-II    atuação complementar ao Corpo de Bombeiros Militar;\n-–\n-III     acionamento  imediato  dos  órgãos  competentes,  sempre  que  a\n+I – integração com os órgãos de segurança pública e defesa civil;\n+II – atuação complementar ao Corpo de Bombeiros Militar;\n+III –  acionamento  imediato  dos  órgãos  competentes,  sempre  que  a\n@@ -86,8 +71,4 @@\n-–\n-I    o Estado do Amazonas e Acre\n-–\n-II    o Corpo de Bombeiros Militar;\n-–\n-III    a União;\n-–\n-IV      instituições  públicas  ou  privadas,  para  capacitação  e  apoio\n+I – o Estado do Amazonas e Acre\n+II – o Corpo de Bombeiros Militar;\n+III – a União;\n+IV  –  instituições  públicas  ou  privadas,  para  capacitação  e  apoio\n@@ -96,6 +77,3 @@\n-–                        –\n-I    fornecimento de equipamentos de proteção individual    EPI;\n-–\n-II    uniforme adequado;\n-–\n-III    capacitação e treinamento contínuo.\n+I – fornecimento de equipamentos de proteção individual – EPI;\n+II – uniforme adequado;\n+III – capacitação e treinamento contínuo.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/humaita/resolucoes/2026/resolucao-07-2026-de12321a.md",
+      "codigo": "DE12321A",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tefe/decretos/2026/decreto-044-2026-434281fb.md",
+      "codigo": "434281FB",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -24,2 +24 @@\n-–\n-CMDCA do Município de Tefé, nomeados por meio\n+– CMDCA do Município de Tefé, nomeados por meio\n@@ -35,2 +34 @@\n-–\n-Adolescente      CMDCA  e  a  necessidade  de  nomeação  de  novo\n+Adolescente  –  CMDCA  e  a  necessidade  de  nomeação  de  novo\n@@ -40,2 +38 @@\n-–\n-Criança e do Adolescente    CMDCA para o biênio 2025/2027.\n+Criança e do Adolescente – CMDCA para o biênio 2025/2027.\n@@ -44,2 +41 @@\n-–\n-Direitos  da  Criança  e  do  Adolescente     CMDCA  do  Município  de\n+Direitos  da  Criança  e  do  Adolescente –  CMDCA  do  Município  de\n@@ -49,2 +45 @@\n-–\n-I       Representantes   da   Secretaria   Municipal   Assistência   Social,\n+I  –   Representantes   da   Secretaria   Municipal   Assistência   Social,\n@@ -54,2 +49 @@\n-–\n-II    Representantes da Secretaria Municipal Educação:\n+II – Representantes da Secretaria Municipal Educação:\n@@ -58,2 +52 @@\n-–\n-III    Representantes da Secretaria Municipal de Saúde:\n+III – Representantes da Secretaria Municipal de Saúde:\n@@ -64,2 +57 @@\n-–\n-IV    Representantes da Secretaria Municipal de Comunicação:\n+IV – Representantes da Secretaria Municipal de Comunicação:\n@@ -68,2 +60 @@\n-–\n-V      Representantes  da  Secretaria  Municipal  de  Administração  e\n+V  –  Representantes  da  Secretaria  Municipal  de  Administração  e\n@@ -74,2 +65 @@\n-–\n-VI    Representantes da Prelazia de Tefé\n+VI – Representantes da Prelazia de Tefé\n@@ -78,4 +68,2 @@\n-–\n-VII       Representantes   da   Associação   dos   Pais   e   Amigos   dos\n-–\n-Excepcionais    APAE\n+VII  –   Representantes   da   Associação   dos   Pais   e   Amigos   dos\n+Excepcionais – APAE\n@@ -84,2 +72 @@\n-–\n-VIII    Representantes da Cáritas da Prelazia de Tefé:\n+VIII – Representantes da Cáritas da Prelazia de Tefé:\n@@ -88,2 +75 @@\n-–                        –\n-IX    Representantes do Instituto do Autismo de Tefé    IDAT:\n+IX – Representantes do Instituto do Autismo de Tefé – IDAT:",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-651-2026-129745cf.md",
+      "codigo": "129745CF",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -36,4 +36,2 @@\n-–\n-CAPÍTULO I    Das Disposições Preliminares\n-–\n-Art. 1º    Esta Lei estabelece medidas de política administrativa para o\n+CAPÍTULO I – Das Disposições Preliminares\n+Art. 1º – Esta Lei estabelece medidas de política administrativa para o\n@@ -42,2 +40 @@\n-–\n-Art. 2º    Compete ao Poder Executivo organizar, controlar e fiscalizar\n+Art. 2º – Compete ao Poder Executivo organizar, controlar e fiscalizar\n@@ -49,4 +46,2 @@\n-–\n-CAPÍTULO II    Das Restrições de Tráfego e Circulação\n-–\n-Art. 3º     Fica proibida a circulação de veículos pesados com carga\n+CAPÍTULO II – Das Restrições de Tráfego e Circulação\n+Art. 3º – Fica proibida a circulação de veículos pesados com carga\n@@ -56,2 +51 @@\n-•\n-Parágrafo Único: É expressamente proibido o trânsito de qualquer\n+• Parágrafo Único: É expressamente proibido o trânsito de qualquer\n@@ -61,2 +55 @@\n-–\n-Art. 4º    No caso de máquinas de tração que não possuam pneus ou\n+Art. 4º – No caso de máquinas de tração que não possuam pneus ou\n@@ -65,2 +58 @@\n-–\n-Art. 5º     Para o trânsito de tratores e máquinas em vias públicas, é\n+Art. 5º – Para o trânsito de tratores e máquinas em vias públicas, é\n@@ -71,4 +63,2 @@\n-–\n-CAPÍTULO III    Dos Danos e da Reparação ao Erário\n-–\n-Art. 6º    O proprietário ou condutor do veículo que causar danos ao\n+CAPÍTULO III – Dos Danos e da Reparação ao Erário\n+Art. 6º – O proprietário ou condutor do veículo que causar danos ao\n@@ -79,2 +69 @@\n-–\n-Art. 7º     Sempre que a execução de serviços ou o tráfego irregular\n+Art. 7º – Sempre que a execução de serviços ou o tráfego irregular\n@@ -84,4 +73,2 @@\n-–\n-CAPÍTULO IV    Das Infrações e Penalidades\n-–\n-Art. 8º     A infringência às normas desta Lei sujeitará o  infrator às\n+CAPÍTULO IV – Das Infrações e Penalidades\n+Art. 8º –  A infringência às normas desta Lei sujeitará o  infrator às\n@@ -90,4 +77,2 @@\n-•\n-Multa pecuniária graduada conforme a gravidade da infração;\n-•\n-Apreensão  do  veículo  ou  maquinário  até  a  regularização  ou\n+• Multa pecuniária graduada conforme a gravidade da infração;\n+•  Apreensão  do  veículo  ou  maquinário  até  a  regularização  ou\n@@ -95,2 +80 @@\n-•\n-Obrigação de reparar o dano resultante da infração, na forma da\n+• Obrigação de reparar o dano resultante da infração, na forma da\n@@ -98,2 +82 @@\n-–\n-Art. 9º    As multas previstas nesta Lei serão calculadas com base na\n+Art. 9º – As multas previstas nesta Lei serão calculadas com base na\n@@ -102,6 +85,3 @@\n-•      –\n-§ 1º    Infrações leves: de 10 a 30 UFM;\n-•      –\n-§ 2º    Infrações médias: de 31 a 80 UFM;\n-•       –\n-§ 3º    Infrações graves: acima de 80 UFM, considerando o valor do\n+• § 1º – Infrações leves: de 10 a 30 UFM;\n+• § 2º – Infrações médias: de 31 a 80 UFM;\n+• § 3º – Infrações graves: acima de 80 UFM, considerando o valor do\n@@ -109,6 +89,3 @@\n-–\n-Art. 10    Em caso de reincidência, a multa será aplicada em dobro.\n-–\n-CAPÍTULO V    Da Fiscalização e Execução\n-–\n-Art.  11     A  fiscalização  ficará  a  cargo  dos  setores  competentes  da\n+Art. 10 – Em caso de reincidência, a multa será aplicada em dobro.\n+CAPÍTULO V – Da Fiscalização e Execução\n+Art.  11 –  A  fiscalização  ficará  a  cargo  dos  setores  competentes  da\n@@ -117,2 +94 @@\n-–\n-Art. 12     O auto de infração deverá conter o relato claro do fato, a\n+Art. 12 – O auto de infração deverá conter o relato claro do fato, a\n@@ -121,2 +97 @@\n-–\n-Art.  13      Esta  Lei  entra  em  vigor  na  data  de  sua  publicação,\n+Art.  13  –  Esta  Lei  entra  em  vigor  na  data  de  sua  publicação,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-650-2026-7d10112a.md",
+      "codigo": "7D10112A",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -25,2 +25 @@\n-denominado   ―Programa\n-Vulnerabilidade    Social,\n+Vulnerabilidade    Social,   denominado   ―Programa\n@@ -42,2 +41 @@\n-Social, denominado ―Programa                        no âmbito do\n-Mulher que Costura‖,\n+Social, denominado ―Programa Mulher que Costura‖, no âmbito do\n@@ -51,2 +49 @@\n-denominado ―Casa\n-de Costura Luciana Cavalcante‖ o espaço público\n+denominado ―Casa de Costura Luciana Cavalcante‖ o espaço público\n@@ -58,2 +55 @@\n-A denominação ―Casa                        será\n-§  1º                        de  Costura  Luciana  Cavalcante‖\n+§  1º A denominação ―Casa  de  Costura  Luciana  Cavalcante‖ será\n@@ -64,2 +60 @@\n-institucional   ―Costurando                        a   ser   utilizado  nas\n-Oportunidades‖,\n+institucional   ―Costurando   Oportunidades‖,   a   ser   utilizado  nas\n@@ -76,2 +71 @@\n-–\n-I    dignidade da pessoa humana e respeito aos direitos fundamentais\n+I – dignidade da pessoa humana e respeito aos direitos fundamentais\n@@ -79,2 +73 @@\n-–\n-II        empoderamento   feminino   e   fortalecimento   da   autonomia\n+II  –   empoderamento   feminino   e   fortalecimento   da   autonomia\n@@ -82,2 +75 @@\n-–\n-III    não discriminação por raça, etnia, orientação sexual, religião ou\n+III – não discriminação por raça, etnia, orientação sexual, religião ou\n@@ -85,2 +77 @@\n-–\n-IV         integralidade    no    atendimento,    articulando    capacitação\n+IV   –    integralidade    no    atendimento,    articulando    capacitação\n@@ -88,4 +79,2 @@\n-–\n-V    participação social e protagonismo das beneficiárias;\n-–\n-VI    transparência na gestão e prestação de contas periódica.\n+V – participação social e protagonismo das beneficiárias;\n+VI – transparência na gestão e prestação de contas periódica.\n@@ -95,2 +84 @@\n-–\n-I      oferecer  capacitação  técnica  e  profissional  em  costura,  corte,\n+I  –  oferecer  capacitação  técnica  e  profissional  em  costura,  corte,\n@@ -99,2 +87 @@\n-–\n-II       promover   a   geração   de   renda   por   meio   da   qualificação\n+II  –   promover   a   geração   de   renda   por   meio   da   qualificação\n@@ -103,2 +90 @@\n-–\n-III    fomentar a autonomia econômica das mulheres atendidas como\n+III – fomentar a autonomia econômica das mulheres atendidas como\n@@ -107,2 +93 @@\n-–\n-IV    estimular a formação de grupos de produção e comercialização\n+IV – estimular a formação de grupos de produção e comercialização\n@@ -111,2 +96 @@\n-–\n-V      promover  o  resgate  e  a  valorização  dos  saberes  tradicionais\n+V  –  promover  o  resgate  e  a  valorização  dos  saberes  tradicionais\n@@ -115,2 +99 @@\n-–\n-VI       integrar  as  políticas  municipais  de  proteção   à  mulher  às\n+VI  –  integrar  as  políticas  municipais  de  proteção   à  mulher  às\n@@ -118,2 +101 @@\n-–\n-VII     contribuir  para  a  redução  da  pobreza  e  das  desigualdades  de\n+VII –  contribuir  para  a  redução  da  pobreza  e  das  desigualdades  de\n@@ -129,4 +111,2 @@\n-–\n-I    em situação de violência doméstica e familiar;\n-–\n-II     responsáveis pelo sustento familiar, em situação de desemprego\n+I – em situação de violência doméstica e familiar;\n+II – responsáveis pelo sustento familiar, em situação de desemprego\n@@ -134,8 +114,4 @@\n-–\n-III    inscritas no Cadastro Único para Programas Sociais do Governo\n-–\n-Federal    CadÚnico;\n-–\n-IV    egressas do sistema prisional;\n-–\n-V         indígenas,   quilombolas   ou   pertencentes   a   comunidades\n+III – inscritas no Cadastro Único para Programas Sociais do Governo\n+Federal – CadÚnico;\n+IV – egressas do sistema prisional;\n+V   –   indígenas,   quilombolas   ou   pertencentes   a   comunidades\n@@ -143,4 +119,2 @@\n-–\n-VI    com deficiência, assegurada a acessibilidade necessária;\n-–\n-VII        em   outras   situações   de   especial   vulnerabilidade   social\n+VI – com deficiência, assegurada a acessibilidade necessária;\n+VII  –   em   outras   situações   de   especial   vulnerabilidade   social\n@@ -150,2 +124 @@\n-–\n-Assistência  Social      CRAS,  quando  houver,  e  demais  órgãos  da\n+Assistência  Social  –  CRAS,  quando  houver,  e  demais  órgãos  da\n@@ -162,2 +135 @@\n-–\n-I      Módulo  Básico:  introdução  à  costura,  manuseio  de  máquinas\n+I  –  Módulo  Básico:  introdução  à  costura,  manuseio  de  máquinas\n@@ -167,2 +139 @@\n-–\n-II    Módulo de Corte e Modelagem: leitura e elaboração de moldes,\n+II – Módulo de Corte e Modelagem: leitura e elaboração de moldes,\n@@ -171,2 +142 @@\n-–\n-III    Módulo Intermediário e Avançado: confecção de peças de maior\n+III – Módulo Intermediário e Avançado: confecção de peças de maior\n@@ -175,2 +145 @@\n-–\n-IV      Módulo  de  Artesanato  Têxtil:  bordado,  crochê,  patchwork,\n+IV  –  Módulo  de  Artesanato  Têxtil:  bordado,  crochê,  patchwork,\n@@ -179,2 +148 @@\n-–\n-V    Módulo de Empreendedorismo Têxtil: gestão básica de negócios\n+V – Módulo de Empreendedorismo Têxtil: gestão básica de negócios\n@@ -184,2 +152 @@\n-–\n-VI       Módulo  de   Educação   Financeira:   planejamento   financeiro\n+VI  –   Módulo  de   Educação   Financeira:   planejamento   financeiro\n@@ -234,2 +201 @@\n-–\n-I       sala  de  aula  e  prática  equipada  com  máquinas  de  costura\n+I  –  sala  de  aula  e  prática  equipada  com  máquinas  de  costura\n@@ -238,2 +204 @@\n-–\n-II       área  para  corte  e  modelagem,  com  bancadas  e  mesas  de\n+II  –  área  para  corte  e  modelagem,  com  bancadas  e  mesas  de\n@@ -241,2 +206 @@\n-–\n-III    espaço para guarda de tecidos, aviamentos e insumos;\n+III – espaço para guarda de tecidos, aviamentos e insumos;\n@@ -254,2 +218 @@\n-–\n-I     1  (um)  representante  da  Secretaria  Municipal da  Mulher, que  o\n+I –  1  (um)  representante  da  Secretaria  Municipal da  Mulher, que  o\n@@ -257,2 +220 @@\n-–\n-II      1  (um)  representante  da  Secretaria  Municipal  de  Assistência\n+II  –  1  (um)  representante  da  Secretaria  Municipal  de  Assistência\n@@ -260,2 +222 @@\n-–\n-III     2  (duas)  representantes  das  participantes  ativas  do  Programa,\n+III –  2  (duas)  representantes  das  participantes  ativas  do  Programa,\n@@ -263,2 +224 @@\n-–\n-IV     1 (um) representante de organização da sociedade civil atuante\n+IV – 1 (um) representante de organização da sociedade civil atuante\n@@ -275,4 +235,2 @@\n-–\n-I    órgãos da administração pública federal, estadual e municipal;\n-–\n-II      instituições  de  ensino  técnico  e  profissionalizante,  públicas  e\n+I – órgãos da administração pública federal, estadual e municipal;\n+II  –  instituições  de  ensino  técnico  e  profissionalizante,  públicas  e\n@@ -280,12 +238,6 @@\n-–\n-III      entidades  integrantes  do  Sistema  S,  em  especial  o  Serviço\n-–\n-Nacional de Aprendizagem Industrial    SENAI e o Serviço Social do\n-–\n-Comércio    SESC;\n-–\n-IV    organizações da sociedade civil sem fins lucrativos;\n-–\n-V    empresas do setor têxtil, de confecção e do comércio varejista;\n-–\n-VI               instituições      financeiras      e      de      fomento      ao\n+III  –  entidades  integrantes  do  Sistema  S,  em  especial  o  Serviço\n+Nacional de Aprendizagem Industrial – SENAI e o Serviço Social do\n+Comércio – SESC;\n+IV – organizações da sociedade civil sem fins lucrativos;\n+V – empresas do setor têxtil, de confecção e do comércio varejista;\n+VI     –      instituições      financeiras      e      de      fomento      ao\n@@ -303,12 +255,6 @@\n-–\n-I    número de mulheres inscritas, atendidas e certificadas por módulo;\n-–\n-II    perfil sociodemográfico das participantes;\n-–\n-III    cursos e módulos realizados, com respectivas cargas horárias;\n-–\n-IV    iniciativas de geração de renda identificadas entre as egressas;\n-–\n-V    parcerias celebradas e respectivos resultados;\n-–\n-VI       avaliação   dos   impactos   sociais   e   econômicos   das   ações\n+I – número de mulheres inscritas, atendidas e certificadas por módulo;\n+II – perfil sociodemográfico das participantes;\n+III – cursos e módulos realizados, com respectivas cargas horárias;\n+IV – iniciativas de geração de renda identificadas entre as egressas;\n+V – parcerias celebradas e respectivos resultados;\n+VI  –   avaliação   dos   impactos   sociais   e   econômicos   das   ações\n@@ -316,2 +262 @@\n-–\n-VII    dificuldades encontradas e propostas de melhoria.\n+VII – dificuldades encontradas e propostas de melhoria.\n@@ -334,8 +279,4 @@\n-–\n-I    o regimento interno da Casa de Costura Luciana;\n-–\n-II    os critérios e o procedimento de seleção das participantes;\n-–\n-III    as normas de funcionamento e uso do espaço;\n-–\n-IV    a estrutura curricular detalhada dos módulos previstos no art. 8º\n+I – o regimento interno da Casa de Costura Luciana;\n+II – os critérios e o procedimento de seleção das participantes;\n+III – as normas de funcionamento e uso do espaço;\n+IV – a estrutura curricular detalhada dos módulos previstos no art. 8º\n@@ -343,2 +284 @@\n-–\n-V    os requisitos e o procedimento para a emissão dos certificados.\n+V – os requisitos e o procedimento para a emissão dos certificados.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-193-2026-221f0d98.md",
+      "codigo": "221F0D98",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-194-2026-134f2086.md",
+      "codigo": "134F2086",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -44,2 +44 @@\n-–\n-VIGILÂNCIA  AMBIENTAL      COOR52,  matrícula  n.º  1241-2,\n+VIGILÂNCIA  AMBIENTAL  –  COOR52,  matrícula  n.º  1241-2,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-197-2026-4addeb86.md",
+      "codigo": "4ADDEB86",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -41,2 +41 @@\n-–\n-PROGRAMA DE TUBERCULOSE E HANSENIASE    GERN67,\n+PROGRAMA DE TUBERCULOSE E HANSENIASE – GERN67,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-201-2026-d41f4c7f.md",
+      "codigo": "D41F4C7F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-202-2026-9f6f14af.md",
+      "codigo": "9F6F14AF",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -41,2 +41 @@\n-–\n-ESCOLAR     COOR65,  cargo  comissionado  de  livre  nomeação  e\n+ESCOLAR –  COOR65,  cargo  comissionado  de  livre  nomeação  e",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-196-2026-576a9e94.md",
+      "codigo": "576A9E94",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -43,2 +43 @@\n-–\n-PROGRAMA IST, HIV e HV     COOR63, cargo comissionado de\n+PROGRAMA IST, HIV e HV – COOR63, cargo comissionado de",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-192-2026-4096d8e6.md",
+      "codigo": "4096D8E6",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -44,2 +44 @@\n-–\n-COOR16, matrícula n.º 22962-1, lotado na Secretaria Municipal de\n+– COOR16, matrícula n.º 22962-1, lotado na Secretaria Municipal de",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-195-2026-ab012d67.md",
+      "codigo": "AB012D67",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -41,2 +41 @@\n-–\n-SAUDE  NA  ESCOLA      GERN69,  cargo  comissionado  de  livre\n+SAUDE  NA  ESCOLA  –  GERN69,  cargo  comissionado  de  livre",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-199-2026-e9493547.md",
+      "codigo": "E9493547",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -43,2 +43 @@\n-–\n-DE ATENÇÃO BÁSICA     COOR16, cargo comissionado de livre\n+DE ATENÇÃO BÁSICA – COOR16, cargo comissionado de livre",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-200-2026-69aac0cd.md",
+      "codigo": "69AAC0CD",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -40,2 +40 @@\n-–\n-GARCIA, para ocupar o cargo de GERENTE DE ZOONOSES\n+GARCIA, para ocupar o cargo de GERENTE DE ZOONOSES –",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-191-2026-2b9cd65f.md",
+      "codigo": "2B9CD65F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -44,2 +44 @@\n-–\n-COORDENADORA   DO   PROGRAMA   IST,   AIDS   e   HV\n+COORDENADORA   DO   PROGRAMA   IST,   AIDS   e   HV  –",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/tabatinga/decretos/2026/decreto-198-2026-9009ae99.md",
+      "codigo": "9009AE99",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -40,2 +40 @@\n-–\n-ocupar  o  cargo  de  COORDENADOR  DE  SAUDE  BUCAL\n+ocupar  o  cargo  de  COORDENADOR  DE  SAUDE  BUCAL  –",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/fonte-boa/leis-ordinarias/2026/lei-ordinaria-005-2026-0a95f62f.md",
+      "codigo": "0A95F62F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -37,2 +37 @@\n-–\n-III     Anexo  III-  Metas  e  Prioridades  da  Administração  Municipal\n+III –  Anexo  III-  Metas  e  Prioridades  da  Administração  Municipal\n@@ -40,4 +39,2 @@\n-–\n-IV    Anexo IV– Documentação da Audiência Pública; e\n-–\n-V    Anexo V– Relatório Auxiliares.\n+IV – Anexo IV– Documentação da Audiência Pública; e\n+V – Anexo V– Relatório Auxiliares.\n@@ -79,2 +76 @@\n-–\n-IV      Horizonte  Temporal:estabelece  o  período  de  vigência  do\n+IV  –  Horizonte  Temporal:estabelece  o  período  de  vigência  do\n@@ -82,2 +78 @@\n-–\n-V    Público Alvo:segmento(s) da sociedade ao(s) qual(is) o programa\n+V – Público Alvo:segmento(s) da sociedade ao(s) qual(is) o programa\n@@ -86,2 +81 @@\n-–\n-V      Produto:bem  ou  serviço  que  resulta  da  ação,  destinado  ao\n+V  –  Produto:bem  ou  serviço  que  resulta  da  ação,  destinado  ao\n@@ -89,2 +83 @@\n-–\n-VI       Unidade  de  Medida:padrão  selecionado  para  mensurar  a\n+VI  –  Unidade  de  Medida:padrão  selecionado  para  mensurar  a\n@@ -92,2 +85 @@\n-–\n-VII    Meta Física:é a quantidade de produto a ser ofertado por ação,\n+VII – Meta Física:é a quantidade de produto a ser ofertado por ação,\n@@ -95,2 +87 @@\n-–\n-VIII    Meta Financeira:define a quantidade de recursos disponíveis\n+VIII – Meta Financeira:define a quantidade de recursos disponíveis\n@@ -115,2 +106 @@\n-–adequação\n-I                      de  denominação  ou  do  objetivo  e  modificação  do\n+I  –adequação  de  denominação  ou  do  objetivo  e  modificação  do\n@@ -118,2 +108 @@\n-–inclusão\n-II                ou exclusão de ações orçamentárias.\n+II –inclusão ou exclusão de ações orçamentárias.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/eirunepe/decretos/2026/decreto-050-2026-68e3df14.md",
+      "codigo": "68E3DF14",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/eirunepe/decretos/2026/decreto-048-2026-745d9193.md",
+      "codigo": "745D9193",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -43,2 +43 @@\n-VII MOSTRA ―AMAZONAS, AQUI TEM SUS‖,\n-participar da                        no\n+participar da VII MOSTRA ―AMAZONAS, AQUI TEM SUS‖, no",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/eirunepe/decretos/2026/decreto-049-2026-3590798f.md",
+      "codigo": "3590798F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -43,4 +43,2 @@\n-VII  MOSTRA  ―AMAZONAS,  AQUI\n-objetivo  de  participar  da\n-TEM SUS‖,\n-no período de 04 a 08/05/2026.\n+objetivo  de  participar  da  VII  MOSTRA  ―AMAZONAS,  AQUI\n+TEM SUS‖, no período de 04 a 08/05/2026.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/parintins/leis-ordinarias/2026/lei-ordinaria-1047-2026-cb9c4564.md",
+      "codigo": "CB9C4564",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-05-11\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -102,2 +102 @@\n-—\n-Municípios      FPM, destinadas ao Município de Parintins, na forma\n+Municípios — FPM, destinadas ao Município de Parintins, na forma",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/parintins/decretos/2026/decreto-45-2026-be7da994.md",
+      "codigo": "BE7DA994",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-05-11\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -39,2 +39 @@\n-–\n-de   desastres,   definida   como   chuvas   intensas       COBRADE   nº\n+de   desastres,   definida   como   chuvas   intensas  –   COBRADE   nº\n@@ -47,4 +46,2 @@\n-–\n-Municipal de Assistência Social, Trabalho e Habitação    SEMASTH,\n-–\n-o  qual  aponta  que  os  desastres  causados  pelas  chuvas  intensas\n+Municipal de Assistência Social, Trabalho e Habitação – SEMASTH,\n+o  qual  aponta  que  os  desastres  causados  pelas  chuvas  intensas  –\n@@ -91,2 +88 @@\n-–\n-I      adentrar  nas  casas,  para  prestar  socorro  ou  para  determinar  a\n+I  –  adentrar  nas  casas,  para  prestar  socorro  ou  para  determinar  a\n@@ -94,2 +90 @@\n-–\n-II      usar  de  propriedade  particular,  no  caso  de  iminente  perigo\n+II  –  usar  de  propriedade  particular,  no  caso  de  iminente  perigo",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-002-2026-bcf7ac1e.md",
+      "codigo": "BCF7AC1E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-05-08\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-001-2026-c7b2b1fa.md",
+      "codigo": "C7B2B1FA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-05-08\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/itacoatiara/decretos/2026/decreto-274-2026-33ed2ada.md",
+      "codigo": "33ED2ADA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/japura/decretos/2026/decreto-168-2026-43d6b4fa.md",
+      "codigo": "43D6B4FA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -2 +2 @@\n-titulo: \"DECRETO Nº 168/2026    GPMJ DE 01 DE ABRIL DE 2026\"\n+titulo: \"DECRETO Nº 168/2026 – GPMJ DE 01 DE ABRIL DE 2026\"\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -19 +19 @@\n-# DECRETO Nº 168/2026    GPMJ DE 01 DE ABRIL DE 2026\n+# DECRETO Nº 168/2026 – GPMJ DE 01 DE ABRIL DE 2026\n@@ -21 +21 @@\n-DECRETO Nº 168/2026    GPMJ DE 01 DE ABRIL DE 2026\n+DECRETO Nº 168/2026 – GPMJ DE 01 DE ABRIL DE 2026\n@@ -26,2 +26 @@\n-–\n-I     Conceder aos Servidores abaixo relacionados, 30 (trinta) dias de\n+I – Conceder aos Servidores abaixo relacionados, 30 (trinta) dias de\n@@ -49,2 +48 @@\n-–\n-II      Este  Decreto  entrará  em  vigor  na  data  da  sua  publicação,\n+II  –  Este  Decreto  entrará  em  vigor  na  data  da  sua  publicação,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/rio-preto-da-eva/decretos/2026/decreto-013-2026-d7bf6cd9.md",
+      "codigo": "D7BF6CD9",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -109,2 +109 @@\n-–\n-II    plano de adequação: conjunto das regras de boas práticas e de\n+II – plano de adequação: conjunto das regras de boas práticas e de\n@@ -194,2 +193 @@\n-–\n-I     eletronicamente, observada a garantia da prevenção à fraude e à\n+I – eletronicamente, observada a garantia da prevenção à fraude e à\n@@ -198,2 +196 @@\n-–\n-II       presencialmente   perante   a   Ouvidoria-Geral   do   Município,\n+II  –   presencialmente   perante   a   Ouvidoria-Geral   do   Município,\n@@ -283,2 +280 @@\n-–\n-I    estabelecer normas complementares e procedimentos internos para\n+I – estabelecer normas complementares e procedimentos internos para\n@@ -286,2 +282 @@\n-–\n-II     atuar em conjunto com a Ouvidoria-Geral do Município para o\n+II – atuar em conjunto com a Ouvidoria-Geral do Município para o\n@@ -290,2 +285 @@\n-–\n-III    promover a integração entre os órgãos municipais para garantir a\n+III – promover a integração entre os órgãos municipais para garantir a\n@@ -293,2 +287 @@\n-–\n-IV    deliberar sobre padrões técnicos de segurança e boas práticas de\n+IV – deliberar sobre padrões técnicos de segurança e boas práticas de\n@@ -327,2 +320 @@\n-–\n-I       orientar  os  encarregados  dos  órgãos  e  entidades  quanto  à\n+I  –   orientar  os  encarregados  dos  órgãos  e  entidades  quanto  à\n@@ -330,2 +322 @@\n-–\n-II       disponibilizar   canal   de   atendimento   ao   titular   de   dados,\n+II  –   disponibilizar   canal   de   atendimento   ao   titular   de   dados,\n@@ -334,2 +325 @@\n-–\n-III    desenvolver ações que contribuam para a consolidação de uma\n+III – desenvolver ações que contribuam para a consolidação de uma\n@@ -338,2 +328 @@\n-–\n-IV    produzir manuais e documentos de apoio para a implementação\n+IV – produzir manuais e documentos de apoio para a implementação\n@@ -341,2 +330 @@\n-–\n-V      atuar  de  forma  coordenada  com  o  Comitê  de  Privacidade  e\n+V  –  atuar  de  forma  coordenada  com  o  Comitê  de  Privacidade  e\n@@ -349,2 +337 @@\n-–\n-I      disponibilizar  minutas  padronizadas  de  contratos,  convênios,\n+I  –  disponibilizar  minutas  padronizadas  de  contratos,  convênios,\n@@ -354,2 +341 @@\n-–\n-recursos  públicos,  as  disposições  da  Lei  nº  14.133/2021      Lei  de\n+recursos  públicos,  as  disposições  da  Lei  nº  14.133/2021  –  Lei  de\n@@ -357,2 +343 @@\n-–\n-II      responder  a  consultas  específicas  à  aplicação  da  LGPD  no\n+II  –  responder  a  consultas  específicas  à  aplicação  da  LGPD  no\n@@ -365,2 +350 @@\n-–\n-I      dar  cumprimento,  no  âmbito  de  cada  órgão  ou  entidade,  ao\n+I  –  dar  cumprimento,  no  âmbito  de  cada  órgão  ou  entidade,  ao\n@@ -369,2 +353 @@\n-–\n-II       atender  as  solicitações  encaminhadas  pela  Ouvidoria-Geral,\n+II  –  atender  as  solicitações  encaminhadas  pela  Ouvidoria-Geral,\n@@ -372,2 +355 @@\n-–\n-III      encaminhar  ao  Encarregado  informações  que  venham  a  ser\n+III  –  encaminhar  ao  Encarregado  informações  que  venham  a  ser\n@@ -491,2 +473 @@\n-–\n-EVA    AM, 11 de maio de 2026.\n+EVA – AM, 11 de maio de 2026.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/caapiranga/leis-ordinarias/2026/lei-ordinaria-004-2026-cfae5068.md",
+      "codigo": "CFAE5068",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-05-05\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -36,8 +36,4 @@\n-–\n-I    Promover o desenvolvimento social, econômico e cultural do Município.\n-–\n-II    Reduzir as desigualdades econômicas e sociais.\n-–\n-III    Qualificar o atendimento à população, promovendo saúde, educação, segurança e bem-estar.\n-–\n-IV    Fortalecer a gestão pública.\n+I – Promover o desenvolvimento social, econômico e cultural do Município.\n+II – Reduzir as desigualdades econômicas e sociais.\n+III – Qualificar o atendimento à população, promovendo saúde, educação, segurança e bem-estar.\n+IV – Fortalecer a gestão pública.\n@@ -125,4 +121,2 @@\n-—\n-eficiente, organizada e al inhada aos princípios da administração pública, permitindo que as áreas finalísticas       como a atuação legislativa e a\n-—\n-fiscalização       funcionem com pleno supo rte. A melhoria da gestão administrativa reduz retrabalho, fortalece a governança, otimiza recursos,\n+eficiente, organizada e al inhada aos princípios da administração pública, permitindo que as áreas finalísticas — como a atuação legislativa e a\n+fiscalização —  funcionem com pleno supo rte. A melhoria da gestão administrativa reduz retrabalho, fortalece a governança, otimiza recursos,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/barreirinha/decretos/2026/decreto-316-2026-7de93ec4.md",
+      "codigo": "7DE93EC4",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -2 +2 @@\n-titulo: \"DECRETO Nº 316/2026    GPMB, DE 07 DE MAIO DE 2026.\"\n+titulo: \"DECRETO Nº 316/2026 – GPMB, DE 07 DE MAIO DE 2026.\"\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -19 +19 @@\n-# DECRETO Nº 316/2026    GPMB, DE 07 DE MAIO DE 2026.\n+# DECRETO Nº 316/2026 – GPMB, DE 07 DE MAIO DE 2026.\n@@ -21 +21 @@\n-DECRETO Nº 316/2026    GPMB, DE 07 DE MAIO DE 2026.\n+DECRETO Nº 316/2026 – GPMB, DE 07 DE MAIO DE 2026.\n@@ -36,4 +36,2 @@\n-–\n-Lazer    SEMED, nos autos do processo 0000784-32.2026.8.04.2700-\n-–        –\n-Vara Única da Comarca de Barreirinha    Cível    PROJUDI;\n+Lazer – SEMED, nos autos do processo 0000784-32.2026.8.04.2700-\n+Vara Única da Comarca de Barreirinha – Cível – PROJUDI;\n@@ -43,4 +41,2 @@\n-–\n-Esporte e Lazer    SEMED, no cargo de Pedagogo, Nível -II, Código\n-Referencia  ―A‖,  ficando  o  candidato  aprovado\n-PD20h-LPL-IV,\n+Esporte e Lazer – SEMED, no cargo de Pedagogo, Nível -II, Código\n+PD20h-LPL-IV,  Referencia  ―A‖,  ficando  o  candidato  aprovado\n@@ -51,2 +47 @@\n-–\n-situado  na  Major  Gaudêncio      s/n°  -  Centro  neste  município  de\n+situado  na  Major  Gaudêncio  –  s/n°  -  Centro  neste  município  de\n@@ -57,2 +52 @@\n-–\n-oriundo do concurso público da Secretaria Municipal de Educação\n+oriundo do concurso público da Secretaria Municipal de Educação –",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/santa-isabel-do-rio-negro/decretos/2026/decreto-67-2026-9cac9cfd.md",
+      "codigo": "9CAC9CFD",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-336-2026-b0bf1034.md",
+      "codigo": "B0BF1034",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-334-2026-6dfabb0f.md",
+      "codigo": "6DFABB0F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-335-2026-c0025e97.md",
+      "codigo": "C0025E97",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/maues/decretos/2026/decreto-040-2026-a2f537e3.md",
+      "codigo": "A2F537E3",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"\n@@ -97,2 +97 @@\n-–\n-Art. 3º - A organização, o funcionamento interno e as atribuições do Conselho Municipal de Saúde    CMS, serão detalhados por Regime Interno\n+Art. 3º - A organização, o funcionamento interno e as atribuições do Conselho Municipal de Saúde – CMS, serão detalhados por Regime Interno\n@@ -100,2 +99 @@\n-–\n-Art. 4º - A participação no Conselho Municipal de Saúde    CMS, será considerada prestação de serviço público relevante e não remunerada.\n+Art. 4º - A participação no Conselho Municipal de Saúde – CMS, será considerada prestação de serviço público relevante e não remunerada.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/AM/manicore/decretos-legislativos/2026/decreto-legislativo-001-2026-ab81eb6a.md",
+      "codigo": "AB81EB6A",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"956259ec18cfec6094c79c983f1ee617e7d9334c1233c8cfdbc275b0a4b4663a\"\n+sha256_texto_pdf: \"4ccc151f2e49bc2f9ae10463fdcfaf276a124603bb1d31360695f9db38522d9f\"",
+      "confirmada": true
+    }
+  ],
+  "acoes": [
+    {
+      "acao": "gravar",
+      "codigo": "AB81EB6A",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/manicore/decretos-legislativos/2026/decreto-legislativo-001-2026-ab81eb6a.md",
+      "destino": "municipais/AM/manicore/decretos-legislativos/2026/decreto-legislativo-001-2026-ab81eb6a.md",
+      "sha256": "b45bdb0aecbb2eda3a1c9dc6d012e1ed716c44f55f6ae662feed3339319301d3",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "MANICORÉ",
+        "titulo": "DECRETO LEGISLATIVO Nº 001/2026, DE 28 DE ABRIL DE 2026",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "01c8d8e286ffffd144a76c6c94ec66fd5fc7b6da9b57e71d09c663fcab95c35b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "A2F537E3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/maues/decretos/2026/decreto-040-2026-a2f537e3.md",
+      "destino": "municipais/AM/maues/decretos/2026/decreto-040-2026-a2f537e3.md",
+      "sha256": "cb61c9803b5106640bf7ae3088d2d4876901e10e7bb4a604c8772f22441a324b",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "MAUÉS",
+        "titulo": "DECRETO Nº 040, DE 17 DE ABRIL DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "9bb8116d39e330ec6f785716e53c065346d025b216198e7e3fd1acc458177a9a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "C0025E97",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-335-2026-c0025e97.md",
+      "destino": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-335-2026-c0025e97.md",
+      "sha256": "a8eb51b48b553644a8aa18c8f29c861e397e6c26e82df99a66b6a211d9e0c9a0",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "MANACAPURU",
+        "titulo": "DECRETO LEGISLATIVO Nº 335, DE 11 DE MAIO DE 2026.",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "8fe588939de4e95a10a83c663bf9f060e77e9363de58cb34baf249c1398f4f66"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "6DFABB0F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-334-2026-6dfabb0f.md",
+      "destino": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-334-2026-6dfabb0f.md",
+      "sha256": "2ef15888fa9bc3ec4ac114136826d54c44e69678a0f972a70e1f27af7466f45a",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "MANACAPURU",
+        "titulo": "DECRETO LEGISLATIVO Nº 334, DE 11 DE MAIO DE 2026.",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "4da21dca6caf5d578e41d32161ffcb983158b8c49c22b8ebf154e12a64f997a3"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B0BF1034",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-336-2026-b0bf1034.md",
+      "destino": "municipais/AM/manacapuru/decretos-legislativos/2026/decreto-legislativo-336-2026-b0bf1034.md",
+      "sha256": "40c3d9d8399fe3f08cf32609d7830b27fcbbe274b607a763f43c8b382bf0f80e",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "MANACAPURU",
+        "titulo": "DECRETO LEGISLATIVO Nº 336, DE 11 DE MAIO DE 2026.",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "b33f3c91dd7f02d2782a6701a7dbe23171247a25332c1efba353f44fe689227d"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "9CAC9CFD",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/santa-isabel-do-rio-negro/decretos/2026/decreto-67-2026-9cac9cfd.md",
+      "destino": "municipais/AM/santa-isabel-do-rio-negro/decretos/2026/decreto-67-2026-9cac9cfd.md",
+      "sha256": "6b37b021260c2596026c1620c55ab947b70901091062077c583d21f3e9f5d51a",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "SANTA ISABEL DO RIO NEGRO",
+        "titulo": "DECRETO Nº 67, DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "19937bdd7a5b4bdfda7709bf07be366af9a5104e5ff3ac215bf780424d64172b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7DE93EC4",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/barreirinha/decretos/2026/decreto-316-2026-7de93ec4.md",
+      "destino": "municipais/AM/barreirinha/decretos/2026/decreto-316-2026-7de93ec4.md",
+      "sha256": "47d5a78e8efd5e6422b2fcdc0b4670581e7f6b656d37dc550719cf818d96273b",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "BARREIRINHA",
+        "titulo": "DECRETO Nº 316/2026 – GPMB, DE 07 DE MAIO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "56b9fea54ecf438b47a655d00377c9d6fc7236d8b33b2a822113d0d5484fb632"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "CFAE5068",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/caapiranga/leis-ordinarias/2026/lei-ordinaria-004-2026-cfae5068.md",
+      "destino": "municipais/AM/caapiranga/leis-ordinarias/2026/lei-ordinaria-004-2026-cfae5068.md",
+      "sha256": "a4213d3dc86f2e874939851a1140b6b841b36b83d2d959ac0544496af3502792",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "CAAPIRANGA",
+        "titulo": "LEI MUNICIPAL Nº 004/2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "356ff4430c6decae0daee7eebc54b8a551cec2a006f3c97cc6b1aca0456bbbb6"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D7BF6CD9",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/rio-preto-da-eva/decretos/2026/decreto-013-2026-d7bf6cd9.md",
+      "destino": "municipais/AM/rio-preto-da-eva/decretos/2026/decreto-013-2026-d7bf6cd9.md",
+      "sha256": "495f292e295e63721f85a2a404799e46eace5c01d77ffb6c4bf61b548e2fefb4",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "RIO PRETO DA EVA",
+        "titulo": "DECRETO Nº 013, DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "a99e41bc5396e1e59dd77414d1aa34c33939255f97696207ecf1bd6ea6387462"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "43D6B4FA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/japura/decretos/2026/decreto-168-2026-43d6b4fa.md",
+      "destino": "municipais/AM/japura/decretos/2026/decreto-168-2026-43d6b4fa.md",
+      "sha256": "0a4f218bdcaadcf02e2c903bac13baeae5ddc4d9e0a8228ab4847e09d0c62d3a",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "JAPURÁ",
+        "titulo": "DECRETO Nº 168/2026 – GPMJ DE 01 DE ABRIL DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "4cac5e01a7494c4b1aa38e2c97d7e2eb34e2d67d1fbc8f4414bec1c14d350eac"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "33ED2ADA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/itacoatiara/decretos/2026/decreto-274-2026-33ed2ada.md",
+      "destino": "municipais/AM/itacoatiara/decretos/2026/decreto-274-2026-33ed2ada.md",
+      "sha256": "446de6ef2d4395fd9e7c22273d507aecf3b3a9a48431fa51cff419079f536e51",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "ITACOATIARA",
+        "titulo": "DECRETO N. 274, DE 05 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "054c2936f9ec97a3c6903b0465c2fcbaeb666058f6f249e4e863fb92155fd2ff"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "C7B2B1FA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-001-2026-c7b2b1fa.md",
+      "destino": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-001-2026-c7b2b1fa.md",
+      "sha256": "fa6e16e766e97f5c2cde97fb9a26a08281b7fd6ccc763e889205cb4ce2ee776a",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "ENVIRA",
+        "titulo": "DECRETO LEGISLATIVO Nº 001/2026",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "d8215e4b7a837e8c853c2f528bf6ede6df03130562df3b7c1cd9879fa01479a8"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "BCF7AC1E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-002-2026-bcf7ac1e.md",
+      "destino": "municipais/AM/envira/decretos-legislativos/2026/decreto-legislativo-002-2026-bcf7ac1e.md",
+      "sha256": "e14f4c38cc77925b3622f4c5efe002e7d5bcc56ce0ec4d90eafc256ba5143127",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "ENVIRA",
+        "titulo": "DECRETO LEGISLATIVO Nº 002/2026",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "9651235082d6c561678792f59d4643f4c25b1ec70410dc32c25584c16cb23402"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "CB9C4564",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/parintins/leis-ordinarias/2026/lei-ordinaria-1047-2026-cb9c4564.md",
+      "destino": "municipais/AM/parintins/leis-ordinarias/2026/lei-ordinaria-1047-2026-cb9c4564.md",
+      "sha256": "f3bd334c14f73f9f817bd87d305dc132c827f0879faefff2da29617aefa52d28",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "PARINTINS",
+        "titulo": "LEI Nº 1.047/2026/PGMP",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "5ab5896ce7c27c26babfc58f9031d5bd07d083b0bee4349fc7d3f7c149000d6c"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "BE7DA994",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/parintins/decretos/2026/decreto-45-2026-be7da994.md",
+      "destino": "municipais/AM/parintins/decretos/2026/decreto-45-2026-be7da994.md",
+      "sha256": "dc563a0f0d9a460706d24f1cb45f3da7b1ba4bfabf0d09023e8e27a67753d602",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "PARINTINS",
+        "titulo": "DECRETO Nº 45/2026-PGMP",
+        "tipo": "decreto",
+        "sha256_bloco": "2c264f29b62657eb133bc0f0317d5980819cd71548fc98234877e97b9f22319b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3590798F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/eirunepe/decretos/2026/decreto-049-2026-3590798f.md",
+      "destino": "municipais/AM/eirunepe/decretos/2026/decreto-049-2026-3590798f.md",
+      "sha256": "4d3c2b5a06119f08f2e6eaad55af94247998e41d5458ae511c1d3f00e75f5d2e",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "EIRUNEPÉ",
+        "titulo": "DECRETO Nº 049/2026/GABPRE/PME, DE 30 DE ABRIL DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "ff078e3550bc35ffe768ffa3b41931d728b67189c90a6b96979c0dd79bd4ca18"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "745D9193",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/eirunepe/decretos/2026/decreto-048-2026-745d9193.md",
+      "destino": "municipais/AM/eirunepe/decretos/2026/decreto-048-2026-745d9193.md",
+      "sha256": "eab775939eec20c82b89548da00a05147dcdbecaf143b26b97c362de49785f11",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "EIRUNEPÉ",
+        "titulo": "DECRETO Nº 048/2026/GABPRE/PME, DE 30 DE ABRIL DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "edd983bfbfe50e8d40cc64af8fc40a472451016b1a2f1e7f1776525d792e3a3d"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "68E3DF14",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/eirunepe/decretos/2026/decreto-050-2026-68e3df14.md",
+      "destino": "municipais/AM/eirunepe/decretos/2026/decreto-050-2026-68e3df14.md",
+      "sha256": "b44f36749657a31a3bddd04857b58554639ccd0749fdb4b952a2b1835e3444c5",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "EIRUNEPÉ",
+        "titulo": "DECRETO Nº 050/2026/GABPRE/PME, DE 06 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "90ab544ef01ff78fea9f0d147fd285002dd7dfe6c5dc663f88c7586be36fde71"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "0A95F62F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/fonte-boa/leis-ordinarias/2026/lei-ordinaria-005-2026-0a95f62f.md",
+      "destino": "municipais/AM/fonte-boa/leis-ordinarias/2026/lei-ordinaria-005-2026-0a95f62f.md",
+      "sha256": "a556340b281c3be865f396cfb3e612d6765202556805cbebbc7047e7843227c2",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "FONTE BOA",
+        "titulo": "LEI Nº 005/2026-GPMFB DE 05 DE MAIO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "fd99703e3d6cee3ed292678241d91e7b27e8069c37a22462c1af35867b86bde6"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "9009AE99",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-198-2026-9009ae99.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-198-2026-9009ae99.md",
+      "sha256": "4460efe6dda07a72fa95801f6f1e7bfd88b0e5e2eb6f9f021a7c1189fc864d8c",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 198/GP-PMT DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "71bb24fd950a86aac53e244dc3981c67fa1292fedb9904485d88419abc9d0678"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "2B9CD65F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-191-2026-2b9cd65f.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-191-2026-2b9cd65f.md",
+      "sha256": "69fbe8a9a16173877bf41705d250259bf5518a8f409a2a2723cfec587449e9aa",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 191/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "1c3ddd9eae8e89b3b8258ed535e3d723bc1b1e5a600a994387e14568d7a132a0"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "69AAC0CD",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-200-2026-69aac0cd.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-200-2026-69aac0cd.md",
+      "sha256": "6dc4abf3a20e77a7b2687cf8f565252aa5d916a4867183502f8796141bca6ee3",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 200/GP-PMT DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "f69ce015f12449768a5933fbee942e2e41e5cd55b5c8c3b08e7154dde50fd261"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E9493547",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-199-2026-e9493547.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-199-2026-e9493547.md",
+      "sha256": "2e29504df9483dcee7fb2910c34797f574ebbf98a0e6c2a21eb5beac4f36d417",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 199/GP-PMT DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "2941b242a87d9335fefb77f20e9c9dc2f2872a2a4607da6d2c659aff008a669e"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "AB012D67",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-195-2026-ab012d67.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-195-2026-ab012d67.md",
+      "sha256": "b2b6ef181e1f756d8a72f01f661ded6c5c6569436dcf1887ced9a5815481ef2d",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 195/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "8b4a8c44c882be31b6cfd9c052a67b3a6e87435aac7fa4846f6aba22c222b236"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "4096D8E6",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-192-2026-4096d8e6.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-192-2026-4096d8e6.md",
+      "sha256": "39ab875718970450aae6c47a11a15418665b5f8ec5b7fa3e0eabce216091d4f1",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 192/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "dced3f9b00707fb027efe6fdcc4cdaf1911f9c3a5cf6aeee90bed85d2d7fb25f"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "576A9E94",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-196-2026-576a9e94.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-196-2026-576a9e94.md",
+      "sha256": "0a88c11141f032e7bb8522e8d90b7def5164baca22c6cc403ca7a2fef96add72",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 196/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "0e3791a235ce1337d099e2d9ef265143c1d7007345da325d0fb1d9584eda731d"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "9F6F14AF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-202-2026-9f6f14af.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-202-2026-9f6f14af.md",
+      "sha256": "50a7772b18f84388be022741090187bce4c1b3a679d1f1d241db40900ae8430f",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 202/GP-PMT DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "17296dce397107c21d4ec344ab21d46d2d5ca1448adec539462a43a4e4f2e1ba"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D41F4C7F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-201-2026-d41f4c7f.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-201-2026-d41f4c7f.md",
+      "sha256": "e2eede572505134ed5460e01ecdade209dbdc41c582fb427325f24780af295db",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 201/GP-PMT DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "2be49046892797bfd2b71610ae60d258818b2242fa5fb70738db21f2fb9bd2fc"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "4ADDEB86",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-197-2026-4addeb86.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-197-2026-4addeb86.md",
+      "sha256": "7ed2556d6f11a482920359f1c5fbe1dfe752315750915a1a8e272ce088ec3bc9",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 197/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "89a644e0cc7cc600ded59f87e8a3526a62fbb0d498f9a085c86c62df2b74b63f"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "134F2086",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-194-2026-134f2086.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-194-2026-134f2086.md",
+      "sha256": "26ecd7414d6e82800527e0953299fee18c5684d9875f55a4d63726b2b806b21c",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 194/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "2e3dbcd1bf05f7282c6eda92b723d9b4145199cf8a1e82421e4662041b6e1aab"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "221F0D98",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tabatinga/decretos/2026/decreto-193-2026-221f0d98.md",
+      "destino": "municipais/AM/tabatinga/decretos/2026/decreto-193-2026-221f0d98.md",
+      "sha256": "179bd6c95ecd0afbda20d638c73c475814909e620066ed2b60d0337568d50628",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TABATINGA",
+        "titulo": "DECRETO N.º 193/GP-PMT DE 08 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "9e3384dc73c51d5f2cd0ee33ded72ae56d73da4de998579e9986f0db2d2a0c09"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7D10112A",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-650-2026-7d10112a.md",
+      "destino": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-650-2026-7d10112a.md",
+      "sha256": "76da80a6baa2e2fc2a60ed1415d8f1e3d0dfc25161f73a1fbd23a6b6ba71b892",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "ITAMARATI",
+        "titulo": "LEI MUNICIPAL Nº 650, DE 8 DE MAIO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "04f03c12631c372560dae8cdd7f95dc8b57fa0b43c5fe4deadf11f39c72bfab6"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "129745CF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-651-2026-129745cf.md",
+      "destino": "municipais/AM/itamarati/leis-ordinarias/2026/lei-ordinaria-651-2026-129745cf.md",
+      "sha256": "3ed43d4d2980415acc1c1003cdd82842b85c090b62c4b4e58f7de3c4792f37d6",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "ITAMARATI",
+        "titulo": "LEI MUNICIPAL Nº 651, DE 8 DE MAIO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "9b9cf582c8da40532baab0b678b894f132a5b2719c63656267bfe44d9a2a4fcd"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "434281FB",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/tefe/decretos/2026/decreto-044-2026-434281fb.md",
+      "destino": "municipais/AM/tefe/decretos/2026/decreto-044-2026-434281fb.md",
+      "sha256": "c1d559d56990328d217977630fa038f8af7f6ff7e78ccb6b37fb71ae901574d5",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "TEFÉ",
+        "titulo": "DECRETO MUNICIPAL Nº 044, DE 11 DE MAIO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "c6d133a422ecc6c823f2581a3bee081abd94b3f3477e836911143a61c67f43ef"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "DE12321A",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/humaita/resolucoes/2026/resolucao-07-2026-de12321a.md",
+      "destino": "municipais/AM/humaita/resolucoes/2026/resolucao-07-2026-de12321a.md",
+      "sha256": "ecfc2e2a64da5a117a1bab1ff4d0dd77b9bd2132afa410aff45db5c6f88f5e1f",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "HUMAITÁ",
+        "titulo": "RESOLUÇÃO N. 07/CME/2026",
+        "tipo": "resolucao",
+        "sha256_bloco": "94a2887b7e844e453bc1650f7abcc76045e492df95d537fa59f806b3a4043fb0"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "1D98BBAD",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/AM/ipixuna/leis-ordinarias/2026/lei-ordinaria-286-2026-1d98bbad.md",
+      "destino": "municipais/AM/ipixuna/leis-ordinarias/2026/lei-ordinaria-286-2026-1d98bbad.md",
+      "sha256": "6f4fc7e9152439c3ff0ca7e1ed57ac9a9ead3e997c07d9b28a4bb512d9bef1b9",
+      "prova_bloco": {
+        "uf": "AM",
+        "municipio": "IPIXUNA",
+        "titulo": "Lei Municipal nº 286/2026-PMI",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "49e8ae89df9440b3ff75701c24b778a9695486e3311e0a03b2cfe89ab77c7bca"
+      }
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "EEBA6AAF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/EEBA6AAF.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/EEBA6AAF.json",
+      "sha256": "f5cb02cd1cd042e84555e80956462bdd954aa5f86c4e2567895db164a6fd6770",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "84723106",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/84723106.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/84723106.json",
+      "sha256": "9f3ad2c4ebceeb59862418c5b20da4f0e3285e16a38ec35e172f76b19ee607ee",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "88E8CD65",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/88E8CD65.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/88E8CD65.json",
+      "sha256": "4d062e0e0185537c72bfbe3cea02c2971d07ace4ec863b7c5baf281e43f880e0",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "CC004776",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/CC004776.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/CC004776.json",
+      "sha256": "8b7aa224d528e8b70360e56372b7c5d7f82a21c742e91f731f2dd155190b6901",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "DBD13F09",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/DBD13F09.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/DBD13F09.json",
+      "sha256": "c2e9e1537867cf3c5c6d9be26b3ae63f399adb2e8f064f126fd37c9072109a7e",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "530B4229",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/530B4229.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/530B4229.json",
+      "sha256": "4b22981181ab9fc8037e6152fb54b8bca009802b1296d4482f9173d4ba3ad5dc",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "71037C91",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/71037C91.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/71037C91.json",
+      "sha256": "1a896d7eed6e92144636c6822574a57e50ae2ded4f20d5a78df254365932fd00",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "D1E3026B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/D1E3026B.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/D1E3026B.json",
+      "sha256": "880faf7ed962cf7e5ed4119fb052b5c5b6c829f4da717fca2dd1d8814c3a2178",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "C3820FB2",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/C3820FB2.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/C3820FB2.json",
+      "sha256": "250e0b81ed81e351ab77a54f356ef1f8ebff5f48f48ae4f5e2c10bdc741b222c",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "AC9BA669",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/AC9BA669.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/AC9BA669.json",
+      "sha256": "af46a0eee393a846cb1ef564009e196e209149faca96edfd11651b31804b215b",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "36FDCD25",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/36FDCD25.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/36FDCD25.json",
+      "sha256": "3ce5a6250d67a276f96bfba47cb09f3b20b109ba15b004de13862e329ea0f4ba",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "53E753C0",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/53E753C0.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/53E753C0.json",
+      "sha256": "31e8463630dd43d2017bb56cbe0ed35359fad9699c52254b0d832bae001122bf",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "D28685A6",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/D28685A6.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/D28685A6.json",
+      "sha256": "c2995cf1565a88f19ef45aefc9a8aad749d67986c59da53862192460022f0276",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "676CC42C",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/676CC42C.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/676CC42C.json",
+      "sha256": "f3c874a8e393a9da7382740329590b24f6bee2b05ec1f62744f32c55902ea448",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "B1F24BE7",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/B1F24BE7.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/B1F24BE7.json",
+      "sha256": "3b72b639a5609cd281f604d07696e9ff68e303a7890ded4d871b2e956428265f",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "72C21D3E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/72C21D3E.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/72C21D3E.json",
+      "sha256": "d4b6235d7e61a8f789062aae97438d21959091fdefc892f35826cfbb397542bc",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "3D9FDCD6",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/3D9FDCD6.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/3D9FDCD6.json",
+      "sha256": "15e589b96d6d257397e7ff509758ee918e635e127d880a26aef7d94844913eeb",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "A74516C3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/A74516C3.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/A74516C3.json",
+      "sha256": "219ef736b40e1f9e30570bd17d1b7d582acba9bc229b9cd275e70d840a215202",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "DD1E1B78",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/DD1E1B78.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/DD1E1B78.json",
+      "sha256": "e42538237e46959f495bd154b07c2d230e111f97e6e951a32e66038773b936d7",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "1F0F7542",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/1F0F7542.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1/1F0F7542.json",
+      "sha256": "0f8631b7525ba05f5132b8374ea49ffcf12c7e880fcfc6da62fa568169073528",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma"
+    }
+  ],
+  "falhas": [],
+  "preparado_em": "2026-12-31T12:00:45.995858",
+  "revisao_independente": {
+    "arquivo": "municipais/_indice/_reconciliacao-geometria/e98750d1e7024a73c6eab7356af0f1363f23c6a9f16c63e266b239956b94d75b/geometria-colunas-v2/d45a32e558ee4ad7a46330c0c53c4e36/revisao-independente.json",
+    "sha256": "61120bf1ea2aa6014e80b099d510d50608c7dcc9c693eeb5f8b5d69a0b748124"
+  },
+  "backup": "municipais/_referencias/reconciliacao-geometria/geometria-colunas-v2/9f6079de7536489aff09779be03e078910038d16cba16d82f502be97f2aa02c1",
+  "aplicado_em": "2026-12-31T12:00:46.020438"
+}

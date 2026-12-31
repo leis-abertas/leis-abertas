@@ -88,7 +88,7 @@ Este projeto **não usa specs de aceite** (BDD, arquivos `.feature`): não peça
 - `titulo`, `tipo`, `numero`, `data`, `versao_texto`, `fonte` e `baixado_em` são obrigatórios no cabeçalho, e a ordem dos campos é fixa. `data` fica vazia quando a fonte não informa.
 - Não deduza o que a fonte não diz, como data, revogação ou vigência. `revogada: null` é um valor válido.
 - O que não pôde ser obtido ganha uma linha, com o motivo, no `_falhas.jsonl` da pasta, que é versionado.
-- `_fonte/`, `_indice/` e `_referencias/` estão no `.gitignore`, mas há arquivos versionados pontualmente dentro delas (hoje, só no `legislacao-rs`). Não os apague como se fossem cache. Num clone novo, quase todos os originais faltam.
+- `_fonte/`, `_indice/` e `_referencias/` estão no `.gitignore`, mas há arquivos versionados pontualmente dentro delas (no `legislacao-rs` e, aqui, os manifestos e revisões em `municipais/_indice/_reconciliacao-geometria/`). Não os apague como se fossem cache. Num clone novo, quase todos os originais faltam.
 - O `.gitattributes` preserva os bytes de snapshots oficiais, conferidos por SHA-256. Não os reformate.
 - `PROGRESSO.md`, `progresso.svg`, `COBERTURA.md` e `estatisticas.html` são gerados; não os edite à mão.
 - Cada pasta tem um `README.md` que não é norma. Todo script que percorra os `.md` do acervo deve ignorá-lo.

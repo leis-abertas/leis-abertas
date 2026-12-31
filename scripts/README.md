@@ -22,6 +22,7 @@ da raiz do repositório.
 | [`data_extenso.py`](data_extenso.py) | Lê datas escritas por extenso; entra no SHA-256 do classificador |
 | [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
 | [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO`; [libera](#liberar-um-alerta-de-cabeçalho) alerta de cabeçalho conferido no PDF |
+| [`completar_copias_do_registro.py`](completar_copias_do_registro.py) | Preenche o `copia_pdf` que falta no registro das reconciliações; publica o PDF no Internet Archive |
 | [`passada_edicoes_municipais.py`](passada_edicoes_municipais.py) | Relê as edições publicadas e preenche o registro; só altera norma com `--atualizar-impressoes` |
 | [`registro_edicoes.py`](registro_edicoes.py) | O `municipais/_edicoes.jsonl`: uma linha por edição, com a situação e os atos com erro |
 | [`comparar_normas_municipais.py`](comparar_normas_municipais.py) | Compara a norma publicada com a gerada de novo; usado pelos dois acima |
@@ -48,7 +49,9 @@ Um ato com "cabeçalho normativo não reconhecido" trava a gravação da ediçã
                  "sha256_bloco": "...", "confirmar_alerta_cabecalho": true}]}
    ```
 
-3. Rode com `--revisao revisao.json --aplicar`. A liberação fica registrada em `municipais/_reparos_colunas.json`: commite-o neste repositório.
+3. Rode com `--revisao revisao.json --aplicar`. A liberação fica registrada em `municipais/_reparos_colunas.json`: commite-o neste repositório, com o manifesto e o arquivo de revisão que ele cita (`git add -f`, porque `_indice/` é ignorada).
+
+Com as chaves do Internet Archive, `--aplicar` envia o PDF da edição, se nenhuma norma já citar a cópia, e grava o endereço em `copia_pdf`. Sem cópia, `copia_pdf` fica `null`: rode [`completar_copias_do_registro.py`](completar_copias_do_registro.py) depois.
 
 A liberação não cria norma e deixa de valer se o bloco mudar. É recusada para código sem esse erro ou de norma já publicada a partir da mesma fonte, mesmo que a revisão também peça a retirada dela.
 

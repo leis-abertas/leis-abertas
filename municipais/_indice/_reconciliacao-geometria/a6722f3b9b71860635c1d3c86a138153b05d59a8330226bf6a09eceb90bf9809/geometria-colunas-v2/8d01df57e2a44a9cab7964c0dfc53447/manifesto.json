@@ -1,0 +1,3193 @@
+{
+  "estado": "aplicado",
+  "extrator": "geometria-colunas-v2",
+  "sha256_extrator": "b430d0546a6b600eadc8f8c2d42381bd7316cf71779fe73b23f98bbb26804826",
+  "sha256_classificador": "823e38f88d9573ffeb86dbd3186f8ec9b90a7f181569720322270d3c8af4aa2b",
+  "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+  "data_circulacao": "2026-10-16",
+  "pdf": "municipais/_fonte/_passada/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809.pdf",
+  "sha256_pdf": "12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed",
+  "cache_texto": "municipais/_fonte/_passada/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809.pdf.geometria-colunas-v2.b430d0546a6b600e.txt",
+  "cache_metadados": "municipais/_fonte/_passada/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809.pdf.geometria-colunas-v2.b430d0546a6b600e.json",
+  "anteriores": [
+    {
+      "arquivo": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1390-2026-ac0d12fa.md",
+      "sha256": "1c3ea77e96c13ff6215a520066fd2453ad577eb7969c11b6af4875d06d5390e6",
+      "codigo": "AC0D12FA",
+      "numero": "1390",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "AC0D12FA",
+          "destino": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1390-2026-ac0d12fa.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1391-2026-07af8283.md",
+      "sha256": "8ea8ac9f0dc270d67d1d51fde0b6f8817c64cc843851861521a2aefbfb5437ba",
+      "codigo": "07AF8283",
+      "numero": "1391",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "07AF8283",
+          "destino": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1391-2026-07af8283.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1392-2026-00142080.md",
+      "sha256": "8414bf00ab4510e89947c20821e924e5be9d0edb426e2a5f0ab5ac6d23d1ec8b",
+      "codigo": "00142080",
+      "numero": "1392",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "00142080",
+          "destino": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1392-2026-00142080.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1226-2026-8e924cbe.md",
+      "sha256": "2b0a4fe91572278a575c652b16293d191918b84a3dcf9d35a097a3abfbe9b7c5",
+      "codigo": "8E924CBE",
+      "numero": "1226",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8E924CBE",
+          "destino": "municipais/RO/parecis/decretos/2026/decreto-1226-2026-8e924cbe.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1223-2026-b8e8224d.md",
+      "sha256": "196928aa2ffe050343e9da2176a483da4027e55322d4310189f881d10b894aa6",
+      "codigo": "B8E8224D",
+      "numero": "1223",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B8E8224D",
+          "destino": "municipais/RO/parecis/decretos/2026/decreto-1223-2026-b8e8224d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1224-2026-77983aef.md",
+      "sha256": "1cb4b9be349f0ba6d269b36c3beb931a5933b048de1df1de4333c801c9f99ca6",
+      "codigo": "77983AEF",
+      "numero": "1224",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "77983AEF",
+          "destino": "municipais/RO/parecis/decretos/2026/decreto-1224-2026-77983aef.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1225-2026-06cef0b9.md",
+      "sha256": "d6df361ff82dbcf83c3a3f44a9c0454b7f28a3b22aca8453a8c92595f95c145e",
+      "codigo": "06CEF0B9",
+      "numero": "1225",
+      "municipio": "PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "06CEF0B9",
+          "destino": "municipais/RO/parecis/decretos/2026/decreto-1225-2026-06cef0b9.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/seringueiras/decretos-legislativos/2026/decreto-legislativo-10-2026-881bcc30.md",
+      "sha256": "fbf9f2f335c13f6a97b7a83a3a069a688d93e6a7c1a0f8e93ae2fe676f1fc14a",
+      "codigo": "881BCC30",
+      "numero": "10",
+      "municipio": "SERINGUEIRAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "881BCC30",
+          "destino": "municipais/RO/seringueiras/decretos-legislativos/2026/decreto-legislativo-10-2026-881bcc30.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/seringueiras/resolucoes/2026/resolucao-002-2026-b4b46416.md",
+      "sha256": "9cbda36fce6ef32284e94345b51bc3783ff5501e3ca66db653fe481e67196b6d",
+      "codigo": "B4B46416",
+      "numero": "002",
+      "municipio": "SERINGUEIRAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B4B46416",
+          "destino": "municipais/RO/seringueiras/resolucoes/2026/resolucao-002-2026-b4b46416.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/monte-negro/decretos/2026/decreto-4827-2026-c36ed47e.md",
+      "sha256": "18f8e4b1ab2d26ddea80b6019cb0ceceae898c75888e369457a264709bf6d66c",
+      "codigo": "C36ED47E",
+      "numero": "4827",
+      "municipio": "MONTE NEGRO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "C36ED47E",
+          "destino": "municipais/RO/monte-negro/decretos/2026/decreto-4827-2026-c36ed47e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/leis-ordinarias/2026/lei-ordinaria-3180-2026-7727b1a9.md",
+      "sha256": "e971e3ffb110c324a3b7107dfac1f4a0da0af6477f30d175226b2ac8bc2fe167",
+      "codigo": "7727B1A9",
+      "numero": "3180",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7727B1A9",
+          "destino": "municipais/RO/guajara-mirim/leis-ordinarias/2026/lei-ordinaria-3180-2026-7727b1a9.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3155-2026-bdeed5a3.md",
+      "sha256": "3285879712e56072d0d9a2fad75cd8c9f7145f076f9a34bd2c580ac886a23ed5",
+      "codigo": "BDEED5A3",
+      "numero": "3155",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "BDEED5A3",
+          "destino": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3155-2026-bdeed5a3.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3154-2026-3cfe2fc5.md",
+      "sha256": "fdb2f2c0f951f28e89eaa3c27a7bbccb047559a21f7d34d3671ab063203a1fc0",
+      "codigo": "3CFE2FC5",
+      "numero": "3154",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3CFE2FC5",
+          "destino": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3154-2026-3cfe2fc5.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18255-2026-faeafb74.md",
+      "sha256": "ef2f4327a1f0d62c5c340f98bf7952730d6b5f0eb4e19e9ffe85953965381c70",
+      "codigo": "FAEAFB74",
+      "numero": "18255",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "FAEAFB74",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18255-2026-faeafb74.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18275-2026-90faca7d.md",
+      "sha256": "4aeee003fe437e0322df5aa83800cdbf5bc1ecabf902335a5b73cf1b19192eaa",
+      "codigo": "90FACA7D",
+      "numero": "18275",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "90FACA7D",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18275-2026-90faca7d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18272-2026-50b904ea.md",
+      "sha256": "2f9b7340daaa5249fa1e9b6cfc47ea6e1abc1fedc6528046f7f15de6ba9eb075",
+      "codigo": "50B904EA",
+      "numero": "18272",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "50B904EA",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18272-2026-50b904ea.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18274-2026-cbfed5c4.md",
+      "sha256": "46b4fc912cf9915eced679456ec2f634ad728b7b324f76fe0c9c56e79284cdbb",
+      "codigo": "CBFED5C4",
+      "numero": "18274",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "CBFED5C4",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18274-2026-cbfed5c4.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18273-2026-67bf47ae.md",
+      "sha256": "532f85621ffa51769860759fa1ef4171fb6d6fa000543210f910e626815b4b72",
+      "codigo": "67BF47AE",
+      "numero": "18273",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "67BF47AE",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18273-2026-67bf47ae.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18271-2026-a71a841d.md",
+      "sha256": "e8a5988cf64f22e255fe2025e4774e34f0e02d1355213eff6628e2795ea7c1d7",
+      "codigo": "A71A841D",
+      "numero": "18271",
+      "municipio": "GUAJARÁ-MIRIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "A71A841D",
+          "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18271-2026-a71a841d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-454-2026-21a4a7ef.md",
+      "sha256": "08ee8eac449d9a9e3c16160f36ca4868e19d880b2ab700902afebffb4ee1af01",
+      "codigo": "21A4A7EF",
+      "numero": "454",
+      "municipio": "ALTO ALEGRE DOS PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "21A4A7EF",
+          "destino": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-454-2026-21a4a7ef.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-453-2026-87af78c8.md",
+      "sha256": "ce87c039854f33931aedc18a6c4cbedddcf7bea1e9f8c555b7ae48337a0dfff0",
+      "codigo": "87AF78C8",
+      "numero": "453",
+      "municipio": "ALTO ALEGRE DOS PARECIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "87AF78C8",
+          "destino": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-453-2026-87af78c8.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/rio-crespo/leis-ordinarias/2026/lei-ordinaria-1404-2026-e597506a.md",
+      "sha256": "d40877f80000a13daa8af8d077af606994289f70797ff57a79173545392bb887",
+      "codigo": "E597506A",
+      "numero": "1404",
+      "municipio": "RIO CRESPO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E597506A",
+          "destino": "municipais/RO/rio-crespo/leis-ordinarias/2026/lei-ordinaria-1404-2026-e597506a.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/rio-crespo/decretos/2026/decreto-2787-2026-639146bb.md",
+      "sha256": "fd1199f38cbf2b7d71663d0659d3d5b2582e056e3a152284e4d9939d8ba84828",
+      "codigo": "639146BB",
+      "numero": "2787",
+      "municipio": "RIO CRESPO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "639146BB",
+          "destino": "municipais/RO/rio-crespo/decretos/2026/decreto-2787-2026-639146bb.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/rio-crespo/decretos/2026/decreto-2786-2026-c9a6576d.md",
+      "sha256": "3c279e9b064ef8fe7f58b8bd7d1b9b3e1ef425d79c387a232b508537749d0ed9",
+      "codigo": "C9A6576D",
+      "numero": "2786",
+      "municipio": "RIO CRESPO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "C9A6576D",
+          "destino": "municipais/RO/rio-crespo/decretos/2026/decreto-2786-2026-c9a6576d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1727-2026-3bf86e5c.md",
+      "sha256": "b29f97ae7dfd6e191fd7a05dcd2a7ffb9870ca50f002f9a777feb2be08c5f6a4",
+      "codigo": "3BF86E5C",
+      "numero": "1727",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3BF86E5C",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1727-2026-3bf86e5c.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1731-2026-d347d0d3.md",
+      "sha256": "d8c217730b42240c333d4e08bb7ad45348f4685cedb559d0499f77e446f3be4f",
+      "codigo": "D347D0D3",
+      "numero": "1731",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D347D0D3",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1731-2026-d347d0d3.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1728-2026-d27e821d.md",
+      "sha256": "8cd6daa57c87ed63b0220f68a0a9e19520de4c320566f3a93e9429dcb8151920",
+      "codigo": "D27E821D",
+      "numero": "1728",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D27E821D",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1728-2026-d27e821d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1722-2026-9b0dce86.md",
+      "sha256": "b53993c7a09cba2fbade210a5a547e717980a38b1f9b6b27001a1ae49eb0b0c2",
+      "codigo": "9B0DCE86",
+      "numero": "1722",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "9B0DCE86",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1722-2026-9b0dce86.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1726-2026-56ac323f.md",
+      "sha256": "40a32891f92d00907a591c956a37b5a54e0b3a66aeeef69bc3c6daceecbf937b",
+      "codigo": "56AC323F",
+      "numero": "1726",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "56AC323F",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1726-2026-56ac323f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1724-2026-e686c9c3.md",
+      "sha256": "26d667ca1a75490e8360c0a54e7c323541c220dbf88e3225f4e0347813952c2e",
+      "codigo": "E686C9C3",
+      "numero": "1724",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E686C9C3",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1724-2026-e686c9c3.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1723-2026-13e9e3ab.md",
+      "sha256": "18031cf0e3ec8babf27ad2dfecf0e896ec103201eb3c13b7c2a89e0d99e055d2",
+      "codigo": "13E9E3AB",
+      "numero": "1723",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "13E9E3AB",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1723-2026-13e9e3ab.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1732-2026-d8dd8453.md",
+      "sha256": "14421a97c1a2b901ff540a9b611d5e7bc61120d9cb76180146310984b57fe05d",
+      "codigo": "D8DD8453",
+      "numero": "1732",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D8DD8453",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1732-2026-d8dd8453.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-0645a249.md",
+      "sha256": "5b1158839dfa86f0d7a883bcc91da98d7e12252dc4a5d925060e9b5ab062f554",
+      "codigo": "0645A249",
+      "numero": "1734",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "07FD3A10",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-07fd3a10.md"
+        },
+        {
+          "codigo": "0645A249",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-0645a249.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1733-2026-52b54eb5.md",
+      "sha256": "6907108b5ddfeebe74a442c5ec5255b14abf07c41e7cf0326e2f18d6ea4c03cc",
+      "codigo": "52B54EB5",
+      "numero": "1733",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "52B54EB5",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1733-2026-52b54eb5.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1735-2026-f46d6451.md",
+      "sha256": "0a15e33016812b99ca085abd90a3f57ef82a7cb50db7d1c6387c2534f50ae3ae",
+      "codigo": "F46D6451",
+      "numero": "1735",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "F46D6451",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1735-2026-f46d6451.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1730-2026-39a65dbb.md",
+      "sha256": "bd10d0a9b255eef149d8d5de4c0b3514ecaa1299bf7595b83ebbf8790d947acb",
+      "codigo": "39A65DBB",
+      "numero": "1730",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "39A65DBB",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1730-2026-39a65dbb.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1729-2026-2e01c29d.md",
+      "sha256": "702b01d5be19ca680913aaea1e6de66a2159c0616f432cf18edc97f7be3313bf",
+      "codigo": "2E01C29D",
+      "numero": "1729",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "2E01C29D",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1729-2026-2e01c29d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-07fd3a10.md",
+      "sha256": "5fd96327d5fb1c53ad11842cfdb1b98ac891f5729a6971552fcbff81b829d180",
+      "codigo": "07FD3A10",
+      "numero": "1734",
+      "municipio": "CHUPINGUAIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "07FD3A10",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-07fd3a10.md"
+        },
+        {
+          "codigo": "0645A249",
+          "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-0645a249.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12166-2026-1e041ab1.md",
+      "sha256": "b4a2854fcb6176029b6891655a08bb87c934b820e120ab37236bbe7f7f1f3066",
+      "codigo": "1E041AB1",
+      "numero": "12166",
+      "municipio": "GOVERNADOR JORGE TEIXEIRA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "1E041AB1",
+          "destino": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12166-2026-1e041ab1.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12170-2026-e9451745.md",
+      "sha256": "1164f417672a013b282d33507849d28c2758cd542a1d93f045755f8d803fa93f",
+      "codigo": "E9451745",
+      "numero": "12170",
+      "municipio": "GOVERNADOR JORGE TEIXEIRA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E9451745",
+          "destino": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12170-2026-e9451745.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12167-2026-97af009e.md",
+      "sha256": "402d3884802f3172298113240a48f9b76fe917367368fe623d6aa49f26157f11",
+      "codigo": "97AF009E",
+      "numero": "12167",
+      "municipio": "GOVERNADOR JORGE TEIXEIRA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "97AF009E",
+          "destino": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12167-2026-97af009e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3432-2026-4fd234a8.md",
+      "sha256": "f497ab7547fc848fcdb097063f887af917f1913292d491dae74b2c2265948816",
+      "codigo": "4FD234A8",
+      "numero": "3432",
+      "municipio": "ITAPUÃ DO OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "4FD234A8",
+          "destino": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3432-2026-4fd234a8.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3429-2026-8e520d69.md",
+      "sha256": "297a7244f9940cb34c9e194afdcd516bc702c706168c47d21dd19c7670368c57",
+      "codigo": "8E520D69",
+      "numero": "3429",
+      "municipio": "ITAPUÃ DO OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8E520D69",
+          "destino": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3429-2026-8e520d69.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3430-2026-c46b57c0.md",
+      "sha256": "c978c8821b21cd6d5e8810cf3b0530f9ff044f03fcefb24c812063051d93ad5c",
+      "codigo": "C46B57C0",
+      "numero": "3430",
+      "municipio": "ITAPUÃ DO OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "C46B57C0",
+          "destino": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3430-2026-c46b57c0.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/sao-felipe-d-oeste/decretos/2026/decreto-3336-2026-1847292a.md",
+      "sha256": "18cd55204e2b872122c5fe65c959556bd4154415879b940826f9d3ddd0c7cb7c",
+      "codigo": "1847292A",
+      "numero": "3336",
+      "municipio": "SÃO FELIPE D'OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "1847292A",
+          "destino": "municipais/RO/sao-felipe-d-oeste/decretos/2026/decreto-3336-2026-1847292a.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cerejeiras/decretos/2026/decreto-462-2026-3d4d0d78.md",
+      "sha256": "d019f3bda380052613ff11de32694a462a3b8f10ad755f5d8512428831de8987",
+      "codigo": "3D4D0D78",
+      "numero": "462",
+      "municipio": "CEREJEIRAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3D4D0D78",
+          "destino": "municipais/RO/cerejeiras/decretos/2026/decreto-462-2026-3d4d0d78.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cerejeiras/decretos/2026/decreto-461-2026-09c0e43a.md",
+      "sha256": "7310261cdf8a052cdb90626631c9bc508c4c32be65605bb65436306b4387e21c",
+      "codigo": "09C0E43A",
+      "numero": "461",
+      "municipio": "CEREJEIRAS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "09C0E43A",
+          "destino": "municipais/RO/cerejeiras/decretos/2026/decreto-461-2026-09c0e43a.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2105-2026-43a9c22b.md",
+      "sha256": "caccbefe47d0305a9011bbb98519faadce76c3bc13ceb7e8c7f4a7209666347a",
+      "codigo": "43A9C22B",
+      "numero": "2105",
+      "municipio": "NOVA BRASILÂNDIA D'OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "43A9C22B",
+          "destino": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2105-2026-43a9c22b.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2106-2026-f29dcc27.md",
+      "sha256": "8b00980bb9837c9d342bc5eb331a9f068cf35c83378f7d6e096123036db10508",
+      "codigo": "F29DCC27",
+      "numero": "2106",
+      "municipio": "NOVA BRASILÂNDIA D'OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "F29DCC27",
+          "destino": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2106-2026-f29dcc27.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/candeias-do-jamari/decretos/2026/decreto-10693-2026-ca8abbc1.md",
+      "sha256": "66e058c9c920cbd22c98d1ce7b812ff45e05fb0cf97fad31de36e76c4cba45b8",
+      "codigo": "CA8ABBC1",
+      "numero": "10693",
+      "municipio": "CANDEIAS DO JAMARI",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "CA8ABBC1",
+          "destino": "municipais/RO/candeias-do-jamari/decretos/2026/decreto-10693-2026-ca8abbc1.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/sao-miguel-do-guapore/leis-ordinarias/2026/lei-ordinaria-2606-2026-f863ea60.md",
+      "sha256": "6e5e9afc8609494689b1ed98cbb16653db06b941f19c94c739052900d14b1d37",
+      "codigo": "F863EA60",
+      "numero": "2606",
+      "municipio": "SÃO MIGUEL DO GUAPORÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "F863EA60",
+          "destino": "municipais/RO/sao-miguel-do-guapore/leis-ordinarias/2026/lei-ordinaria-2606-2026-f863ea60.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/sao-miguel-do-guapore/decretos/2026/decreto-387-2026-d11c4167.md",
+      "sha256": "b26458944b1602e9c7273b92bc7648427974f0db34952837cfa0e550443380b7",
+      "codigo": "D11C4167",
+      "numero": "387",
+      "municipio": "SÃO MIGUEL DO GUAPORÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "D11C4167",
+          "destino": "municipais/RO/sao-miguel-do-guapore/decretos/2026/decreto-387-2026-d11c4167.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-418-2026-16a63624.md",
+      "sha256": "c7a7caf93eeeaf50c93cb3729fed5c009bf52aef36e33b10b357088a88b158a4",
+      "codigo": "16A63624",
+      "numero": "418",
+      "municipio": "COLORADO DO OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "16A63624",
+          "destino": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-418-2026-16a63624.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-419-2026-612096c7.md",
+      "sha256": "47787175ad65891922267699260faab65d7a4a35176de0c65ff88b09cd24302d",
+      "codigo": "612096C7",
+      "numero": "419",
+      "municipio": "COLORADO DO OESTE",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "612096C7",
+          "destino": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-419-2026-612096c7.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/teixeiropolis/decretos/2026/decreto-251-2026-aeb00f57.md",
+      "sha256": "20fc06545fc5b2ce75fc3ab013dfd0cb024a4f1979d0e5ec99db3d9cfdfe29c5",
+      "codigo": "AEB00F57",
+      "numero": "251",
+      "municipio": "TEIXEIRÓPOLIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "AEB00F57",
+          "destino": "municipais/RO/teixeiropolis/decretos/2026/decreto-251-2026-aeb00f57.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/teixeiropolis/decretos/2026/decreto-250-2026-3cfbe763.md",
+      "sha256": "3f920e156b662d6a50d25ac1ea39c0ffb139f017972784297e34264dd796f165",
+      "codigo": "3CFBE763",
+      "numero": "250",
+      "municipio": "TEIXEIRÓPOLIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3CFBE763",
+          "destino": "municipais/RO/teixeiropolis/decretos/2026/decreto-250-2026-3cfbe763.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/teixeiropolis/decretos/2026/decreto-249-2026-a6e69965.md",
+      "sha256": "382b5cd73ea4297037a49a4c84e031142e4244d14b7460abad0048c1833ce791",
+      "codigo": "A6E69965",
+      "numero": "249",
+      "municipio": "TEIXEIRÓPOLIS",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "A6E69965",
+          "destino": "municipais/RO/teixeiropolis/decretos/2026/decreto-249-2026-a6e69965.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cujubim/decretos/2026/decreto-010-2026-68b4bda4.md",
+      "sha256": "4723ce5c8a87f647cf9b331dbb230d32bc358f80aa490e92c872f1da37696e57",
+      "codigo": "68B4BDA4",
+      "numero": "010",
+      "municipio": "CUJUBIM",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "68B4BDA4",
+          "destino": "municipais/RO/cujubim/decretos/2026/decreto-010-2026-68b4bda4.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-206-2026-92c23ba3.md",
+      "sha256": "a07f986d391b594a1ebad0edee5f978171e67a1c9a8316618edd7083b30d932b",
+      "codigo": "92C23BA3",
+      "numero": "206",
+      "municipio": "CAMPO NOVO DE RONDÔNIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "92C23BA3",
+          "destino": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-206-2026-92c23ba3.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-207-2026-738f807b.md",
+      "sha256": "e5bfb7061f7dbba4db14a81ddd419dd8b986b840aea9f3564c0b70b8d1b4b164",
+      "codigo": "738F807B",
+      "numero": "207",
+      "municipio": "CAMPO NOVO DE RONDÔNIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "738F807B",
+          "destino": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-207-2026-738f807b.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3489-2026-5d62dfc4.md",
+      "sha256": "2be868e6655210e09202586177a6daefc40f13c681d63e8f3e014189c8fd45de",
+      "codigo": "5D62DFC4",
+      "numero": "3489",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "5D62DFC4",
+          "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3489-2026-5d62dfc4.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3490-2026-fde2f522.md",
+      "sha256": "ea520a3d4d68aac7e3b5d1951df184d938c206763d558f26dcf08832b63ddd69",
+      "codigo": "FDE2F522",
+      "numero": "3490",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "FDE2F522",
+          "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3490-2026-fde2f522.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3493-2026-7eb3bd9e.md",
+      "sha256": "40f186ea8f0a7d36b9547c4cd58c842d71f3985ea69a8a3ee5473fc07789d931",
+      "codigo": "7EB3BD9E",
+      "numero": "3493",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7EB3BD9E",
+          "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3493-2026-7eb3bd9e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3491-2026-3515a8ae.md",
+      "sha256": "b674a389d3e41c08bb2fcf719ceebc2503d5a75d682898970ab6a3a6426b8d92",
+      "codigo": "3515A8AE",
+      "numero": "3491",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3515A8AE",
+          "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3491-2026-3515a8ae.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3476-2026-4bbd55ea.md",
+      "sha256": "278f92dd5282876569906401f6a0a9828d41718a15789b36ba1721f2777d9a2a",
+      "codigo": "4BBD55EA",
+      "numero": "3476",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "4BBD55EA",
+          "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3476-2026-4bbd55ea.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3423-2026-3e7d14e0.md",
+      "sha256": "4247489ba5d8e0ebb44ee62cf84339caca0a664c503ee6a1b46c8358fffd12ce",
+      "codigo": "3E7D14E0",
+      "numero": "3423",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "3E7D14E0",
+          "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3423-2026-3e7d14e0.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-complementares/2026/lei-complementar-1084-2026-4a9e31a7.md",
+      "sha256": "d890efc685553d62a80e038aa7cece9e828be54f336c2fbe7b14c336fcbc66dc",
+      "codigo": "4A9E31A7",
+      "numero": "1084",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "4A9E31A7",
+          "destino": "municipais/RO/porto-velho/leis-complementares/2026/lei-complementar-1084-2026-4a9e31a7.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22540-2026-e8fefb78.md",
+      "sha256": "a615e38adf847d90c911594471daded6107bf7cf61a609677a1d981b25172b48",
+      "codigo": "E8FEFB78",
+      "numero": "22540",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E8FEFB78",
+          "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22540-2026-e8fefb78.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22536-2026-8c7f12de.md",
+      "sha256": "eeee9c07b7e2e8b185148b9bd832957254c5f3649f5856f701df1d9bfe0562f5",
+      "codigo": "8C7F12DE",
+      "numero": "22536",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8C7F12DE",
+          "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22536-2026-8c7f12de.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22538-2026-5a8eb681.md",
+      "sha256": "0c053a01b6d698b3eac0a35150cad949f3151a62ee6ea9918f5a5aa7365d43f3",
+      "codigo": "5A8EB681",
+      "numero": "22538",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "5A8EB681",
+          "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22538-2026-5a8eb681.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7306-2026-94fafd10.md",
+      "sha256": "05214cc19f6fc888a9d51a3d567666fafdca0ee7416edb9bf3aedcad4b7dc095",
+      "codigo": "94FAFD10",
+      "numero": "7306",
+      "municipio": "CACAULÂNDIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "94FAFD10",
+          "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7306-2026-94fafd10.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7305-2026-1ae008ac.md",
+      "sha256": "0e20533b8ba90facf31c3b421fcfccb8c4d9b8f57fac5c09eb420196390c2c1f",
+      "codigo": "1AE008AC",
+      "numero": "7305",
+      "municipio": "CACAULÂNDIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "1AE008AC",
+          "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7305-2026-1ae008ac.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7302-2026-b071159e.md",
+      "sha256": "933251d644f1fdd1b98a77074f44dc6755f973ffecb1de9e82da097f11481219",
+      "codigo": "B071159E",
+      "numero": "7302",
+      "municipio": "CACAULÂNDIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B071159E",
+          "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7302-2026-b071159e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7303-2026-e4039c21.md",
+      "sha256": "5f9ac38f7d327da995f9510fad097f9a0f5cc8c80f6100071ec555240aee540c",
+      "codigo": "E4039C21",
+      "numero": "7303",
+      "municipio": "CACAULÂNDIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "E4039C21",
+          "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7303-2026-e4039c21.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/resolucoes/2026/resolucao-773-2026-8227751f.md",
+      "sha256": "3778c8928f076cbcb898c947cd98409aa18302d28ad8474137a98fa8d06822c5",
+      "codigo": "8227751F",
+      "numero": "773",
+      "municipio": "PORTO VELHO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "8227751F",
+          "destino": "municipais/RO/porto-velho/resolucoes/2026/resolucao-773-2026-8227751f.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7307-2026-30e88927.md",
+      "sha256": "4a8c4cda563d7fc51e4110254570beacf2bc20e1450015547fc6d9433fef84db",
+      "codigo": "30E88927",
+      "numero": "7307",
+      "municipio": "CACAULÂNDIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "30E88927",
+          "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7307-2026-30e88927.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7304-2026-4240e52d.md",
+      "sha256": "b81fd73b8ad8c04821e5a701ace16835a94cd14b31afce6017e4d84bc4d01b0a",
+      "codigo": "4240E52D",
+      "numero": "7304",
+      "municipio": "CACAULÂNDIA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "4240E52D",
+          "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7304-2026-4240e52d.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3283-2026-ab1835b7.md",
+      "sha256": "9fc20d5c43173fab3cc3458fb1dd80f7d767665772fa06baa2a65e4064b44764",
+      "codigo": "AB1835B7",
+      "numero": "3283",
+      "municipio": "NOVA UNIÃO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "AB1835B7",
+          "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3283-2026-ab1835b7.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3282-2026-938d3b0e.md",
+      "sha256": "8d256b3bc3f7e5ad612767d605f2175f9e29d187bf237a088960079f023c7303",
+      "codigo": "938D3B0E",
+      "numero": "3282",
+      "municipio": "NOVA UNIÃO",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "938D3B0E",
+          "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3282-2026-938d3b0e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/rolim-de-moura/decretos-legislativos/2026/decreto-legislativo-010-2026-bb28e231.md",
+      "sha256": "7d4fdd68e073414e662c460fc89826a4379a32690970b0442e97c1c08350f6a4",
+      "codigo": "BB28E231",
+      "numero": "010",
+      "municipio": "ROLIM DE MOURA",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "BB28E231",
+          "destino": "municipais/RO/rolim-de-moura/decretos-legislativos/2026/decreto-legislativo-010-2026-bb28e231.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24225-2026-b1441dd6.md",
+      "sha256": "20fe59ec99019fed0b9ca5c92c6cb412860839e859fb463474c620565df3b364",
+      "codigo": "B1441DD6",
+      "numero": "24225",
+      "municipio": "ARIQUEMES",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B1441DD6",
+          "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24225-2026-b1441dd6.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24226-2026-ff47a815.md",
+      "sha256": "daa477657cc7921cce9a971d28d22f9329999b8910e47bfa7ea49619e6605df9",
+      "codigo": "FF47A815",
+      "numero": "24226",
+      "municipio": "ARIQUEMES",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "FF47A815",
+          "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24226-2026-ff47a815.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24228-2026-b1271cc9.md",
+      "sha256": "acc0be87e28bcae4e72a2b2e73dba6bbd3668901aeb0e955233e3919a5ef35a0",
+      "codigo": "B1271CC9",
+      "numero": "24228",
+      "municipio": "ARIQUEMES",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "B1271CC9",
+          "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24228-2026-b1271cc9.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24229-2026-ffdecefa.md",
+      "sha256": "65ee7b2befb02cb011439b93d6632c2c87dad4547b68440915ab5985ec5ab076",
+      "codigo": "FFDECEFA",
+      "numero": "24229",
+      "municipio": "ARIQUEMES",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "FFDECEFA",
+          "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24229-2026-ffdecefa.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/resolucoes/2026/resolucao-039-2026-7808e91e.md",
+      "sha256": "2919c658792ab4c459dd5193eb6d75f51a9081d49ee87e15e74946ea790ed9d2",
+      "codigo": "7808E91E",
+      "numero": "039",
+      "municipio": "ARIQUEMES",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "7808E91E",
+          "destino": "municipais/RO/ariquemes/resolucoes/2026/resolucao-039-2026-7808e91e.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/resolucoes/2026/resolucao-040-2026-930d6e40.md",
+      "sha256": "09614389611dc1a266477cfb656ce16a80cedaca47edaba6f70243f8cd3d1ed4",
+      "codigo": "930D6E40",
+      "numero": "040",
+      "municipio": "ARIQUEMES",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "930D6E40",
+          "destino": "municipais/RO/ariquemes/resolucoes/2026/resolucao-040-2026-930d6e40.md"
+        }
+      ]
+    },
+    {
+      "arquivo": "municipais/RO/nova-mamore/decretos/2026/decreto-10034-2026-bb765407.md",
+      "sha256": "9753d88b387a0c8f03df8468a86f0829b1dfbaa829c3d4d1f36f5df6524bcee1",
+      "codigo": "BB765407",
+      "numero": "10034",
+      "municipio": "NOVA MAMORÉ",
+      "candidatos_mesmo_tipo_numero": [
+        {
+          "codigo": "BB765407",
+          "destino": "municipais/RO/nova-mamore/decretos/2026/decreto-10034-2026-bb765407.md"
+        }
+      ]
+    }
+  ],
+  "novos": 95,
+  "provas_especificas_aceitas": [
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "7DF31727",
+      "sha256_bloco": "cf11c16dd9fdd4bd1e1b300e2227be29f77f638dabfaeba8b0420f215a10cc4a",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "55988059",
+      "sha256_bloco": "bad295810b1d7ec585a3dc9374776c89bcfeb6164cb07684d8cdc9075c168878",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "E579F772",
+      "sha256_bloco": "978f613a8d1d122a748f81aa2a6643bcffcdadf07515cae5255bd2c9c84aab30",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "0737C7E7",
+      "sha256_bloco": "24df2501353c4f9e68f56b4af7532e9c009836090e9913f5957f2beee301b86c",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "1CF84DAC",
+      "sha256_bloco": "5585a15673d89c5871f1e52cbbe01596c4dfd08a591b869e9d22548739cf83ce",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "3C00549F",
+      "sha256_bloco": "efde05ecfb36af41648754a3b009220bc00c6ea7dd04e49b3d4405f910f9887a",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "3F422030",
+      "sha256_bloco": "32a80d5e0747ff6ebc6a96a55427033759b137205322f5f54d57112a698febeb",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "B74B5A5F",
+      "sha256_bloco": "8086aac5d731266f68cb6c341a293fede9f22f3a1ef8141106a686d38c5cf560",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "82D06A3A",
+      "sha256_bloco": "9a35759b78e672648a0304d29aecac56d9f827a5391004863983bf366371bc7b",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "552BCA47",
+      "sha256_bloco": "17239931aa79ab4531b6465cdd0367fcd6841ab9e9b7f53155cd55426deac6ac",
+      "confirmar_alerta_cabecalho": true
+    },
+    {
+      "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+      "codigo": "F6946BEE",
+      "sha256_bloco": "2b300b8e94f963d11791869cded1c80e57adf3b30d7c95976ee53626c54aae65",
+      "confirmar_alerta_cabecalho": true
+    }
+  ],
+  "referencias_parciais": [
+    {
+      "codigo": "C48C16B7",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/C48C16B7.json",
+      "sha256": "f6875ee7786de1c7e219db2a196c853e91551e4471c4833bec23509cc513f918",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "54FB42C3",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/54FB42C3.json",
+      "sha256": "15b3ea1c378b0ae8bb1d26928b2d1158dbc5341c8e242ade9f574a2ebc8dd7fd",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "A9C0FC6F",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/A9C0FC6F.json",
+      "sha256": "4344a56e685ad81d7c0e90866cf65ef5da8fde05fe274c677ec91d95a044a367",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "8628DD7B",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/8628DD7B.json",
+      "sha256": "1fdbe56bd0ca4b3dfd66ce686bda71c33d2670bd1f0faee4e6a350b41dfd6ea1",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "F6AF5F06",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/F6AF5F06.json",
+      "sha256": "274ac23a5f0a471af9485a4d6c9693466c5cbb567ce426e1bd24c67662dfc9e1",
+      "vinculos_mesma_edicao": []
+    },
+    {
+      "codigo": "06A6F8AC",
+      "cobertura": "retificação; não substitui a publicação integral do ato",
+      "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/06A6F8AC.json",
+      "sha256": "c3d1e117b4d43574fe425a1241dc0370b152f49b00e6b0c4fbad6834e01a3de5",
+      "vinculos_mesma_edicao": []
+    }
+  ],
+  "atos_no_pdf": 422,
+  "nao_normativos_confirmados": [],
+  "citacoes_confirmadas": [
+    "0737C7E7",
+    "1CF84DAC",
+    "3C00549F",
+    "3F422030",
+    "552BCA47",
+    "55988059",
+    "7DF31727",
+    "82D06A3A",
+    "B74B5A5F",
+    "E579F772",
+    "F6946BEE"
+  ],
+  "substituicoes": [
+    {
+      "arquivo": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1390-2026-ac0d12fa.md",
+      "codigo": "AC0D12FA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -27,2 +27 @@\n-“AUTORIZA ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO\n-NO VALOR\n+“AUTORIZA ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO NO VALOR\n@@ -50,2 +49 @@\n-–\n-receita n°31 - 1.7.2.1.50.0.1.01 - COTA-PARTE DO ICMS - PRÓPRIO, nº 23     1.7.1.1.51.1.1.01 - COTA-PARTE DO FPM - PRÓPRIO e da\n+receita n°31 - 1.7.2.1.50.0.1.01 - COTA-PARTE DO ICMS - PRÓPRIO, nº 23 – 1.7.1.1.51.1.1.01 - COTA-PARTE DO FPM - PRÓPRIO e da\n@@ -61,2 +59 @@\n-–                        –\n-Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1391-2026-07af8283.md",
+      "codigo": "07AF8283",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -49,2 +49 @@\n-–\n-receita n°31 - 1.7.2.1.50.0.1.01 - COTA-PARTE DO ICMS - PRÓPRIO, nº 23     1.7.1.1.51.1.1.01 - COTA-PARTE DO FPM - PRÓPRIO e da\n+receita n°31 - 1.7.2.1.50.0.1.01 - COTA-PARTE DO ICMS - PRÓPRIO, nº 23 – 1.7.1.1.51.1.1.01 - COTA-PARTE DO FPM - PRÓPRIO e da\n@@ -60,2 +59 @@\n-–                        –\n-Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual  –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1392-2026-00142080.md",
+      "codigo": "00142080",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -27,2 +27 @@\n-“AUTORIZA ABERTURA DE CRÉDITO\n-ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO NO VALOR\n+“AUTORIZA ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO NO VALOR\n@@ -62,2 +61 @@\n-–\n-receita n°31 - 1.7.2.1.50.0.1.01 - COTA-PARTE DO ICMS - PRÓPRIO, nº 23     1.7.1.1.51.1.1.01 - COTA-PARTE DO FPM - PRÓPRIO e da\n+receita n°31 - 1.7.2.1.50.0.1.01 - COTA-PARTE DO ICMS - PRÓPRIO, nº 23 – 1.7.1.1.51.1.1.01 - COTA-PARTE DO FPM - PRÓPRIO e da\n@@ -73,2 +71 @@\n-–                        –\n-Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual  –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1226-2026-8e924cbe.md",
+      "codigo": "8E924CBE",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -86,2 +86 @@\n-–                        –\n-Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Plurianual –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1223-2026-b8e8224d.md",
+      "codigo": "B8E8224D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -49,2 +49 @@\n-–\n-arrecadação  da receita n°31  - 1.7.2.1.50.0.1.01  - COTA-PARTE  DO ICMS - PRÓPRIO, nº 23     1.7.1.1.51.1.1.01  - COTA-PARTE DO FPM -\n+arrecadação  da receita n°31  - 1.7.2.1.50.0.1.01  - COTA-PARTE  DO ICMS - PRÓPRIO, nº 23 –  1.7.1.1.51.1.1.01  - COTA-PARTE DO FPM -\n@@ -60,2 +59 @@\n-–                        –\n-Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual  –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1224-2026-77983aef.md",
+      "codigo": "77983AEF",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -27,2 +27 @@\n-“AUTORIZA ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO\n-DE ARRECADAÇÃO NO VALOR\n+“AUTORIZA ABERTURA DE CRÉDITO ADICIONAL SUPLEMENTAR POR EXCESSO DE ARRECADAÇÃO NO VALOR\n@@ -46,2 +45 @@\n-–\n-arrecadação  da receita n°31  - 1.7.2.1.50.0.1.01  - COTA-PARTE  DO ICMS - PRÓPRIO, nº 23     1.7.1.1.51.1.1.01  - COTA-PARTE DO FPM -\n+arrecadação  da receita n°31  - 1.7.2.1.50.0.1.01  - COTA-PARTE  DO ICMS - PRÓPRIO, nº 23 –  1.7.1.1.51.1.1.01  - COTA-PARTE DO FPM -\n@@ -57,2 +55 @@\n-–                        –\n-Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/parecis/decretos/2026/decreto-1225-2026-06cef0b9.md",
+      "codigo": "06CEF0B9",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -57,2 +57 @@\n-–\n-arrecadação  da receita n°31  - 1.7.2.1.50.0.1.01  - COTA-PARTE  DO ICMS - PRÓPRIO, nº 23     1.7.1.1.51.1.1.01  - COTA-PARTE DO FPM -\n+arrecadação  da receita n°31  - 1.7.2.1.50.0.1.01  - COTA-PARTE  DO ICMS - PRÓPRIO, nº 23 –  1.7.1.1.51.1.1.01  - COTA-PARTE DO FPM -\n@@ -68,2 +67 @@\n-–                        –\n-Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual     PPA,  Lei  de  Diretrizes  Orçamentária     LDO  e  na  lei\n+Artigo  3º-  O  crédito  previsto  na  presente  lei,  fica  incorporado  ao  Plano  Plurianual  –  PPA,  Lei  de  Diretrizes  Orçamentária –  LDO  e  na  lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/seringueiras/decretos-legislativos/2026/decreto-legislativo-10-2026-881bcc30.md",
+      "codigo": "881BCC30",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-13\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/seringueiras/resolucoes/2026/resolucao-002-2026-b4b46416.md",
+      "codigo": "B4B46416",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -37,2 +37 @@\n-–\n-art. 5º    Imediatamente após a posse, os Vereadores reunir-se-ão sob\n+art. 5º – Imediatamente após a posse, os Vereadores reunir-se-ão sob\n@@ -46,2 +45 @@\n-–\n-§  3º     A  eleição  da  Mesa  Diretora  para  o  2º  (segundo)  biênio  da\n+§  3º –  A  eleição  da  Mesa  Diretora  para  o  2º  (segundo)  biênio  da",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/monte-negro/decretos/2026/decreto-4827-2026-c36ed47e.md",
+      "codigo": "C36ED47E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -27,2 +27 @@\n-–\n-SOCIAL      CMAS  DO  MUNICÍPIO  DE  MONTE\n+SOCIAL  –  CMAS  DO  MUNICÍPIO  DE  MONTE\n@@ -35,2 +34 @@\n-–\n-Social    CMAS de Monte Negro/RO,\n+Social – CMAS de Monte Negro/RO,\n@@ -39,2 +37 @@\n-–\n-Conselho Municipal de Assistência Social     CMAS do município de\n+Conselho Municipal de Assistência Social – CMAS do município de\n@@ -42,2 +39 @@\n-–\n--  Secretaria  Municipal  de  Gestão  em  Desenvolvimento  Social\n+-  Secretaria  Municipal  de  Gestão  em  Desenvolvimento  Social  –\n@@ -47,2 +43 @@\n-–\n-- Secretaria Municipal de Gestão  em Saúde e Saneamento  Básico\n+- Secretaria Municipal de Gestão  em Saúde e Saneamento  Básico –\n@@ -52,2 +47 @@\n-–\n-- Secretaria Municipal de Educação    SEMED\n+- Secretaria Municipal de Educação – SEMED\n@@ -56,2 +50 @@\n-–\n-- Secretaria Municipal de Obras e Serviços Públicos    SEMOSP\n+- Secretaria Municipal de Obras e Serviços Públicos – SEMOSP",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/leis-ordinarias/2026/lei-ordinaria-3180-2026-7727b1a9.md",
+      "codigo": "7727B1A9",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3155-2026-bdeed5a3.md",
+      "codigo": "BDEED5A3",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3154-2026-3cfe2fc5.md",
+      "codigo": "3CFE2FC5",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -34,2 +34 @@\n-–\n-ASSIS, no cargo de Assistente Parlamentar Comissionado    APC - 4,\n+ASSIS, no cargo de Assistente Parlamentar Comissionado – APC - 4,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18255-2026-faeafb74.md",
+      "codigo": "FAEAFB74",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18275-2026-90faca7d.md",
+      "codigo": "90FACA7D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18272-2026-50b904ea.md",
+      "codigo": "50B904EA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -28,2 +28 @@\n-–\n-Guajará-Mirim      IPREGUAM,  referente  ao  biênio\n+Guajará-Mirim  –  IPREGUAM,  referente  ao  biênio\n@@ -38,2 +37 @@\n-–\n-Guajará-Mirim       IPREGUAM,   na   condição   de   representante\n+Guajará-Mirim  –   IPREGUAM,   na   condição   de   representante",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18274-2026-cbfed5c4.md",
+      "codigo": "CBFED5C4",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -34,2 +34 @@\n-•\n-Unidade de Tesouraria: todas as receitas arrecadadas devem ser reunidas em um único fundo ou conta, não podendo ser mantidas em caixas\n+• Unidade de Tesouraria: todas as receitas arrecadadas devem ser reunidas em um único fundo ou conta, não podendo ser mantidas em caixas\n@@ -37,2 +36 @@\n-•\n-Função: O objetivo é garantir o controle centralizado dos recursos financeiros do ente público. Abrangência: Esta regra se aplica a todos os níveis\n+• Função: O objetivo é garantir o controle centralizado dos recursos financeiros do ente público. Abrangência: Esta regra se aplica a todos os níveis\n@@ -44,4 +42,2 @@\n-• manter controles das disponibilidades e cronogramas de pagamentos observando as fontes de\n-recursos orçamentários e financeiros.\n-• manter contabilização das contas contábeis visando estabelecer conferência com os saldos de disponibilidades financeiras informadas\n-pelos extratos\n+• manter controles das disponibilidades e cronogramas de pagamentos observando as fontes de recursos orçamentários e financeiros.\n+• manter contabilização das contas contábeis visando estabelecer conferência com os saldos de disponibilidades financeiras informadas pelos extratos\n@@ -49,2 +45 @@\n-• manter conciliação dos dados informados no demonstrativo\n-mensal de disponibilidades financeiras e cronograma de pagamentos de acordo com as\n+• manter conciliação dos dados informados no demonstrativo mensal de disponibilidades financeiras e cronograma de pagamentos de acordo com as\n@@ -163,2 +158 @@\n-• Controlador(a) Geral\n-do Município; - Contabilidade Geral do Município, Coordenador de Planejamento; Departamento Financeiro.\n+• Controlador(a) Geral do Município; - Contabilidade Geral do Município, Coordenador de Planejamento; Departamento Financeiro.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18273-2026-67bf47ae.md",
+      "codigo": "67BF47AE",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -36,2 +36 @@\n-–\n-Parágrafo Primeiro     A servidora assumirá o cargo no período das\n+Parágrafo Primeiro – A servidora assumirá o cargo no período das",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/guajara-mirim/decretos/2026/decreto-18271-2026-a71a841d.md",
+      "codigo": "A71A841D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-454-2026-21a4a7ef.md",
+      "codigo": "21A4A7EF",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-453-2026-87af78c8.md",
+      "codigo": "87AF78C8",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/rio-crespo/leis-ordinarias/2026/lei-ordinaria-1404-2026-e597506a.md",
+      "codigo": "E597506A",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -30,2 +30 @@\n-–\n-superávit financeiro, conforme solicitação constante do Memorando nº 36/2026    SEMAGRI.\n+superávit financeiro, conforme solicitação constante do Memorando nº 36/2026 – SEMAGRI.\n@@ -34,2 +33 @@\n-–\n-02 06 01 Secretaria de Agricultura    SEMAGRI\n+02 06 01 Secretaria de Agricultura – SEMAGRI\n@@ -56,2 +54 @@\n-–\n-Prefeito Municipal de Rio Crespo    RO\n+Prefeito Municipal de Rio Crespo – RO",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/rio-crespo/decretos/2026/decreto-2787-2026-639146bb.md",
+      "codigo": "639146BB",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -30,2 +30 @@\n-SEMOF”.\n-ORÇAMENTO E FINANÇAS -\n+ORÇAMENTO E FINANÇAS - SEMOF”.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/rio-crespo/decretos/2026/decreto-2786-2026-c9a6576d.md",
+      "codigo": "C9A6576D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -28,2 +28 @@\n-SEMED”\n-EDUCAÇÃO -\n+EDUCAÇÃO - SEMED”",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1727-2026-3bf86e5c.md",
+      "codigo": "3BF86E5C",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1731-2026-d347d0d3.md",
+      "codigo": "D347D0D3",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1728-2026-d27e821d.md",
+      "codigo": "D27E821D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1722-2026-9b0dce86.md",
+      "codigo": "9B0DCE86",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1726-2026-56ac323f.md",
+      "codigo": "56AC323F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1724-2026-e686c9c3.md",
+      "codigo": "E686C9C3",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1723-2026-13e9e3ab.md",
+      "codigo": "13E9E3AB",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1732-2026-d8dd8453.md",
+      "codigo": "D8DD8453",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-0645a249.md",
+      "codigo": "0645A249",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1733-2026-52b54eb5.md",
+      "codigo": "52B54EB5",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1735-2026-f46d6451.md",
+      "codigo": "F46D6451",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1730-2026-39a65dbb.md",
+      "codigo": "39A65DBB",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1729-2026-2e01c29d.md",
+      "codigo": "2E01C29D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-07fd3a10.md",
+      "codigo": "07FD3A10",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12166-2026-1e041ab1.md",
+      "codigo": "1E041AB1",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12170-2026-e9451745.md",
+      "codigo": "E9451745",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12167-2026-97af009e.md",
+      "codigo": "97AF009E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-14\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3432-2026-4fd234a8.md",
+      "codigo": "4FD234A8",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3429-2026-8e520d69.md",
+      "codigo": "8E520D69",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3430-2026-c46b57c0.md",
+      "codigo": "C46B57C0",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/sao-felipe-d-oeste/decretos/2026/decreto-3336-2026-1847292a.md",
+      "codigo": "1847292A",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cerejeiras/decretos/2026/decreto-462-2026-3d4d0d78.md",
+      "codigo": "3D4D0D78",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cerejeiras/decretos/2026/decreto-461-2026-09c0e43a.md",
+      "codigo": "09C0E43A",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -28,2 +28 @@\n-–\n-Administração, Planejamento e Turismo    SEMAP.\n+Administração, Planejamento e Turismo – SEMAP.\n@@ -36,2 +35 @@\n-no seu Art.11, inciso “III-\n-transpor, remanejar ou transferir recursos,\n+no seu Art.11, inciso “III- transpor, remanejar ou transferir recursos,",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2105-2026-43a9c22b.md",
+      "codigo": "43A9C22B",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -39,2 +39 @@\n-–\n-Unidade: 02.007    Secretaria Municipal de Obras\n+Unidade: 02.007 – Secretaria Municipal de Obras\n@@ -42,8 +41,4 @@\n-–\n-Sub-Função 782    Transporte Rodoviário\n-–\n-Programa 0013    Minha Cidade\n-–\n-Projeto/Atividade 1.062    Convenio Recuperação de Estradas Vicinais\n-–\n-Elemento   de   Despesa:   33.90.30.00.00       Material   de   Consumo\n+Sub-Função 782 – Transporte Rodoviário\n+Programa 0013 – Minha Cidade\n+Projeto/Atividade 1.062 – Convenio Recuperação de Estradas Vicinais\n+Elemento   de   Despesa:   33.90.30.00.00  –   Material   de   Consumo\n@@ -59,2 +54 @@\n-–\n-Unidade: 02.007    Secretaria Municipal de Obras\n+Unidade: 02.007 – Secretaria Municipal de Obras\n@@ -62,10 +56,5 @@\n-–\n-Sub-Função 782    Transporte Rodoviário\n-–\n-Programa 0013    Minha Cidade\n-–\n-Projeto/Atividade 1.062    Convenio Recuperação de Estradas Vicinais\n-–\n-Elemento de Despesa: 33.90.39.00.00    Outros Serviços de Terceiros\n-–\n-P.J. R$1.337.128,42\n+Sub-Função 782 – Transporte Rodoviário\n+Programa 0013 – Minha Cidade\n+Projeto/Atividade 1.062 – Convenio Recuperação de Estradas Vicinais\n+Elemento de Despesa: 33.90.39.00.00 – Outros Serviços de Terceiros\n+– P.J. R$1.337.128,42\n@@ -77,2 +66 @@\n-15 de outubro de 2026.\n-Nova Brasilândia D’Oeste/RO,\n+Nova Brasilândia D’Oeste/RO, 15 de outubro de 2026.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2106-2026-f29dcc27.md",
+      "codigo": "F29DCC27",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -38,2 +38 @@\n-–\n-Unidade: 02.007    Secretaria Municipal de Obras\n+Unidade: 02.007 – Secretaria Municipal de Obras\n@@ -41,6 +40,3 @@\n-–\n-Sub-Função 782    Transporte Rodoviário\n-–\n-Programa 0013    Minha Cidade\n-–\n-Projeto/Atividade  1.331     Convenio  Recuperação  de  39,054  Km de\n+Sub-Função 782 – Transporte Rodoviário\n+Programa 0013 – Minha Cidade\n+Projeto/Atividade  1.331 –  Convenio  Recuperação  de  39,054  Km de\n@@ -48,2 +44 @@\n-–\n-Elemento  de  Despesa:  33.90.30.00.00      Material  de  Consumo  R$\n+Elemento  de  Despesa:  33.90.30.00.00  –  Material  de  Consumo  R$\n@@ -59,2 +54 @@\n-–\n-Unidade: 02.007    Secretaria Municipal de Obras\n+Unidade: 02.007 – Secretaria Municipal de Obras\n@@ -62,6 +56,3 @@\n-–\n-Sub-Função 782    Transporte Rodoviário\n-–\n-Programa 0013    Minha Cidade\n-–\n-Projeto/Atividade  1.331     Convenio  Recuperação  de  39,054  Km de\n+Sub-Função 782 – Transporte Rodoviário\n+Programa 0013 – Minha Cidade\n+Projeto/Atividade  1.331 –  Convenio  Recuperação  de  39,054  Km de\n@@ -69,2 +60 @@\n-–\n-Elemento  de  Despesa:  33.90.33.00.00     Passagens  e  Despesas  com\n+Elemento  de  Despesa:  33.90.33.00.00 –  Passagens  e  Despesas  com",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/candeias-do-jamari/decretos/2026/decreto-10693-2026-ca8abbc1.md",
+      "codigo": "CA8ABBC1",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/sao-miguel-do-guapore/leis-ordinarias/2026/lei-ordinaria-2606-2026-f863ea60.md",
+      "codigo": "F863EA60",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -58,2 +58 @@\n-–\n-I    ser executada a faixa de serviço com largura mínima de 0,60m\n+I – ser executada a faixa de serviço com largura mínima de 0,60m\n@@ -62,2 +61 @@\n-–\n-II    ser executada faixa livre de circulação com largura mínima de\n+II – ser executada faixa livre de circulação com largura mínima de\n@@ -65,2 +63 @@\n-–\n-III     nas  edificações  comerciais,  será  obrigatória  a  instalação  de\n+III –  nas  edificações  comerciais,  será  obrigatória  a  instalação  de\n@@ -77,2 +74 @@\n-–\n-II    nas zonas residenciais, os passeios terão largura mínima de 2,00m\n+II – nas zonas residenciais, os passeios terão largura mínima de 2,00m\n@@ -89,2 +85 @@\n-–\n-I    os dispositivos não poderão, em nenhuma hipótese, avançar sobre\n+I – os dispositivos não poderão, em nenhuma hipótese, avançar sobre\n@@ -92,2 +87 @@\n-–\n-II    a instalação de cercas energizadas observará, cumulativamente, as\n+II – a instalação de cercas energizadas observará, cumulativamente, as",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/sao-miguel-do-guapore/decretos/2026/decreto-387-2026-d11c4167.md",
+      "codigo": "D11C4167",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-418-2026-16a63624.md",
+      "codigo": "16A63624",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-419-2026-612096c7.md",
+      "codigo": "612096C7",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -40,2 +40 @@\n-–\n-de Ensino Fundamental (Professor Nível III    40h).\n+de Ensino Fundamental (Professor Nível III – 40h).",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/teixeiropolis/decretos/2026/decreto-251-2026-aeb00f57.md",
+      "codigo": "AEB00F57",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/teixeiropolis/decretos/2026/decreto-250-2026-3cfbe763.md",
+      "codigo": "3CFBE763",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/teixeiropolis/decretos/2026/decreto-249-2026-a6e69965.md",
+      "codigo": "A6E69965",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cujubim/decretos/2026/decreto-010-2026-68b4bda4.md",
+      "codigo": "68B4BDA4",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-206-2026-92c23ba3.md",
+      "codigo": "92C23BA3",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -78,2 +78 @@\n-–\n-I     a formalização do encerramento do procedimento administrativo\n+I – a formalização do encerramento do procedimento administrativo\n@@ -81,2 +80 @@\n-–\n-II       a   apuração   e   formalização   das   consequências   contratuais\n+II  –   a   apuração   e   formalização   das   consequências   contratuais",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-207-2026-738f807b.md",
+      "codigo": "738F807B",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -36,8 +36,4 @@\n-–\n-I    Referentes a pessoal e a auxílios;\n-–\n-II    decorrentes de Encargos Gerais do Município;\n-–\n-III    cujo grupo de despesa seja investimentos;\n-–\n-IV    executadas nas fontes de recursos vinculados.\n+I – Referentes a pessoal e a auxílios;\n+II – decorrentes de Encargos Gerais do Município;\n+III – cujo grupo de despesa seja investimentos;\n+IV – executadas nas fontes de recursos vinculados.\n@@ -47,2 +43 @@\n-–\n-§ 2º O Departamento Planejamento, Orçamento e Gestão     DEPOG\n+§ 2º O Departamento Planejamento, Orçamento e Gestão – DEPOG\n@@ -50,2 +45 @@\n-da data prevista no “caput” deste artigo, observadas as exceções\n-partir\n+partir da data prevista no “caput” deste artigo, observadas as exceções\n@@ -107,4 +101,2 @@\n-–\n-I    houver pedido de inscrição em restos a pagar deferido;\n-–\n-II      se  destinar  a  atender  o  saldo  necessário  ao  atingimento  do\n+I – houver pedido de inscrição em restos a pagar deferido;\n+II  –  se  destinar  a  atender  o  saldo  necessário  ao  atingimento  do\n@@ -112,2 +104 @@\n-–\n-III      se  destinar  a  atender  o  saldo  necessário  ao  atingimento  do\n+III  –  se  destinar  a  atender  o  saldo  necessário  ao  atingimento  do\n@@ -116,2 +107 @@\n-–\n-IV      se  tratar  dos  empenhos  referentes  aos  encargos  gerais  do\n+IV  –  se  tratar  dos  empenhos  referentes  aos  encargos  gerais  do\n@@ -177,2 +167 @@\n-–\n-Superintendência   de   Licitações        SUPEL,   para   conferência   e\n+Superintendência   de   Licitações   –   SUPEL,   para   conferência   e\n@@ -184,2 +173 @@\n-–\n-I     Pela Procuradoria Geral  do Município,  até 15 de janeiro de\n+I –  Pela Procuradoria Geral  do Município,  até 15 de janeiro de\n@@ -220,2 +208 @@\n-–\n-II      Pelo  Departamento  de  Patrimônio  e  Almoxarifado,  15  de\n+II  –  Pelo  Departamento  de  Patrimônio  e  Almoxarifado,  15  de\n@@ -231,2 +218 @@\n-–\n-III    pelo Departamento de Arrecadação e Fiscalização, até 15 de\n+III – pelo Departamento de Arrecadação e Fiscalização, até 15 de\n@@ -254,2 +240 @@\n-–\n-IV - pela Secretaria Municipal de Educação    SEMED, até 12 de\n+IV - pela Secretaria Municipal de Educação – SEMED, até 12 de\n@@ -267,2 +252 @@\n-–                        –\n-V      pela  Secretária  Municipal  de  Saúde      SEMUSA,  12  de\n+V  –  pela  Secretária  Municipal  de  Saúde  –  SEMUSA,  12  de\n@@ -277,4 +261,2 @@\n-–\n-VI    Pelo Instituto de Previdência Social do Município de Campo\n-–\n-Novo de Rondônia    IPECAN, 29 de janeiro de 2027:\n+VI – Pelo Instituto de Previdência Social do Município de Campo\n+Novo de Rondônia – IPECAN, 29 de janeiro de 2027:\n@@ -313,2 +295 @@\n-–\n-VII    Departamento de Engenharia, até 15 de janeiro de 2027:\n+VII – Departamento de Engenharia, até 15 de janeiro de 2027:\n@@ -323,2 +304 @@\n-–\n-VIII    Departamento de Convênios, até 15 de janeiro de 2027:\n+VIII – Departamento de Convênios, até 15 de janeiro de 2027:\n@@ -330,2 +310 @@\n-–\n-IX    Pelos Órgãos e Unidades Orçamentárias, até 11 de dezembro\n+IX – Pelos Órgãos e Unidades Orçamentárias, até 11 de dezembro\n@@ -342,2 +321 @@\n-–\n-à  Superintendência  de  Licitações       SUPEL,  para  realização  das\n+à  Superintendência  de  Licitações  –  SUPEL,  para  realização  das\n@@ -352,2 +330 @@\n-–\n-X    Pelos titulares das Secretarias Municipais, até 12 de fevereiro\n+X – Pelos titulares das Secretarias Municipais, até 12 de fevereiro\n@@ -378,2 +355 @@\n-–\n-XI    Pelo Departamento de Recursos Humanos, até 29 de janeiro\n+XI – Pelo Departamento de Recursos Humanos, até 29 de janeiro\n@@ -390,2 +366 @@\n-–\n-do  Município  de  Campo  Novo  de  Rondônia     IPECAN  quanto  às\n+do  Município  de  Campo  Novo  de  Rondônia –  IPECAN  quanto  às",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3489-2026-5d62dfc4.md",
+      "codigo": "5D62DFC4",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3490-2026-fde2f522.md",
+      "codigo": "FDE2F522",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -30,2 +30 @@\n-Porto Velho e estabelece medidas de proteção. ”\n-de\n+de Porto Velho e estabelece medidas de proteção. ”\n@@ -44,2 +43 @@\n-–\n-III    Rematrícula de seus filhos ou de crianças e adolescentes sob sua\n+III – Rematrícula de seus filhos ou de crianças e adolescentes sob sua\n@@ -58,4 +56,2 @@\n-–\n-IV    Laudo médico ou psicológico;\n-–\n-V    Outros documentos que comprovem a situação de violência.\n+IV – Laudo médico ou psicológico;\n+V – Outros documentos que comprovem a situação de violência.\n@@ -75,6 +71,3 @@\n-–\n-I    Advertência;\n-–\n-II    Multa de 1 (um) a 5 (cinco) salários mínimos;\n-–\n-III     Em  caso  de  reincidência,  comunicação  ao  Ministério  Público\n+I – Advertência;\n+II – Multa de 1 (um) a 5 (cinco) salários mínimos;\n+III –  Em  caso  de  reincidência,  comunicação  ao  Ministério  Público",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3493-2026-7eb3bd9e.md",
+      "codigo": "7EB3BD9E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -50,2 +50 @@\n-–                        “A”, que atenda aos\n-I    Condutor: pessoa física habilitada na categoria\n+I – Condutor: pessoa física habilitada na categoria “A”, que atenda aos\n@@ -55,2 +54 @@\n-–\n-II    Veículo em conformidade: motocicleta que atenda os requisitos de\n+II – Veículo em conformidade: motocicleta que atenda os requisitos de\n@@ -58,2 +56 @@\n-–\n-III      Plataforma  de  intermediação:  serviço  eletrônico  que  conecta\n+III  –  Plataforma  de  intermediação:  serviço  eletrônico  que  conecta\n@@ -62,2 +59 @@\n-–\n-IV      Usuário:  pessoa  física  ou  jurídica  que  solicita  viagem  por\n+IV  –  Usuário:  pessoa  física  ou  jurídica  que  solicita  viagem  por\n@@ -65,2 +61 @@\n-–\n-V       SEMTRAN:   órgão   gestor   responsável   pela   fiscalização   e\n+V  –   SEMTRAN:   órgão   gestor   responsável   pela   fiscalização   e\n@@ -68,2 +63 @@\n-–\n-VI     UPF: Unidade Padrão Fiscal do Município de Porto Velho (ou\n+VI – UPF: Unidade Padrão Fiscal do Município de Porto Velho (ou\n@@ -73,4 +67,2 @@\n-–\n-I    Assegurar a segurança viária e o bem-estar do usuário;\n-–\n-II        Incentivar   competição,   inovação   e   livre   iniciativa,   sem\n+I – Assegurar a segurança viária e o bem-estar do usuário;\n+II   –   Incentivar   competição,   inovação   e   livre   iniciativa,   sem\n@@ -78,2 +70 @@\n-–\n-III       Garantir   proteção   de   dados   pessoais   e   transparência   na\n+III  –   Garantir   proteção   de   dados   pessoais   e   transparência   na\n@@ -94,6 +85,3 @@\n-–\n-I    Idade mínima de 21 (vinte e um) anos;\n-– 2 (dois) anos de habilitação “A”;\n-II\n-–\n-III    Aprovação em curso especializado exigido pela legislação federal\n+I – Idade mínima de 21 (vinte e um) anos;\n+II – 2 (dois) anos de habilitação “A”;\n+III – Aprovação em curso especializado exigido pela legislação federal\n@@ -101,8 +89,4 @@\n-–  Carteira  Nacional de  Habilitação  com a  observação  “Exerce\n-IV\n-– EAR”;\n-Atividade Remunerada\n-–\n-V    Certidões criminais atualizadas;\n-–\n-VI    Comprovação de residência em Porto Velho.\n+IV  –  Carteira  Nacional de  Habilitação  com a  observação  “Exerce\n+Atividade Remunerada – EAR”;\n+V – Certidões criminais atualizadas;\n+VI – Comprovação de residência em Porto Velho.\n@@ -113,2 +97 @@\n-–  EAR”,  bem  como  os  documentos  obrigatórios  do\n-Remunerada\n+Remunerada  –  EAR”,  bem  como  os  documentos  obrigatórios  do\n@@ -117,8 +100,4 @@\n-–\n-I    Motocicleta com até 10 (dez) anos de fabricação;\n-–\n-II    Potência mínima de 100 cc;\n-–\n-III    Licenciamento como veículo de aluguel, quando aplicável;\n-–\n-IV     Sujeição a vistoria pela SEMTRAN quando houver indícios de\n+I – Motocicleta com até 10 (dez) anos de fabricação;\n+II – Potência mínima de 100 cc;\n+III – Licenciamento como veículo de aluguel, quando aplicável;\n+IV – Sujeição a vistoria pela SEMTRAN quando houver indícios de\n@@ -126,2 +105 @@\n-–\n-V     Equipamentos  de  segurança:  antena  corta-pipa,  mata  cachorro,\n+V –  Equipamentos  de  segurança:  antena  corta-pipa,  mata  cachorro,\n@@ -129,2 +107 @@\n-–\n-VI    2 (dois) capacetes com viseira em bom estado;\n+VI – 2 (dois) capacetes com viseira em bom estado;\n@@ -161,10 +138,5 @@\n-–\n-I    Transportar apenas 01 (um) passageiro por viagem;\n-–\n-II    Ofertar touca higiênica descartável;\n-–\n-III    Utilizar colete com faixas refletivas;\n-–\n-IV    Manter o veículo limpo e em bom estado;\n-–\n-V    Recusar viagens que exponham a risco o passageiro ou violem a\n+I – Transportar apenas 01 (um) passageiro por viagem;\n+II – Ofertar touca higiênica descartável;\n+III – Utilizar colete com faixas refletivas;\n+IV – Manter o veículo limpo e em bom estado;\n+V – Recusar viagens que exponham a risco o passageiro ou violem a\n@@ -172,4 +144,2 @@\n-–\n-VI    Respeitar os pontos oficiais e a sinalização;\n-–\n-VII    Manter ativos os seguros exigidos.\n+VI – Respeitar os pontos oficiais e a sinalização;\n+VII – Manter ativos os seguros exigidos.\n@@ -177,2 +147 @@\n-–\n-I    Informação clara sobre preço estimado, identificação do condutor e\n+I – Informação clara sobre preço estimado, identificação do condutor e\n@@ -180,6 +149,3 @@\n-–\n-II    Fornecimento de recibo eletrônico ao término da viagem;\n-–\n-III    Canal de atendimento para reclamações junto à plataforma;\n-–\n-IV    Transporte com EPIs e itens obrigatórios fornecidos.\n+II – Fornecimento de recibo eletrônico ao término da viagem;\n+III – Canal de atendimento para reclamações junto à plataforma;\n+IV – Transporte com EPIs e itens obrigatórios fornecidos.\n@@ -189,2 +155 @@\n-–\n-Art. 15º    Compete à SEMTRAN, no âmbito de suas competências já\n+Art. 15º – Compete à SEMTRAN, no âmbito de suas competências já\n@@ -192,4 +157,2 @@\n-–\n-I    Realizar blitz e vistorias;\n-–\n-II     Requisitar,  mediante  ofício  circunstanciado  e  com  fundamento\n+I – Realizar blitz e vistorias;\n+II –  Requisitar,  mediante  ofício  circunstanciado  e  com  fundamento\n@@ -198,2 +161 @@\n-–\n-III      Celebrar  acordos  de  cooperação  com  plataformas  para  envio\n+III –  Celebrar  acordos  de  cooperação  com  plataformas  para  envio\n@@ -210,4 +172,2 @@\n-–\n-I    Exercer a atividade sem atender aos requisitos desta Lei;\n-–\n-II    Não portar ou ocultar os documentos obrigatórios previstos nesta\n+I – Exercer a atividade sem atender aos requisitos desta Lei;\n+II – Não portar ou ocultar os documentos obrigatórios previstos nesta\n@@ -215,10 +175,5 @@\n-–\n-III    Veículo em desacordo com os requisitos estabelecidos nesta Lei;\n-–\n-IV    Ausência de EPIs obrigatórios;\n-–\n-V    Recusar apresentação de documentos à fiscalização;\n-–\n-VI    Burlar o sistema de verificação eletrônica;\n-–\n-VII       Transportar  passageiro  em  desacordo  com  as  normas  de\n+III – Veículo em desacordo com os requisitos estabelecidos nesta Lei;\n+IV – Ausência de EPIs obrigatórios;\n+V – Recusar apresentação de documentos à fiscalização;\n+VI – Burlar o sistema de verificação eletrônica;\n+VII  –  Transportar  passageiro  em  desacordo  com  as  normas  de\n@@ -228,12 +183,6 @@\n-–\n-I    Advertência;\n-–\n-II    Multa:\n-–\n-a) Leve    2 (duas) UPF;\n-–\n-b) Grave    5 (cinco) UPF;\n-–\n-c) Gravíssima    15 (quinze) UPF;\n-–\n-III    Suspensão temporária do exercício da atividade, de 30 a 180 dias,\n+I – Advertência;\n+II – Multa:\n+a) Leve – 2 (duas) UPF;\n+b) Grave – 5 (cinco) UPF;\n+c) Gravíssima – 15 (quinze) UPF;\n+III – Suspensão temporária do exercício da atividade, de 30 a 180 dias,\n@@ -241,2 +190 @@\n-–Impedimento\n-IV                       definitivo do exercício da atividade no município.\n+IV –Impedimento definitivo do exercício da atividade no município.\n@@ -249,2 +197 @@\n-–\n-Padrão  Fiscal  do  Município  de  Porto  Velho       UPF  (ou  índice\n+Padrão  Fiscal  do  Município  de  Porto  Velho  –  UPF  (ou  índice\n@@ -273,2 +220 @@\n-–\n-I    Cumpram integralmente os requisitos de segurança, equipamentos\n+I – Cumpram integralmente os requisitos de segurança, equipamentos\n@@ -276,2 +222 @@\n-–\n-II    Observem as regras de fiscalização, infrações e sanções desta Lei\n+II – Observem as regras de fiscalização, infrações e sanções desta Lei",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3491-2026-3515a8ae.md",
+      "codigo": "3515A8AE",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -25,2 +25 @@\n-“Dispõe sobre o prazo máximo para\n-a realização de\n+“Dispõe sobre o prazo máximo para a realização de\n@@ -53,2 +52 @@\n-–\n-I     Implementar mecanismos de gestão necessários ao cumprimento\n+I – Implementar mecanismos de gestão necessários ao cumprimento\n@@ -56,2 +54 @@\n-–\n-II      Garantir  triagem  prioritária  para  pessoas  idosas  em  todas  as\n+II  –  Garantir  triagem  prioritária  para  pessoas  idosas  em  todas  as\n@@ -59,2 +56 @@\n-–\n-III      Promover  ampla  divulgação  sobre  o  direito  ao  atendimento\n+III  –  Promover  ampla  divulgação  sobre  o  direito  ao  atendimento\n@@ -62,2 +58 @@\n-–\n-IV     Fiscalizar  o  cumprimento  desta  Lei,  por  meio  de  seus  órgãos\n+IV –  Fiscalizar  o  cumprimento  desta  Lei,  por  meio  de  seus  órgãos",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3476-2026-4bbd55ea.md",
+      "codigo": "4BBD55EA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -42,2 +42 @@\n-–\n-pertinente, especialmente a Lei nº 13.146/2015     Estatuto da Pessoa\n+pertinente, especialmente a Lei nº 13.146/2015 – Estatuto da Pessoa\n@@ -52,6 +51,3 @@\n-–\n-I    5% (cinco por cento) no primeiro ano;\n-–\n-II    7% (sete por cento) no segundo ano;\n-–\n-III    10% (dez por cento) a partir do terceiro ano.\n+I – 5% (cinco por cento) no primeiro ano;\n+II – 7% (sete por cento) no segundo ano;\n+III – 10% (dez por cento) a partir do terceiro ano.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3423-2026-3e7d14e0.md",
+      "codigo": "3E7D14E0",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -42,6 +42,3 @@\n-–\n-I    ...........................\n-–\n-II    .............................\n-–\n-III    .........................\n+I – ...........................\n+II – .............................\n+III – .........................",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/leis-complementares/2026/lei-complementar-1084-2026-4a9e31a7.md",
+      "codigo": "4A9E31A7",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -28,2 +28 @@\n-“Prêmio  Servidor  de  Valor\n--  Concurso  de  Boas\n+“Prêmio  Servidor  de  Valor  -  Concurso  de  Boas\n@@ -31,2 +30 @@\n-“Prêmio  Inova  Estágio  PVH\n--  Concurso  de  Boas\n+“Prêmio  Inova  Estágio  PVH  -  Concurso  de  Boas\n@@ -47,2 +45 @@\n-o “Prêmio Servidor de Valor\n-I  -                        -  Concurso  de  Boas  Práticas  dos\n+I  - o “Prêmio Servidor de Valor  -  Concurso  de  Boas  Práticas  dos\n@@ -51,2 +48 @@\n-o “Prêmio Inova Estágio PVH\n-II  -                        -  Concurso de  Boas  Práticas  de\n+II  - o “Prêmio Inova Estágio PVH  -  Concurso de  Boas  Práticas  de",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22540-2026-e8fefb78.md",
+      "codigo": "E8FEFB78",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22536-2026-8c7f12de.md",
+      "codigo": "8C7F12DE",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/decretos/2026/decreto-22538-2026-5a8eb681.md",
+      "codigo": "5A8EB681",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7306-2026-94fafd10.md",
+      "codigo": "94FAFD10",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -25,2 +25 @@\n-“NOMEIA   A   Sra.\n-MARCIA    MADEIRA    DE\n+“NOMEIA   A   Sra.    MARCIA    MADEIRA    DE\n@@ -33,2 +32 @@\n-–\n-Art. 1º    Nomeia a Senhora MARCIA MADEIRA DE SOUZA, na\n+Art. 1º – Nomeia a Senhora MARCIA MADEIRA DE SOUZA, na\n@@ -36,2 +34 @@\n-–\n-Art. 2º    Este Decreto entrará em vigor na data de sua publicação.\n+Art. 2º – Este Decreto entrará em vigor na data de sua publicação.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7305-2026-1ae008ac.md",
+      "codigo": "1AE008AC",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -25,2 +25 @@\n-“EXONERA  A  Sra.\n-MARCIA   MADEIRA   DE\n+“EXONERA  A  Sra.   MARCIA   MADEIRA   DE\n@@ -28,2 +27 @@\n-“\n-TÉCNICO NIVEL III\n+TÉCNICO NIVEL III “",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7302-2026-b071159e.md",
+      "codigo": "B071159E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7303-2026-e4039c21.md",
+      "codigo": "E4039C21",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/porto-velho/resolucoes/2026/resolucao-773-2026-8227751f.md",
+      "codigo": "8227751F",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -29,2 +29 @@\n-realização de nova eleição.”\n-dispõe sobre a\n+dispõe sobre a realização de nova eleição.”",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7307-2026-30e88927.md",
+      "codigo": "30E88927",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/cacaulandia/decretos/2026/decreto-7304-2026-4240e52d.md",
+      "codigo": "4240E52D",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3283-2026-ab1835b7.md",
+      "codigo": "AB1835B7",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-uniao/decretos/2026/decreto-3282-2026-938d3b0e.md",
+      "codigo": "938D3B0E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/rolim-de-moura/decretos-legislativos/2026/decreto-legislativo-010-2026-bb28e231.md",
+      "codigo": "BB28E231",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -7 +7 @@\n-data: \"\"\n+data: 2026-10-15\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24225-2026-b1441dd6.md",
+      "codigo": "B1441DD6",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -38,2 +38 @@\n-–\n-de   29/12/2025   (ID   3696613)        LOA/2026,   publicada   no   dia\n+de   29/12/2025   (ID   3696613)  –   LOA/2026,   publicada   no   dia",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24226-2026-ff47a815.md",
+      "codigo": "FF47A815",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24228-2026-b1271cc9.md",
+      "codigo": "B1271CC9",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/decretos/2026/decreto-24229-2026-ffdecefa.md",
+      "codigo": "FFDECEFA",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -36,2 +36 @@\n-–\n-de   29/12/2025   (ID   3696613)        LOA/2026,   publicada   no   dia\n+de   29/12/2025   (ID   3696613)  –   LOA/2026,   publicada   no   dia",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/resolucoes/2026/resolucao-039-2026-7808e91e.md",
+      "codigo": "7808E91E",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/ariquemes/resolucoes/2026/resolucao-040-2026-930d6e40.md",
+      "codigo": "930D6E40",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"\n@@ -32,2 +32 @@\n-–\n-RURAL    SUSTENTÁVEL           CMDRS    do    Município    de\n+RURAL    SUSTENTÁVEL    –    CMDRS    do    Município    de\n@@ -42,2 +41 @@\n-–\n-Colonização  e  Reforma  Agrária      INCRA/RO,  objeto  do  processo\n+Colonização  e  Reforma  Agrária  –  INCRA/RO,  objeto  do  processo\n@@ -54,2 +52 @@\n-–\n-Instituto Nacional de Colonização e Reforma Agrária     INCRA/RO,\n+Instituto Nacional de Colonização e Reforma Agrária – INCRA/RO,\n@@ -65,2 +62 @@\n-–\n-Ariquemes    RO, 15 de outubro de 2026.\n+Ariquemes – RO, 15 de outubro de 2026.",
+      "confirmada": true
+    },
+    {
+      "arquivo": "municipais/RO/nova-mamore/decretos/2026/decreto-10034-2026-bb765407.md",
+      "codigo": "BB765407",
+      "detalhe": "--- publicada\n+++ gerada\n@@ -13 +13 @@\n-sha256_texto_pdf: \"87cc10b1cffdfaaf043b580e1beb33020977cdcedb48f9d822098e5989ba60a1\"\n+sha256_texto_pdf: \"1138093f232410d2b18b977ce4c8b78add15493a1f69eb912e149472d832aed2\"",
+      "confirmada": true
+    }
+  ],
+  "acoes": [
+    {
+      "acao": "gravar",
+      "codigo": "BB765407",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/nova-mamore/decretos/2026/decreto-10034-2026-bb765407.md",
+      "destino": "municipais/RO/nova-mamore/decretos/2026/decreto-10034-2026-bb765407.md",
+      "sha256": "6791d0a5da24c86ac7868b6b0860aad4290dbefa2e50ed7a001ce90d103f5e13",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA MAMORÉ",
+        "titulo": "DECRETO Nº 10.034-GP/2026 Em, 15 de outubro de 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "e1b0476560e0c114fdf78670d42e336c0baddc6cf26231f4ec6af9669f2a9bd1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "FFDECEFA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ariquemes/decretos/2026/decreto-24229-2026-ffdecefa.md",
+      "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24229-2026-ffdecefa.md",
+      "sha256": "4a0ab86d521144d603a4a734c151f81558e72ea5ba61cc577164f6117a4a6614",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ARIQUEMES",
+        "titulo": "DECRETO Nº 24229/2026 DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "e063276178e5c0a12f45e84e9f7e89e128a4b285a750ce3e98a6973d942dc7c9"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B1271CC9",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ariquemes/decretos/2026/decreto-24228-2026-b1271cc9.md",
+      "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24228-2026-b1271cc9.md",
+      "sha256": "a810af942ee43b9d0849082da4d886bc2dac804e99a271a13119f6755662981e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ARIQUEMES",
+        "titulo": "DECRETO Nº 24228/2026 DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "2caa6545e7a09aedcbd5e6b6c5947d44c350cca300ce75ecfed34eaf02ce347f"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "FF47A815",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ariquemes/decretos/2026/decreto-24226-2026-ff47a815.md",
+      "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24226-2026-ff47a815.md",
+      "sha256": "883dd388f5affa4226957532ec8b610cae75f8043cbdfd04c4757bbc3e9b2048",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ARIQUEMES",
+        "titulo": "DECRETO Nº 24226/2026 DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "ee9c4c32e656c7bd31afd2ddc729904587e1b6aa5b26ce659dc02fbc85076b35"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B1441DD6",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ariquemes/decretos/2026/decreto-24225-2026-b1441dd6.md",
+      "destino": "municipais/RO/ariquemes/decretos/2026/decreto-24225-2026-b1441dd6.md",
+      "sha256": "6930d9d8fca830d9dda2d6bd121415314ee9529e30fc051a3002481cf87f803a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ARIQUEMES",
+        "titulo": "DECRETO Nº 24225/2026 DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "e1703faa0fd7c7634f0402f0f2e176e4e5ea9e77311952cade897b03984d83d0"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "930D6E40",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ariquemes/resolucoes/2026/resolucao-040-2026-930d6e40.md",
+      "destino": "municipais/RO/ariquemes/resolucoes/2026/resolucao-040-2026-930d6e40.md",
+      "sha256": "4253aea9d090bd50ea98d525ff67ea958deb6f918c892a2336fbebdcfdab5ea8",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ARIQUEMES",
+        "titulo": "RESOLUÇÃO Nº 040/CMDRS/2026 DE 15 DE OUTUBRO DE 2026",
+        "tipo": "resolucao",
+        "sha256_bloco": "4a07aba2016a28f5b258ed9e47767c9ce2531b47841544a33b166d8f310502a4"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7808E91E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ariquemes/resolucoes/2026/resolucao-039-2026-7808e91e.md",
+      "destino": "municipais/RO/ariquemes/resolucoes/2026/resolucao-039-2026-7808e91e.md",
+      "sha256": "1fa0cfb55fee932317fd1d974d52c1a6b317ab352fd1dc20363122d694bd981a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ARIQUEMES",
+        "titulo": "RESOLUÇÃO Nº 039/CMDRS/2026 DE 14 DE OUTUBRO DE 2026",
+        "tipo": "resolucao",
+        "sha256_bloco": "f944787960ce161b3561d6f71b7b37153c4ce0e85f12abb195d9da6b0972d725"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "BB28E231",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/rolim-de-moura/decretos-legislativos/2026/decreto-legislativo-010-2026-bb28e231.md",
+      "destino": "municipais/RO/rolim-de-moura/decretos-legislativos/2026/decreto-legislativo-010-2026-bb28e231.md",
+      "sha256": "a88347c9ec747caf78bd1c6014229b6580dc3763abef4700f22398d5063cc2a1",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ROLIM DE MOURA",
+        "titulo": "DECRETO LEGISLATIVO Nº 010/2026.",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "baa03870615215a14b3b73ba9cb4c412d7396c7682dc8c4679b9430223835233"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "4240E52D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cacaulandia/decretos/2026/decreto-7304-2026-4240e52d.md",
+      "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7304-2026-4240e52d.md",
+      "sha256": "d94bf3862ad982f10be3955312e441399769b671191d563b1143354e7c163602",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CACAULÂNDIA",
+        "titulo": "DECRETO Nº 7304/GP/2026 de 15 de outubro de 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "6d54d4943da9e2d34bdddfb6cf4aa4d138eb6f6b5f65822212eae7406ca6edf1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "30E88927",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cacaulandia/decretos/2026/decreto-7307-2026-30e88927.md",
+      "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7307-2026-30e88927.md",
+      "sha256": "40fdc8c560a2d2acdc7a104ea78d14ba8e0502fdca249d2062a9f1e37d9ef92f",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CACAULÂNDIA",
+        "titulo": "DECRETO Nº 7307/GP/2026 de 15 de outubro de 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "7addc0bbfd1e10ee9b03292056bf683426ae42a1b56de47adde71a7c2fd5d8e3"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E4039C21",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cacaulandia/decretos/2026/decreto-7303-2026-e4039c21.md",
+      "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7303-2026-e4039c21.md",
+      "sha256": "15ac384fa83e609eeaceb0170c9144bd469104fdcfd2fd9eb0012aa8e64ee250",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CACAULÂNDIA",
+        "titulo": "DECRETO Nº 7303/GP/2026 de 15 de outubro de 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "4c1b48fa2c88989a6d327df4bd08b822bdce4ece117dafec99ac5e53ef5960b0"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B071159E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cacaulandia/decretos/2026/decreto-7302-2026-b071159e.md",
+      "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7302-2026-b071159e.md",
+      "sha256": "94d3a28278256bfe1b0d0ee3f9de410f444af79b22252a083540a1a6c4dabd8c",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CACAULÂNDIA",
+        "titulo": "DECRETO Nº 7302/GP/2026 de 15 de outubro de 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "a679cfe3099f2aa8cd9c5b753519af33525952da78e7d710c47c04ce84cfae3d"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "1AE008AC",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cacaulandia/decretos/2026/decreto-7305-2026-1ae008ac.md",
+      "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7305-2026-1ae008ac.md",
+      "sha256": "0482393a18017a37361f20b970b6f9bc33817017efa83b6cf7f90d86882d9baf",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CACAULÂNDIA",
+        "titulo": "DECRETO Nº 7.305/GP/2026 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "711f417aaee8e41c3a20488262420eef5b15e79db44004acd0aa6c730d71b997"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "94FAFD10",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cacaulandia/decretos/2026/decreto-7306-2026-94fafd10.md",
+      "destino": "municipais/RO/cacaulandia/decretos/2026/decreto-7306-2026-94fafd10.md",
+      "sha256": "6e6489bf59a6dca8ceef9f4fb696331c2b47d1edf563d0de83edddd3ecba1c02",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CACAULÂNDIA",
+        "titulo": "DECRETO Nº 7.306/GP/2026 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "08319547db0379ee190f85ee40a60825b4b4d36813bc34fd9a5211071d5a2414"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "938D3B0E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/nova-uniao/decretos/2026/decreto-3282-2026-938d3b0e.md",
+      "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3282-2026-938d3b0e.md",
+      "sha256": "b4cb9a8095a335c118b064f038d80433b935c523cd0e549b101012614c21422e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA UNIÃO",
+        "titulo": "DECRETO Nº 3.282 DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "7e36c022a17898d01a82bd9b85970571f160a9b2910e3fb96e24b7815dbcd5bd"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "AB1835B7",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/nova-uniao/decretos/2026/decreto-3283-2026-ab1835b7.md",
+      "destino": "municipais/RO/nova-uniao/decretos/2026/decreto-3283-2026-ab1835b7.md",
+      "sha256": "2e9c05119dd8988cacaa8f63c8800a3dc53ab958cd4179cb5b005bc203dac46c",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA UNIÃO",
+        "titulo": "DECRETO Nº 3.283 DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "da17dad7bd544d93a8ab20bb8222e9326944445cd66165412a04be4303bc07a1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3E7D14E0",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3423-2026-3e7d14e0.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3423-2026-3e7d14e0.md",
+      "sha256": "6c67dfd16da1b26442133d67885d441f3d7943c5bbc2afbf8dfb037ff62af764",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.423 DE 04 DE MAIO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "9c91a293aa71de60e9e58e080d47e9cee7900928aa2a330024b393836f327ffa"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "F4456E91",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3375-2026-f4456e91.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3375-2026-f4456e91.md",
+      "sha256": "f42409943ad18ad77181c4df2836424c9c7947c17a64ab158e2badca024ceceb",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.375 DE 23 DE FEVEIRO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "d1ee392a9de4be8e42aec931f20d4c0f4b347b82bf56506305da5dcac7491be3"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "4BBD55EA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3476-2026-4bbd55ea.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3476-2026-4bbd55ea.md",
+      "sha256": "32eca3eef7ac6030d807b35b1a8b88637a2a8c54dd45cc51ce61251da73bbc76",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.476 DE 09 DE JULHO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "b6046b016a70141bb046e3345331675e7dcf6669eeec8a5f909520cdb50d9afc"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3515A8AE",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3491-2026-3515a8ae.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3491-2026-3515a8ae.md",
+      "sha256": "1d7efbf61bdd9871777ebef4d3a8178f931f857d81777abe013b09ced0cb3041",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.491 DE 31 DE JULHO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "047c1ee34d34218035a25438e4b94606e3c2df5a8da4e4c0bc3d13264d92cd80"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7EB3BD9E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3493-2026-7eb3bd9e.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3493-2026-7eb3bd9e.md",
+      "sha256": "d16b2ae18629a1291e6646cd7299d9d48cc316d454feab1d42317bbc9569fd07",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.493 DE 31 DE JULHO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "54ae211c173259c53468614e182495f4e11dbf7969d590e972fb58b511ab93ce"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "FDE2F522",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3490-2026-fde2f522.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3490-2026-fde2f522.md",
+      "sha256": "ec20511429c285a2bd422adbbe1d362df84f4eecde2a0c1cdc9a58ab590d87c8",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.490 DE 31 DE JULHO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "5d3cb1231ecff165c7ba909c4ead428bf3dc087b545900acce7a060bd43cf317"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "5D62DFC4",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3489-2026-5d62dfc4.md",
+      "destino": "municipais/RO/porto-velho/leis-ordinarias/2026/lei-ordinaria-3489-2026-5d62dfc4.md",
+      "sha256": "59859066476965a6055f4d033ee536296377f72181e19d110ee1c552542418dd",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI Nº 3.489 DE 31 DE JULHO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "300c17491d3ca11ccf237337c5d065baaf84ce61f3e4f1c21b93dadf27944e36"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "4A9E31A7",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/leis-complementares/2026/lei-complementar-1084-2026-4a9e31a7.md",
+      "destino": "municipais/RO/porto-velho/leis-complementares/2026/lei-complementar-1084-2026-4a9e31a7.md",
+      "sha256": "986e5ad6a6e881c2060131e4bed4d3df21e056b937367983b76db8b4a198a32e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "LEI COMPLEMENTAR Nº 1.084, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "lei complementar",
+        "sha256_bloco": "7c83c803d4ecc61150dadba639cf29ffdc81f507a8a61ce8de201445a583faa5"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "5A8EB681",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/decretos/2026/decreto-22538-2026-5a8eb681.md",
+      "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22538-2026-5a8eb681.md",
+      "sha256": "25e384aeada14ecc0faeb3bd2acce2d510bc38ed9d73807fed1895ed7d5ea7bb",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "DECRETO N.° 22.538, DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "09407d4842532e87577f06516a3dd081d47c68776120fc573022740383db955b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8C7F12DE",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/decretos/2026/decreto-22536-2026-8c7f12de.md",
+      "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22536-2026-8c7f12de.md",
+      "sha256": "47417cd853ee7d3f6f3f42e60d1c740d612792920a737d3f3aa1a06bd2ac3b76",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "DECRETO N.° 22.536, DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "2ffc47c8a34f7d036e22962f4041b2c8a10f8c1e2d73bead4ce901744dd51a85"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E8FEFB78",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/decretos/2026/decreto-22540-2026-e8fefb78.md",
+      "destino": "municipais/RO/porto-velho/decretos/2026/decreto-22540-2026-e8fefb78.md",
+      "sha256": "26a1c2513140290a4022ed218ad4fc5971bad776b12797dbd5d4d428e738fa15",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "DECRETO Nº 22.540, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "535dbd21143838c4b8eab545eca865dbe8431cbbc55fd7fb65928e3e7b8282d9"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8227751F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/porto-velho/resolucoes/2026/resolucao-773-2026-8227751f.md",
+      "destino": "municipais/RO/porto-velho/resolucoes/2026/resolucao-773-2026-8227751f.md",
+      "sha256": "e84ce3218472039b53b43e7dcb6d70ad41563f5f594673cd5ab067910e8e71ca",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PORTO VELHO",
+        "titulo": "RESOLUÇÃO Nº 773/CMPV-2026 DE 09 DE OUTUBRO DE 2026.",
+        "tipo": "resolucao",
+        "sha256_bloco": "45b7a346e103d16169f7784c2b0773a6c4bf8ec927749f08f0145e0e65caec2a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "738F807B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-207-2026-738f807b.md",
+      "destino": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-207-2026-738f807b.md",
+      "sha256": "1ce9d39cb0e9b99aac66a19a189044e17cf48d69c0a1a1c5ce7444472cbdb648",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CAMPO NOVO DE RONDÔNIA",
+        "titulo": "DECRETO Nº 207, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "c3869c839a5a8e3e11ea3de613a55e13e1a939946020022a2212b2c232f33fd1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "92C23BA3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-206-2026-92c23ba3.md",
+      "destino": "municipais/RO/campo-novo-de-rondonia/decretos/2026/decreto-206-2026-92c23ba3.md",
+      "sha256": "6e908db8dcc18abd5d66614c3048c701afd6145225841695f4a36daa6309e32f",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CAMPO NOVO DE RONDÔNIA",
+        "titulo": "DECRETO Nº 206, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "c990e0fb4650ce9934a3d06643f7f8e566e650929c732c4edd83cc59861a45df"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "68B4BDA4",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cujubim/decretos/2026/decreto-010-2026-68b4bda4.md",
+      "destino": "municipais/RO/cujubim/decretos/2026/decreto-010-2026-68b4bda4.md",
+      "sha256": "479eb6fdcc95b70c8ca62c1ed38fd17b8ada7c49519e73c6671456c61c6e488b",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CUJUBIM",
+        "titulo": "DECRETO Nº 010, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "d19e1620c7cb98873acbddac91866c269c547ae27cad5215c622e2d7a547caea"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "A6E69965",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/teixeiropolis/decretos/2026/decreto-249-2026-a6e69965.md",
+      "destino": "municipais/RO/teixeiropolis/decretos/2026/decreto-249-2026-a6e69965.md",
+      "sha256": "d3d754b34f5896b039d98b060432dd1e00f9efcf281b64ee782812a82f24a487",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "TEIXEIRÓPOLIS",
+        "titulo": "DECRETO Nº 249/2026, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "0cfd78d1cd12c4eb4f4dcdf6fbacd7207b71dedd047e5efeb1b2c375cb380bc6"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3CFBE763",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/teixeiropolis/decretos/2026/decreto-250-2026-3cfbe763.md",
+      "destino": "municipais/RO/teixeiropolis/decretos/2026/decreto-250-2026-3cfbe763.md",
+      "sha256": "77ea20c0c28d5a181f478e8873d538156142be167d9c81e0e034a48281991bef",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "TEIXEIRÓPOLIS",
+        "titulo": "DECRETO Nº 250/2026, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "cc55e22abc6f7fe191e8617c3773ce6a71f05350bf9db166a4fafc180c9e550c"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "AEB00F57",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/teixeiropolis/decretos/2026/decreto-251-2026-aeb00f57.md",
+      "destino": "municipais/RO/teixeiropolis/decretos/2026/decreto-251-2026-aeb00f57.md",
+      "sha256": "d57e6d658cf48e4b8de052abd759e6649b83142c19a60d597d693cdee7d30aff",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "TEIXEIRÓPOLIS",
+        "titulo": "DECRETO Nº 251/2026, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "036e65d04fa8d374b1485b1309eed68cec1a120da8d37904f9f14094168a371b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "612096C7",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/colorado-do-oeste/decretos/2026/decreto-419-2026-612096c7.md",
+      "destino": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-419-2026-612096c7.md",
+      "sha256": "f642948516f65deb2c02f989e53aec11d6328759a3915c3a297c973d5742631a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "COLORADO DO OESTE",
+        "titulo": "DECRETO N° 419, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "4fb7d9d95aabf4262e975eb07844b2e449cd2fa8774822a1e05c7f006c5f9304"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "16A63624",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/colorado-do-oeste/decretos/2026/decreto-418-2026-16a63624.md",
+      "destino": "municipais/RO/colorado-do-oeste/decretos/2026/decreto-418-2026-16a63624.md",
+      "sha256": "d56a367f9db7944bff313ba09a4aab58dd22d4705fee8a473eeffd14cf227ae5",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "COLORADO DO OESTE",
+        "titulo": "DECRETO N° 418, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "9900f9cda3fe13d40e9fb7effd5efd96c0e57b7fc632a1e110d81863431c8f49"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "F863EA60",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/sao-miguel-do-guapore/leis-ordinarias/2026/lei-ordinaria-2606-2026-f863ea60.md",
+      "destino": "municipais/RO/sao-miguel-do-guapore/leis-ordinarias/2026/lei-ordinaria-2606-2026-f863ea60.md",
+      "sha256": "cd473e733a74d2290467027d7b46e88caf02479c0d60937d40133d2993023ff1",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SÃO MIGUEL DO GUAPORÉ",
+        "titulo": "LEI MUNICIPAL Nº 2606/2026 Em, 31 de agosto de 2026",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "e52c834bed6fbd55ca77ce0036ad563185a7d73589f3559c031b7ddf82e9f660"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D11C4167",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/sao-miguel-do-guapore/decretos/2026/decreto-387-2026-d11c4167.md",
+      "destino": "municipais/RO/sao-miguel-do-guapore/decretos/2026/decreto-387-2026-d11c4167.md",
+      "sha256": "3e1d66073405c68b04623fb878729bfd47d47ca88257c7a8d3c9f2a3b3f04a9e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SÃO MIGUEL DO GUAPORÉ",
+        "titulo": "DECRETO Nº 387/2026. DISPÕE DA 45ª CONVOCAÇÃO DE",
+        "tipo": "decreto",
+        "sha256_bloco": "38b501cec44f2c4644e43f0c11c708bd165c786e76310bb0accbe5a68a3420f2"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "CA8ABBC1",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/candeias-do-jamari/decretos/2026/decreto-10693-2026-ca8abbc1.md",
+      "destino": "municipais/RO/candeias-do-jamari/decretos/2026/decreto-10693-2026-ca8abbc1.md",
+      "sha256": "a99f3059f218ecf126e42e7d4de5a13fc90cfa29d7d0bda4dc6f7b8c726bc312",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CANDEIAS DO JAMARI",
+        "titulo": "DECRETO Nº 10693, 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "a784055317b825ae7ec7729da3e25267f63fcfdbe5272cf461505a3002d20abe"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "F29DCC27",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2106-2026-f29dcc27.md",
+      "destino": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2106-2026-f29dcc27.md",
+      "sha256": "0d0ab94e4a51963293409698bdfc142fa82760ba6022ad5e953a8363ace85b3a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA BRASILÂNDIA D'OESTE",
+        "titulo": "LEI MUNICIPAL Nº 2106/2026",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "9b38b4b207ac4beaff58cfc18d84c9f99dad57940d95be32319c4106e7c26f04"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "43A9C22B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2105-2026-43a9c22b.md",
+      "destino": "municipais/RO/nova-brasilandia-d-oeste/leis-ordinarias/2026/lei-ordinaria-2105-2026-43a9c22b.md",
+      "sha256": "33bc36b675d5436b6ac93478d518ce865ed69ee521bd03a61587905fe2e71565",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "NOVA BRASILÂNDIA D'OESTE",
+        "titulo": "LEI MUNICIPAL Nº 2105/2026",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "d431dec6e4aef204a1bc2ac9ea8d4534c43e089b241dd42d2da2e7f17c499ad5"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "09C0E43A",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cerejeiras/decretos/2026/decreto-461-2026-09c0e43a.md",
+      "destino": "municipais/RO/cerejeiras/decretos/2026/decreto-461-2026-09c0e43a.md",
+      "sha256": "0fb052e1b1860f6b83f3f8d08b5e78e7eba2563f1b13e6f7572a50e2170a84f3",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CEREJEIRAS",
+        "titulo": "DECRETO Nº 461/2026, DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "0435ab0d973dcbab4610f138b0a96a8f10df95a28d69fa852e6ae35f5e9dc4df"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3D4D0D78",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/cerejeiras/decretos/2026/decreto-462-2026-3d4d0d78.md",
+      "destino": "municipais/RO/cerejeiras/decretos/2026/decreto-462-2026-3d4d0d78.md",
+      "sha256": "9f596d9e75a4c702bbda6a26e3f3ad635fb756edcadc5b2ae3b8cdd608fb3fcf",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CEREJEIRAS",
+        "titulo": "DECRETO Nº 462/2026, DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "a650fc14758d4f7acb980b5771110d0f6593b7a9ae8f7bb2fc31c589ce459134"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E0B3AC37",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20391-2026-e0b3ac37.md",
+      "destino": "municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20391-2026-e0b3ac37.md",
+      "sha256": "1811fc6352a8025ac16cf8bc0513256d79c7189950d164c61086cbd938ad1f2e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "OURO PRETO DO OESTE",
+        "titulo": "DECRETO Nº. 20.391",
+        "tipo": "decreto",
+        "sha256_bloco": "9e2dfbb981cbaa5b1f982fd7a735ccb23be44a936cc3d15b31f820278ef6baf1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "379C5FEE",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20390-2026-379c5fee.md",
+      "destino": "municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20390-2026-379c5fee.md",
+      "sha256": "7c8dcf8ec29d5a128e0097e4aa8bb8ee97f2c7741ae530e53ffcdcf6e60b4d25",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "OURO PRETO DO OESTE",
+        "titulo": "DECRETO Nº. 20.390",
+        "tipo": "decreto",
+        "sha256_bloco": "bd13f2899c7ab087a1174da06ed7383beca4ffd8bf89d8589fa85d97f0d2c74e"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B06D39DF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20387-2026-b06d39df.md",
+      "destino": "municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20387-2026-b06d39df.md",
+      "sha256": "c00ea90e4e6734523000473994606745fa552daec8c839c404292665032416c1",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "OURO PRETO DO OESTE",
+        "titulo": "DECRETO Nº. 20.387",
+        "tipo": "decreto",
+        "sha256_bloco": "a9effb29a30937afec63a0b2bdea4b50c2e018d45121e6398e0cfa6729368142"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "40C3AA7B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20388-2026-40c3aa7b.md",
+      "destino": "municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20388-2026-40c3aa7b.md",
+      "sha256": "ed97e34e3028710e0b2a56a6c47a65fecf8b70d7dd6c0e7c8ad41d3ac1a7ea06",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "OURO PRETO DO OESTE",
+        "titulo": "DECRETO Nº. 20.388",
+        "tipo": "decreto",
+        "sha256_bloco": "67d53e04c0be7404f8e3397291b1f6e9f565bd1e24b1ebe38d51f167aa7215c0"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "A77A16A2",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20389-2026-a77a16a2.md",
+      "destino": "municipais/RO/ouro-preto-do-oeste/decretos/2026/decreto-20389-2026-a77a16a2.md",
+      "sha256": "4cb89954c2021535f02bad79f2caa49df49a26cbba8acffd7fb4f8e6d460c527",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "OURO PRETO DO OESTE",
+        "titulo": "DECRETO Nº. 20.389",
+        "tipo": "decreto",
+        "sha256_bloco": "78d84ae1f86b49cebf0f00fb0669e15815b2f113f5fb8da9e83345c7d8bcc141"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "1847292A",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/sao-felipe-d-oeste/decretos/2026/decreto-3336-2026-1847292a.md",
+      "destino": "municipais/RO/sao-felipe-d-oeste/decretos/2026/decreto-3336-2026-1847292a.md",
+      "sha256": "4c0a3017296d7d2737f6393f79de6102545116338c89acd698483efadcd6ffce",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SÃO FELIPE D'OESTE",
+        "titulo": "DECRETO Nº. 3336/2026 DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "1ac230183206ef00d5e0985d78bb6d247a4f6ed16ae045d0c251bc510cf8cb08"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "C46B57C0",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/itapua-do-oeste/decretos/2026/decreto-3430-2026-c46b57c0.md",
+      "destino": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3430-2026-c46b57c0.md",
+      "sha256": "64b6179b58db35192ece685af47fdd4d87a69c8b8a2f0ec3bdfc4149c62f98e7",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ITAPUÃ DO OESTE",
+        "titulo": "DECRETO Nº 3.430, DE 13 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "9849ac3e0c841d592606496028a2da7a58453af0a466eb2ba43b90f679c56d5f"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8E520D69",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/itapua-do-oeste/decretos/2026/decreto-3429-2026-8e520d69.md",
+      "destino": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3429-2026-8e520d69.md",
+      "sha256": "9d99a4ef5c86498cee39bc15db26e0e295867f3232fdbe1a20330d4ac6b8454b",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ITAPUÃ DO OESTE",
+        "titulo": "DECRETO Nº 3.429, DE 13 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "8acf0fce2f3c29aa364d36beed4f63d0cb1e71cac892b9fa105dcd4df3ece7d3"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "4FD234A8",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/itapua-do-oeste/decretos/2026/decreto-3432-2026-4fd234a8.md",
+      "destino": "municipais/RO/itapua-do-oeste/decretos/2026/decreto-3432-2026-4fd234a8.md",
+      "sha256": "5e18fc9cab47a222cff76a03efeee69314d7e82580c5aef4921feb953a1c0fb5",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ITAPUÃ DO OESTE",
+        "titulo": "DECRETO Nº 3.432, DE 13 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "91982f8893ded7c70638850a8e4cb6e0710d185c04a64d987b3c128d14259fea"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "97AF009E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12167-2026-97af009e.md",
+      "destino": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12167-2026-97af009e.md",
+      "sha256": "de7d53f5656f36724cd8f1406f1578c054b3f901b1dc0555c51ed7e78eaaad64",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GOVERNADOR JORGE TEIXEIRA",
+        "titulo": "DECRETO MUNICIPAL Nº. 12167/GAB/2026 14 DE OUTUBRO",
+        "tipo": "decreto",
+        "sha256_bloco": "a238594f5710369e9dd31939daa814695241e09d79de7b3f84f1ecc14f79d5f1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E9451745",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12170-2026-e9451745.md",
+      "destino": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12170-2026-e9451745.md",
+      "sha256": "baca66ebb03ad5ae579a208320bceb650c59589b0cac178bfb7bb69724487ff8",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GOVERNADOR JORGE TEIXEIRA",
+        "titulo": "DECRETO MUNICIPAL Nº. 12170/GAB/2026 DE 15 DE",
+        "tipo": "decreto",
+        "sha256_bloco": "f10dd2a0dade0d603dc610a85f88388be14a2c730f39e2a73ee398414aa3c7a1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "1E041AB1",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12166-2026-1e041ab1.md",
+      "destino": "municipais/RO/governador-jorge-teixeira/decretos/2026/decreto-12166-2026-1e041ab1.md",
+      "sha256": "7e93d2ce7ddbcee1e9fa6bf3ae240c1e265025a6d1603cb23a4635a32df2e5b4",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GOVERNADOR JORGE TEIXEIRA",
+        "titulo": "DECRETO MUNICIPAL Nº. 12166/GAB/2026 14 DE OUTUBRO",
+        "tipo": "decreto",
+        "sha256_bloco": "78a4220f19bac7d2d762410664f554282bef6d1ced652f9cfd5dcdee5c2ac07a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "07FD3A10",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-07fd3a10.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-07fd3a10.md",
+      "sha256": "eb729ce5be05162f30aaad050af24991b58e999de332debf98a6c0cac6051d91",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.734, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "902deb048e453d45d382e1f1d6f12be6ba178562176aded9badf71cd8921c949"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "2E01C29D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1729-2026-2e01c29d.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1729-2026-2e01c29d.md",
+      "sha256": "3f88bec77a263746fcd4d0f9ddfc63fa9f4a112e89f7cb7726ec38299b68340e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.729, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "4c332818eca8d5bf12838196bd2da866e2ba880f81952017fb22f43abe958113"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "39A65DBB",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1730-2026-39a65dbb.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1730-2026-39a65dbb.md",
+      "sha256": "feef13a68c16b6330a8369a8b1b909ab68e16c75c53115bbe566e6782e9d3460",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.730, 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "c1821ab43a76d9c7a721d9168e9fc8279a834ba3b030a8271a7c5f8c02496baa"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "F46D6451",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1735-2026-f46d6451.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1735-2026-f46d6451.md",
+      "sha256": "4c9fa5763dd61c745956cad59bf3774680b334431070051d49b3fac7b7cc797e",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.735, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "e74b3d8ed108090edafc2155fa19c7896fb9a8acad2f263bd1afd7760d843a43"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "52B54EB5",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1733-2026-52b54eb5.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1733-2026-52b54eb5.md",
+      "sha256": "c1d82b3af15e0c7e2db0dbfafff089fe742e1a905ad1a879fd9c15140b9307d5",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.733, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "8428b30a2dae63a93588454a01d68e249d1ca057775cabcc14d8adcdbbaedf8a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "0645A249",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-0645a249.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1734-2026-0645a249.md",
+      "sha256": "910c4950eba271abd0d25cd35539cc886abb652da21d10578ae0cff8a93e74a0",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.734, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "526b2b166e12cabd90e8f61c33df2d8fbb3b4ce05fc401ef82f0dae36a9f2ff1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D8DD8453",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1732-2026-d8dd8453.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1732-2026-d8dd8453.md",
+      "sha256": "9605918ce606be9846f9189998d792c660fccffe3e5f7e8034e932c1fc058d15",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.732, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "45503f0b73d4a8a182e0eaadc54307ecd5512b4d66b4be01a483475c7358f020"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "13E9E3AB",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1723-2026-13e9e3ab.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1723-2026-13e9e3ab.md",
+      "sha256": "2756f0c3078865f34b54efe8ef0999ff99ae7ab1acbcf1ae05a46ca5d82e6e85",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.723, DE 09 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "35b12ccc74351d3f60cf5c86e38ce87f9c778b1f35a4b2470d419c87fc4312ff"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E686C9C3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1724-2026-e686c9c3.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1724-2026-e686c9c3.md",
+      "sha256": "e7e205f178eb6e32d04ec101c8c3d79344dd15f965ee3ff295ed524979aff317",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.724, DE 09 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "2c792eabde30a6c457b519dfd6e5bc05700a988aa20c0dbf95f39da7c968676c"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "56AC323F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1726-2026-56ac323f.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1726-2026-56ac323f.md",
+      "sha256": "ed03701637a18de2d37cbf4ec06f47b8e3f2d0ec85c9cf183b5bcfb4b8eff16b",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.726, DE 13 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "012a1f65427e4b88cfd370071ecd6faa91a32c453d5df8eefb019ab96a36dcf4"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "9B0DCE86",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1722-2026-9b0dce86.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1722-2026-9b0dce86.md",
+      "sha256": "a3814f176e813e45a8d5e31c7a3ba32782849dc1630aba22d750747a6e0025c2",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.722, DE 09 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "c3be1263399c01f5ae7644926e63dd0a27c23f58be7ba382fae2cbe97aca696b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D27E821D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1728-2026-d27e821d.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1728-2026-d27e821d.md",
+      "sha256": "d1772d67804a3519473ca9691e821948345a9a5aba1f9316fe992abb6a3e219a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.728, DE 13 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "e0ed1c2602e2eada99eaa37064b3595766ad6caf2a81ae367a859f14b2750827"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "D347D0D3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1731-2026-d347d0d3.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1731-2026-d347d0d3.md",
+      "sha256": "0ad9d050eb3521a95b71466d68a8b3e51a8fde16decfcbd82e59aa30d5f27f1a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.731, DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "5c74cbe72b02af00751f5a627fcb68251e31a7c9b630831407e829cbc618b7f4"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3BF86E5C",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/chupinguaia/decretos/2026/decreto-1727-2026-3bf86e5c.md",
+      "destino": "municipais/RO/chupinguaia/decretos/2026/decreto-1727-2026-3bf86e5c.md",
+      "sha256": "9d5f4afd207db8548816b0239b5bfc9c26aa76840b91e6349419a8d9b7a5e641",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "CHUPINGUAIA",
+        "titulo": "DECRETO Nº 1.727, DE 13 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "7b3e1a88f38a126f04b37ab2655575977aa246c0a5b206f1837ee90d5764c99e"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "E597506A",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/rio-crespo/leis-ordinarias/2026/lei-ordinaria-1404-2026-e597506a.md",
+      "destino": "municipais/RO/rio-crespo/leis-ordinarias/2026/lei-ordinaria-1404-2026-e597506a.md",
+      "sha256": "30fa6a282e0fb0a9c819875418ccc0cd8bc2fe2ccf0387d20c7b19f58ca8c470",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "RIO CRESPO",
+        "titulo": "LEI Nº 1.404, DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "e6f5d64404f333d798aff343a34ff0008a34102cb09bb8bd896854b360cf89fd"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "C9A6576D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/rio-crespo/decretos/2026/decreto-2786-2026-c9a6576d.md",
+      "destino": "municipais/RO/rio-crespo/decretos/2026/decreto-2786-2026-c9a6576d.md",
+      "sha256": "bc5a41197960a41b328b0c3e93b9ab26182710c1061afd4af9a4c7eaed6b907b",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "RIO CRESPO",
+        "titulo": "DECRETO Nº 2.786/2026. DE 14 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "93dab8a87a46bf6dfadd5d609dfe968dd7d16a113e1eb87cb3f7da019e9bb161"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "639146BB",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/rio-crespo/decretos/2026/decreto-2787-2026-639146bb.md",
+      "destino": "municipais/RO/rio-crespo/decretos/2026/decreto-2787-2026-639146bb.md",
+      "sha256": "aa1b0964c8c40e8ae2f0e89ddd76f24e1f627d2ece29c206bbbe2a10ac368bed",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "RIO CRESPO",
+        "titulo": "DECRETO Nº 2.787/2026. DE 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "90b16a406af263f634a6a506b34acca9130a0939c4ccbb2f9ce45ecfdc380918"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "87AF78C8",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-453-2026-87af78c8.md",
+      "destino": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-453-2026-87af78c8.md",
+      "sha256": "549f1c48780a1acd8b629530f14f1e330b7ff9af07c3efc406d3c1b184dc3f26",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ALTO ALEGRE DOS PARECIS",
+        "titulo": "DECRETO Nº 453/2026",
+        "tipo": "decreto",
+        "sha256_bloco": "cd7b9199c8f22d1dc86ca3af615745cda82d20ff12e3160737f37fb4c861d7c2"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "21A4A7EF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-454-2026-21a4a7ef.md",
+      "destino": "municipais/RO/alto-alegre-dos-parecis/decretos/2026/decreto-454-2026-21a4a7ef.md",
+      "sha256": "0b73561e2e0988ee8120c53586fe1047634865f9ff2728670097b348a76e03ed",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "ALTO ALEGRE DOS PARECIS",
+        "titulo": "DECRETO Nº 454/2026",
+        "tipo": "decreto",
+        "sha256_bloco": "e20dbcb91ac1616b3b190e9bd1589c1e3a8216e2c2d4fafca1d51d7f411cefd4"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "7727B1A9",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/leis-ordinarias/2026/lei-ordinaria-3180-2026-7727b1a9.md",
+      "destino": "municipais/RO/guajara-mirim/leis-ordinarias/2026/lei-ordinaria-3180-2026-7727b1a9.md",
+      "sha256": "042db0ce02fc55cc213600fd2caa17c94da6ddda9b8b0edd1ead25d579961be8",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "LEI Nº 3.180/GAB/PREF/2026. GUAJARÁ-MIRIM, 15 DE OUTUBRO DE 2026.",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "01abd7c47d1d434fa1ba3388bd64444e97b37089038e1d9ac15620b41edda71c"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "3CFE2FC5",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3154-2026-3cfe2fc5.md",
+      "destino": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3154-2026-3cfe2fc5.md",
+      "sha256": "dab9073a8b6ea4ca47f8547f9013ddc0726e4ccda2f406ff5a3771d2139fd3c9",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO LEGISLATIVO Nº 3154/CMGM/2026",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "bda08ee8097e5a21ac9922e20962968e4e4ab0f26ab6fdb2c6a3e3fe0133f5c8"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "BDEED5A3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3155-2026-bdeed5a3.md",
+      "destino": "municipais/RO/guajara-mirim/decretos-legislativos/2026/decreto-legislativo-3155-2026-bdeed5a3.md",
+      "sha256": "2aa529e8e6e3eb31df64dc7088e467ff0a5b0e53046605c71869ba428f68b863",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO LEGISLATIVO Nº 3155/CMGM/2026",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "aec38231fe495a8fa5aa98ca3e4e29b812841fba1a40af49f20982e3c8e2f459"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "A71A841D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos/2026/decreto-18271-2026-a71a841d.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18271-2026-a71a841d.md",
+      "sha256": "e2de22b9032669952f846bbbb895df6a37fd3c7cd20db08ecbc9b9406ecbf466",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO N. º 18.271/GAB-PREF/2026 GUAJARÁ-MIRIM",
+        "tipo": "decreto",
+        "sha256_bloco": "e6cfda3f39622be6b18bd7c39ec89baf626724bda392478a57c2870b5b25150b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "67BF47AE",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos/2026/decreto-18273-2026-67bf47ae.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18273-2026-67bf47ae.md",
+      "sha256": "574a82f1e2db6c11c04f1cec26aa9e3029c9b9f92e81e1722d385ded3b0630a9",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO N. º 18.273/GAB-PREF/2026 GUAJARÁ-MIRIM",
+        "tipo": "decreto",
+        "sha256_bloco": "eef2870d2125a64209412a7a3d542ec3f8da566b6dcd6685522979b59f228ad5"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "CBFED5C4",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos/2026/decreto-18274-2026-cbfed5c4.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18274-2026-cbfed5c4.md",
+      "sha256": "4cbc83ebb03a7564b3d8b770d51536ee0fc7ecb051d2ccfdbefa2e56a3b57522",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO N. º 18.274/GAB-PREF/2026 GUAJARÁ-MIRIM (RO), 15 DE OUTUBRO DE 2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "16da8b017bf1bd94956b3fa0b60df312ba1bb885a0c5da462e0baf56369a5370"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "50B904EA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos/2026/decreto-18272-2026-50b904ea.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18272-2026-50b904ea.md",
+      "sha256": "e4da59f79798d2d70df8d906533949fac9c1cc47d680dbf80de4f310981d40c2",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO N. º 18.272/GAB-PREF/2026 GUAJARÁ-MIRIM",
+        "tipo": "decreto",
+        "sha256_bloco": "f97f7efdce43f460d8343e6e0ae8b78ed20f5197e25a9dd408d60bde41ef412b"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "90FACA7D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos/2026/decreto-18275-2026-90faca7d.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18275-2026-90faca7d.md",
+      "sha256": "dc5ce219ebfabf9c5a6a36391918c315ea258e8acaf6a81aebb337577a130a93",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO N. º 18.275/GAB-PREF/2026 GUAJARÁ-MIRIM",
+        "tipo": "decreto",
+        "sha256_bloco": "27e9e7ed46e49f14e1649ab4456d9b487c4af0d1483659a6dcf1007a27012658"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "FAEAFB74",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/guajara-mirim/decretos/2026/decreto-18255-2026-faeafb74.md",
+      "destino": "municipais/RO/guajara-mirim/decretos/2026/decreto-18255-2026-faeafb74.md",
+      "sha256": "3e57d81301321135767def2f3f8d28af3fda24abb5ab6617b453fb5c166dc913",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "GUAJARÁ-MIRIM",
+        "titulo": "DECRETO Nº 18.255/GAB.PREF/2026.",
+        "tipo": "decreto",
+        "sha256_bloco": "1b6cd094973a8e19c13cfffc120ec90709f4540f4813ca577e4b57054b31d6a1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "C36ED47E",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/monte-negro/decretos/2026/decreto-4827-2026-c36ed47e.md",
+      "destino": "municipais/RO/monte-negro/decretos/2026/decreto-4827-2026-c36ed47e.md",
+      "sha256": "1d82e580cd7876f7f6003175857c6ea1b02984c4acca4ab4fdf144800a2395ff",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "MONTE NEGRO",
+        "titulo": "DECRETO Nº 4827, DE 15 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "c6c902def0a586f18d6dd4795995716a8d8dfbdc5dbc07b96b8e1731b0508d90"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "881BCC30",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/seringueiras/decretos-legislativos/2026/decreto-legislativo-10-2026-881bcc30.md",
+      "destino": "municipais/RO/seringueiras/decretos-legislativos/2026/decreto-legislativo-10-2026-881bcc30.md",
+      "sha256": "8aba109d530721a0d1f6a4016bf23136b6d43bf7de26f262b7db03afbafc24a9",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SERINGUEIRAS",
+        "titulo": "DECRETO LEGISLATIVO N. 10/2026",
+        "tipo": "decreto legislativo",
+        "sha256_bloco": "3020d7e0c98bf9892d4341d38c1b3d582186f1611c134ce0717e347b2e37cdf8"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "2E80A2F7",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/seringueiras/decretos/2026/decreto-211-2026-2e80a2f7.md",
+      "destino": "municipais/RO/seringueiras/decretos/2026/decreto-211-2026-2e80a2f7.md",
+      "sha256": "d14fc85c3e6f524a2858690e2d81ad3dc1ebcd3fe201bc5517fd289892ee9f75",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SERINGUEIRAS",
+        "titulo": "DECRETO N 211-2026",
+        "tipo": "decreto",
+        "sha256_bloco": "bec67279dd04aa69e67a8f702d23475f73228920c6bbafe0d5581ab241a86aa3"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B2BB293F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/seringueiras/decretos/2026/decreto-210-2026-b2bb293f.md",
+      "destino": "municipais/RO/seringueiras/decretos/2026/decreto-210-2026-b2bb293f.md",
+      "sha256": "cde1bd98acedab1dfdd9cba7d56e843b164334d9c14c7e49153bd2e324adeeca",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SERINGUEIRAS",
+        "titulo": "DECRETO N 210-2026",
+        "tipo": "decreto",
+        "sha256_bloco": "2ccb5fbaaaf8955998b442a92c329a785e4ef076bf027d0a9c2e97eabf02ac4a"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B4B46416",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/seringueiras/resolucoes/2026/resolucao-002-2026-b4b46416.md",
+      "destino": "municipais/RO/seringueiras/resolucoes/2026/resolucao-002-2026-b4b46416.md",
+      "sha256": "64e975014386c832e1778687377caec4d4ce9f79ee6587597b49b4eebef282f5",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "SERINGUEIRAS",
+        "titulo": "RESOLUÇÃO N. 002/2026",
+        "tipo": "resolucao",
+        "sha256_bloco": "66dce4c4f16818c6fec23ddcab31a22412dd69564b96b2b5aa74f2fef4e6f8f1"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "00142080",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1392-2026-00142080.md",
+      "destino": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1392-2026-00142080.md",
+      "sha256": "2373278ab13138114c692ca06f5befcec72cdc68e18b453c7a7845058c4a636a",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "LEI ORDINÁRIA Nº 1.392, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "3fd8d29250f5d1d865c7262f5de55907e1fb3752c6507aecdd07fad0be15e6b5"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "07AF8283",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1391-2026-07af8283.md",
+      "destino": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1391-2026-07af8283.md",
+      "sha256": "9e04048b0d0aff78034d9396dbd238fa8395c40acdc928b9741acbc71d8a595d",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "LEI ORDINÁRIA Nº 1.391, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "85ab2f2759f66dfbdc364b194f1c167a6a969534a3f93df3f4150c743f1dad7e"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "AC0D12FA",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1390-2026-ac0d12fa.md",
+      "destino": "municipais/RO/parecis/leis-ordinarias/2026/lei-ordinaria-1390-2026-ac0d12fa.md",
+      "sha256": "d2e0d6156b968095663228d36788692b66c01a8c005a93fa64ff9e4c1e22fe86",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "LEI ORDINÁRIA Nº 1.390, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "lei ordinaria",
+        "sha256_bloco": "656370044101822a45358b9f82c3bea5079460423247c5e8b3a5f666112876f4"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "06CEF0B9",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/decretos/2026/decreto-1225-2026-06cef0b9.md",
+      "destino": "municipais/RO/parecis/decretos/2026/decreto-1225-2026-06cef0b9.md",
+      "sha256": "2dccae2afc15cf44282cd3257cbc9eb68af0f96d7198076bc2ca2af284202b44",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "DECRETO Nº 1.225, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "e75e9b619a36bf7bc325d22c36b2148557dad56a09dea37778507827e0a6eedd"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "77983AEF",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/decretos/2026/decreto-1224-2026-77983aef.md",
+      "destino": "municipais/RO/parecis/decretos/2026/decreto-1224-2026-77983aef.md",
+      "sha256": "782f4cc7379af2af84459ad93bd99e521451512fde8374100394ebbf48b56e88",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "DECRETO Nº 1.224, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "963eaf5f6b4da89c03df9e45ffed1b651f720e5657f3ad0e31b5c66dff9818ec"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "B8E8224D",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/decretos/2026/decreto-1223-2026-b8e8224d.md",
+      "destino": "municipais/RO/parecis/decretos/2026/decreto-1223-2026-b8e8224d.md",
+      "sha256": "2fd42c720c68559c2aa936689ffc0dbbe4b99d4bc56c2ee00b778ff74d1966ba",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "DECRETO Nº 1.223, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "a283532ae89c42431d8710967c8e5b63f4258af0579aceb766721d94f3ac50d9"
+      }
+    },
+    {
+      "acao": "gravar",
+      "codigo": "8E924CBE",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/RO/parecis/decretos/2026/decreto-1226-2026-8e924cbe.md",
+      "destino": "municipais/RO/parecis/decretos/2026/decreto-1226-2026-8e924cbe.md",
+      "sha256": "089e87aca43e31143058502573790767ad7071993622b84d58ac2cb461bbf974",
+      "prova_bloco": {
+        "uf": "RO",
+        "municipio": "PARECIS",
+        "titulo": "DECRETO Nº 1.226, DE 14 DE OUTUBRO DE 2026",
+        "tipo": "decreto",
+        "sha256_bloco": "804172c703b577ef5398c0700bdf5ccb9233bb3072313bc1a5e857b228b22ee3"
+      }
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "C48C16B7",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/C48C16B7.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/C48C16B7.json",
+      "sha256": "f6875ee7786de1c7e219db2a196c853e91551e4471c4833bec23509cc513f918",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "54FB42C3",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/54FB42C3.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/54FB42C3.json",
+      "sha256": "15b3ea1c378b0ae8bb1d26928b2d1158dbc5341c8e242ade9f574a2ebc8dd7fd",
+      "cobertura": "anexo; documento vinculado ao ato principal, sem contagem como nova norma"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "A9C0FC6F",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/A9C0FC6F.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/A9C0FC6F.json",
+      "sha256": "4344a56e685ad81d7c0e90866cf65ef5da8fde05fe274c677ec91d95a044a367",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "8628DD7B",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/8628DD7B.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/8628DD7B.json",
+      "sha256": "1fdbe56bd0ca4b3dfd66ce686bda71c33d2670bd1f0faee4e6a350b41dfd6ea1",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "F6AF5F06",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/F6AF5F06.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/F6AF5F06.json",
+      "sha256": "274ac23a5f0a471af9485a4d6c9693466c5cbb567ce426e1bd24c67662dfc9e1",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    },
+    {
+      "acao": "preservar_referencia",
+      "codigo": "06A6F8AC",
+      "candidato": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/06A6F8AC.json",
+      "destino": "municipais/_referencias/diarios/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed/06A6F8AC.json",
+      "sha256": "c3d1e117b4d43574fe425a1241dc0370b152f49b00e6b0c4fbad6834e01a3de5",
+      "cobertura": "retificação; não substitui a publicação integral do ato"
+    }
+  ],
+  "falhas": [],
+  "preparado_em": "2026-12-31T12:01:03.834387",
+  "revisao_independente": {
+    "arquivo": "municipais/_indice/_reconciliacao-geometria/a6722f3b9b71860635c1d3c86a138153b05d59a8330226bf6a09eceb90bf9809/geometria-colunas-v2/8d01df57e2a44a9cab7964c0dfc53447/revisao-independente.json",
+    "sha256": "61120bf1ea2aa6014e80b099d510d50608c7dcc9c693eeb5f8b5d69a0b748124"
+  },
+  "backup": "municipais/_referencias/reconciliacao-geometria/geometria-colunas-v2/12dccef2b0613a443db1aa325431961d7728f9d4d2c65037e5de9792690e7eed",
+  "aplicado_em": "2026-12-31T12:01:03.883579"
+}

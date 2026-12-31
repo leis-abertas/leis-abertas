@@ -25,5 +25,8 @@
 /federal/_provas_modelo53480_clbr_20261021_009/camara-captura.headers.txt -text -whitespace
 /federal/_fonte/auditorias/guard_bibliografico_20261028_005/guard80_para87.patch -whitespace
 
+# Manifestos e revisões citados pelo registro das reconciliações, conferidos por SHA-256.
+/municipais/_indice/_reconciliacao-geometria/** -text -whitespace
+
 # O cmd do Windows precisa de CRLF, inclusive no arquivo baixado avulso.
 *.cmd -text whitespace=cr-at-eol

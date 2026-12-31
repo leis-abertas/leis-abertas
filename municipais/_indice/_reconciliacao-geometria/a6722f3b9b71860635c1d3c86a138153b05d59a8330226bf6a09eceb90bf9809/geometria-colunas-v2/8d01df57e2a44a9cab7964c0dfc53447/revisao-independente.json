@@ -1,0 +1,352 @@
+{
+ "alertas": [
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "B8DF4BCF",
+   "sha256_bloco": "de436f611af51e05e464d9fcfc716c0102089cdd433af0cf7bbf833b7a683f9e",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "6080A6AF",
+   "sha256_bloco": "c3248a8b98f8bbd26ece8a29dd1f8246eb0c402325b86bc0f9be224ded47f360",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "3EE7400A",
+   "sha256_bloco": "57fd496491ff4f89aa0eef7b379c66f57f328b354961ae50bdae56abfb7103ab",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "1C49CFD6",
+   "sha256_bloco": "d2549ac2990e242dcc50e8722e72a9fcb829c811584c65e7392cd0925b2d699d",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "37A04E09",
+   "sha256_bloco": "a826ed996d5ba955d826c83d6f6dff92cf67ae21636d82d44a3d1f4724f193fc",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "E276BCFF",
+   "sha256_bloco": "80872b29d48ebcb73f6fa4cd387afa2167fd0654a5eb9355e38e6472a5814c3f",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "008D7934",
+   "sha256_bloco": "1402319d7a7c62012169d44111f9fcb1bae85e932bb865cc8f3576c44ad1cab1",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "76843A6E",
+   "sha256_bloco": "d63f345772ced788ef2df8fbf2436db7b178da970b7d7eadeff6d2a60a91f98d",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "5C61EE52",
+   "sha256_bloco": "168237028f23ccfef741be60e069fc3b3341f9440f02e2c024ff392f86c60d24",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "A1B069DB",
+   "sha256_bloco": "3c5e930c852dc1d468fe7a622b7b9c324d4998ace8836091ab10eb0a8aa98311",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "84DA27D1",
+   "sha256_bloco": "74b210daef7afccab6c94f6ec4237539259232a72e7610eb9c9c5952f98c921b",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "1AF964EE",
+   "sha256_bloco": "246e0334daa3397795489cb8f227743f43ed027e79a2c002a73231327e634d5f",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "221457FE",
+   "sha256_bloco": "e7f31070a37d426ee7bab1ef406df2b01ed9c912f02fdbd57d93fdc584e57e9b",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "A5DD2A4C",
+   "sha256_bloco": "b47a9bf6724d06041156c3b0d186ca4b59aeb5c50985e610ef6e22385b6dc21d",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=251&i=publicado_118856_2026-05-11_b0eb3d7494d93fcaba4a2bd1aec757ff.pdf",
+   "codigo": "5DB74B1C",
+   "sha256_bloco": "04726374249d72ff3ac32108f7567c62e3a1829ef346043af22df81fb3b17c7c",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "2370BA85",
+   "sha256_bloco": "c12b28e1ef14bd2a1db3b3aea9505bcc2463787b03ff0d4bd0a18c279b554381",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "F3BA44F1",
+   "sha256_bloco": "be3a169d1fbcf8e2795c3fdd5f701697c894a8d8f9b1756286f078420f5e80c9",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "AE45795F",
+   "sha256_bloco": "57658985dcaac4ab4874f7531e6c2c91a246bde7e2c219caeab2aebbf15c3489",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "D588805B",
+   "sha256_bloco": "67fb9097530e08b8f8154d70d97510413c882caf3fac896c7b88831cd0f6d50d",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "54089300",
+   "sha256_bloco": "0dbf7f29a27ca009fa574a54cbd67112315c0b4f1264cf9b490e1ee67471941f",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "FC07007C",
+   "sha256_bloco": "be07470b141eb74ffd99692c185dae790b83c801ead344b5a943c917c332f0d8",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "35780A58",
+   "sha256_bloco": "136e52008f0407dee39de1ef164fdacffdf3857b9141ccf5615ae0d131cf0098",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "C175F202",
+   "sha256_bloco": "accb29f3a42ed4c9b8ea0c90765734c9428472b27e3d6b470df1d98db29b9cde",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "513B88C3",
+   "sha256_bloco": "1a5a8a38736b7e6700119f897a387d4e00952dd7a6cacd467d054c16b0b7e470",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "51F4562D",
+   "sha256_bloco": "c8855178eaba553dad96e249c58898285a259fc707f2be4b73c19b9643010351",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "7E0A75FC",
+   "sha256_bloco": "70bcde3eb7d52d9d11303920481d3f28e215a08cbb57fac7dff0c9408661c653",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "1BBA4084",
+   "sha256_bloco": "ae9e05f7c42c030291070d495f41fd97e69e424d1fa07cbff95c819e805d24d7",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "9829D33C",
+   "sha256_bloco": "fa28978f1de7d2415ceb264621124a54855092da59781ea96dbbae393f9c355d",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "83BADD2D",
+   "sha256_bloco": "265675c9cd9a7eae45ea8ad9f03711c67abd93ddc060f2a00895cbddfe9b54c2",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "5C2F186B",
+   "sha256_bloco": "0b421861f7fca5c0cd5371f83095d5fc2ac2e10281920582eca07662c004a4d1",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "DA59F268",
+   "sha256_bloco": "ae6b4385b1951d8f1161fb0b46160dddd52a7bf8e0db5b22e7110ad66b8b261e",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "B44083F7",
+   "sha256_bloco": "2e3db060d174b709c5019da4427e06a7d9cfcf129c7f7100a10efded5703fd8c",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "5F012F65",
+   "sha256_bloco": "be42c2edde038c80aaa71f063adb0fc90fe462ed23f61b0370be2548f92032af",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "40A37544",
+   "sha256_bloco": "71dc8f5d2edf10cd817d115eda58fc787f63bf5d9075f0320303066a3d8a6ac6",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "9A18DD8B",
+   "sha256_bloco": "07a7d69222aafcaa806a57a4772e364e5b9f55d3721dd4947b4f053b7e52327a",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "D3A62CC4",
+   "sha256_bloco": "8f7e3b51b79b6bad0084f039743e4bd2dadfcaf292ddc896773a418b164b1e4d",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "55BAB6A1",
+   "sha256_bloco": "e95d3f4ab559c6c36d8519f625a2cf3f6d84f31d92294f47da83a259a2cca84b",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "E56E87C7",
+   "sha256_bloco": "3ce7f86a88fb43471e5f98d81d9117d90da4257d6f172f989d2bbd1f4ef05a26",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "D9F222DB",
+   "sha256_bloco": "6ab04e6f3f5aec2a3e79c41e67d1cacaaae9b38d208c7cb995354a3fed0443b1",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "AAF6AF8A",
+   "sha256_bloco": "f060ecdbcaf584617b7b56449a73ca59bb502449567fe5d117e708ffceeb15bb",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "0AB2959D",
+   "sha256_bloco": "3ed66b6ceb19b14910a7130a97073a32147f99662f25f60fb6f50aa56348fb1a",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "EE22D2BA",
+   "sha256_bloco": "13d897c95699147826a975c40b1b17b293a2fd94e70fb1323464e4af357e47df",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "2849026C",
+   "sha256_bloco": "1be536dba736e2d705f63b2a6e6e84796d5041ea4c0f7d0a356b7261908980e1",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "F1455396",
+   "sha256_bloco": "1437da15713883c05c02f7b5db3678d3a6b7f26e0c4699438b2892b15dfdb9b1",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "44478D59",
+   "sha256_bloco": "6f96ecc1b76e406edc13149070a33a8176b92c9857819ee9eb34fc292181753f",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "6EF3561A",
+   "sha256_bloco": "90abc5625f5e02aea42dd11a93abbdbd2c0afd9c85be096648900119b28e90b2",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116172_2026-10-14_dba3624201051063de23d63a79d638b5.pdf",
+   "codigo": "0580CD40",
+   "sha256_bloco": "65d0424f7eaf52b5e86f468739b207648272c5307a9b9645737375956ea72ecd",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "7DF31727",
+   "sha256_bloco": "cf11c16dd9fdd4bd1e1b300e2227be29f77f638dabfaeba8b0420f215a10cc4a",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "55988059",
+   "sha256_bloco": "bad295810b1d7ec585a3dc9374776c89bcfeb6164cb07684d8cdc9075c168878",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "E579F772",
+   "sha256_bloco": "978f613a8d1d122a748f81aa2a6643bcffcdadf07515cae5255bd2c9c84aab30",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "0737C7E7",
+   "sha256_bloco": "24df2501353c4f9e68f56b4af7532e9c009836090e9913f5957f2beee301b86c",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "1CF84DAC",
+   "sha256_bloco": "5585a15673d89c5871f1e52cbbe01596c4dfd08a591b869e9d22548739cf83ce",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "3C00549F",
+   "sha256_bloco": "efde05ecfb36af41648754a3b009220bc00c6ea7dd04e49b3d4405f910f9887a",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "3F422030",
+   "sha256_bloco": "32a80d5e0747ff6ebc6a96a55427033759b137205322f5f54d57112a698febeb",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "B74B5A5F",
+   "sha256_bloco": "8086aac5d731266f68cb6c341a293fede9f22f3a1ef8141106a686d38c5cf560",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "82D06A3A",
+   "sha256_bloco": "9a35759b78e672648a0304d29aecac56d9f827a5391004863983bf366371bc7b",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "552BCA47",
+   "sha256_bloco": "17239931aa79ab4531b6465cdd0367fcd6841ab9e9b7f53155cd55426deac6ac",
+   "confirmar_alerta_cabecalho": true
+  },
+  {
+   "fonte": "https://www-storage.voxtecnologia.com.br/?m=sigpub.publicacao&f=269&i=publicado_116173_2026-10-15_ab95e44d9ccae698bb52c37c3f3181ee.pdf",
+   "codigo": "F6946BEE",
+   "sha256_bloco": "2b300b8e94f963d11791869cded1c80e57adf3b30d7c95976ee53626c54aae65",
+   "confirmar_alerta_cabecalho": true
+  }
+ ]
+}

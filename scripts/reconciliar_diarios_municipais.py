@@ -1,9 +1,10 @@
-"""Prepara/reconcilia uma edição pelo PDF geométrico; não consulta rede nem Git.
+"""Prepara/reconcilia uma edição pelo PDF geométrico; não consulta Git.
 
 Por padrão grava somente candidatos e manifesto. --aplicar preserva cada versão anterior
 por hash antes de substituir/remover documentos da mesma fonte/edição. Norma publicada que
 mudaria de caminho ou de conteúdo, além das impressões e do baixado_em, só é substituída com
 --confirmar-substituicao CODIGO; enquanto faltar uma confirmação, nada da edição é gravado.
+A única rede é a de --aplicar: a cópia do PDF no Internet Archive, se nenhuma norma a cita.
 Ato com "cabeçalho normativo não reconhecido" só é liberado por --revisao (veja scripts/README.md).
 """
 import argparse
@@ -39,6 +40,25 @@ def salvar(p,d):
     t=p.with_name(p.name+".tmp")
     t.write_text(json.dumps(d,ensure_ascii=False,indent=2))
     t.replace(p)
+
+
+def sem_caminhos_locais(valor, raiz, manifesto):
+    """Os dados do manifesto sem o caminho da máquina: relativo à raiz ou, fora dela, à pasta do manifesto."""
+    if isinstance(valor, dict):
+        return {k: sem_caminhos_locais(v, raiz, manifesto) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [sem_caminhos_locais(v, raiz, manifesto) for v in valor]
+    if not isinstance(valor, str) or not Path(valor.split("\n", 1)[0]).is_absolute():
+        return valor
+    for base in (raiz, raiz.resolve(), manifesto.parent, manifesto.parent.resolve()):
+        if Path(valor).is_relative_to(base):
+            return str(Path(valor).relative_to(base))
+    # shortcut: de um arquivo fora das duas pastas fica só o nome; o completar_copias não o acha
+    return Path(valor).name
+
+
+def salvar_manifesto(manifesto, dados, raiz):
+    salvar(manifesto, sem_caminhos_locais(dados, raiz, manifesto))
 
 
 def arquivos_da_fonte(raiz,fonte):
@@ -81,7 +101,7 @@ def registrar_ledger(raiz,dados,manifesto):
             raise RuntimeError("snapshot diverge antes do ledger: "+str(snapshot))
         snapshots.append({"arquivo_anterior":anterior["arquivo"],"snapshot":relativo(snapshot),"sha256":anterior["sha256"]})
     registro={k:dados.get(k) for k in ("fonte","data_circulacao","sha256_pdf","extrator","sha256_classificador")}
-    registro.update({"pdf":relativo(dados["pdf"]),"cache_metadados":relativo(dados["cache_metadados"]),
+    registro.update({"copia_pdf":dados.get("copia_pdf"),"cache_metadados":relativo(dados["cache_metadados"]),
                      "manifesto":relativo(manifesto),"sha256_manifesto":digest(manifesto),
                      "destinos":destinos,"snapshots":snapshots,
                      "referencias_parciais":[{k:r.get(k) for k in ("codigo","cobertura","sha256","vinculos_mesma_edicao")} for r in dados.get("referencias_parciais",[])],
@@ -150,6 +170,18 @@ def recusa_de_liberacao(codigo,pendentes,publicados):
     return ""
 
 
+def uf_da_edicao(atos):
+    """A do primeiro ato gravável, como na coleta; sem nenhum, a de qualquer ato."""
+    return (next((a.uf for a in atos if a.norma), None) or next((a.uf for a in atos if a.cobertura), None)
+            or next((a.uf for a in atos if a.uf), None))
+
+
+def copia_da_edicao(pdf, anteriores, atos, data):
+    """URL do PDF no Internet Archive."""
+    return copia_original.url_da_copia(Path(pdf).read_bytes(), [p.read_text() for p in anteriores],
+                                       uf_da_edicao(atos), data.year, Path(pdf).name)
+
+
 def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=(),revisao=None,citacoes_confirmadas=(),
              substituicoes_confirmadas=()):
     data=dt.date.fromisoformat(data)
@@ -164,7 +196,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
     municipal.MUNICIPIOS.clear()
     municipal.municipios_ibge()
     texto=municipal.texto_do_pdf(str(pdf))
-    # a reconciliação não usa a rede: a cópia da edição vem dos documentos que ela substitui
+    # os cabeçalhos herdam a cópia da edição dos documentos substituídos, sem rede
     municipal.EXTRACAO_ATUAL["copia"]=copia_original.preservar([p.read_text() for p in anteriores],Path(pdf).read_bytes())
     municipal.RAIZ=str(trabalho/"municipais")
     blocos={};falhas=[];referencias=[]
@@ -305,8 +337,11 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
         revisao_destino=trabalho/"revisao-independente.json"
         shutil.copyfile(revisao,revisao_destino)
         dados["revisao_independente"]={"arquivo":str(revisao_destino),"sha256":digest(revisao_destino)}
-    salvar(manifesto,dados)
+    salvar_manifesto(manifesto,dados,raiz)
     if aplicar and not falhas:
+        # antes de mexer nas normas: uma interrupção no envio não deixa a edição alterada e sem registro
+        dados["uf"]=uf_da_edicao(atos)  # o completar_copias_do_registro.py a lê do manifesto
+        dados["copia_pdf"]=copia_da_edicao(pdf,anteriores,atos,data)
         backup=raiz/"municipais/_referencias/reconciliacao-geometria"/VERSAO/dados["sha256_pdf"]
         for registro in antigos:
             origem=raiz/registro["arquivo"]
@@ -318,7 +353,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
                 shutil.copy2(origem,destino)
         dados["estado"]="aplicando"
         dados["backup"]=str(backup)
-        salvar(manifesto,dados)
+        salvar_manifesto(manifesto,dados,raiz)
         for acao in acoes:
             if acao["acao"] in ("gravar","preservar_referencia"):
                 origem=Path(acao["candidato"]);destino=raiz/acao["destino"]
@@ -333,7 +368,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
                 (raiz/acao["arquivo"]).unlink()
         dados["estado"]="aplicado"
         dados["aplicado_em"]=dt.datetime.now().isoformat()
-        salvar(manifesto,dados)
+        salvar_manifesto(manifesto,dados,raiz)
         registrar_ledger(raiz,dados,manifesto)
         registro_edicoes.registrar(raiz/"municipais",registro_edicoes.linha_da_edicao(
             fonte,data,registro_edicoes.JA_ATUAL,atos,aceites_citacoes))
@@ -368,6 +403,8 @@ def main():
     ap.add_argument("--confirmar-substituicao",action="append",default=[],metavar="CODIGO",
                     help="código cuja norma publicada pode ser substituída pela gerada; repetível")
     a=ap.parse_args()
+    if a.aplicar:
+        copia_original.ativar()
     d,p=preparar(a.pdf,a.fonte,a.data,a.raiz,a.saida,a.aplicar,a.confirmar_nao_normativo,a.revisao,a.confirmar_citacao,
                  a.confirmar_substituicao)
     relatar_substituicoes(d["substituicoes"])

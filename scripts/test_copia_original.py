@@ -241,7 +241,7 @@ class Partes(Base):
 class OutraConta(Base):
     def test_pula_o_item_alheio_sem_contar_como_falha(self):
         cliente = Cliente()
-        cliente.listar = lambda item: {("outro", "1", "x")} if "rj" in item else set()
+        cliente.listar = lambda item: {("outro", "1", "x")} if item == "leis-abertas-rj-leis-1990" else set()
         cliente.dono = lambda item: "outra@x"
         arquivador = self.ligar(cliente)
         arquivador.falhas = str(self.pasta / "_falhas.jsonl")

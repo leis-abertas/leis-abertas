@@ -167,6 +167,11 @@
    "erro": "ano da norma não determinado na epígrafe; exige revisão da assinatura"
   },
   {
+   "codigo": "A010",
+   "erro": "cabeçalho normativo não reconhecido; revisão obrigatória",
+   "cabecalho": "LEI Nº 8 que trata de assunto citado no meio do texto,"
+  },
+  {
    "codigo": "A012",
    "erro": "norma sem cabeçalho municipal confirmado"
   },

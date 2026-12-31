@@ -161,8 +161,8 @@ def epigrafe(bloco):
 
 
 def cabecalho_normativo_pendente(bloco):
-    possivel = re.search(r"^\s*(?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d)", bloco, re.M|re.I)
-    return bloco[possivel.start():].splitlines()[0] if possivel else ""
+    possivel = re.search(r"^\s*((?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d))", bloco, re.M|re.I)
+    return bloco[possivel.start(1):].splitlines()[0] if possivel else ""
 
 
 def cobertura_bloco(bloco):

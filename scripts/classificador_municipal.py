@@ -1,7 +1,7 @@
 """Tudo o que decide o resultado da classificação de uma edição de diário municipal.
 
-Só usa a biblioteca padrão e o `vocabulario`, sem rede nem escrita: o `CLASSIFICADOR_SHA` é o
-SHA-256 desses dois arquivos, e uma mudança neles faz as normas já gravadas pedirem reconciliação.
+Só usa a biblioteca padrão e os módulos de `ARQUIVOS`, sem rede nem escrita: o `CLASSIFICADOR_SHA` é o
+SHA-256 desses arquivos, e uma mudança neles faz as normas já gravadas pedirem reconciliação.
 O que não decide o resultado (rede, calendário, caminho, cabeçalho) fica em `baixar_municipal`.
 """
 import datetime as dt
@@ -11,10 +11,12 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import NamedTuple
 
+import data_do_corpo
+import data_extenso
 import vocabulario
-from vocabulario import CANONICO, normalizar_chave
+from vocabulario import CANONICO, MESES, normalizar_chave
 
-ARQUIVOS = (Path(__file__), Path(vocabulario.__file__))
+ARQUIVOS = (Path(__file__), *(Path(m.__file__) for m in (vocabulario, data_extenso, data_do_corpo)))
 CLASSIFICADOR_SHA = hashlib.sha256(b"".join(arquivo.read_bytes() for arquivo in ARQUIVOS)).hexdigest()
 
 PENDENTE = "cabeçalho normativo não reconhecido; revisão obrigatória"
@@ -57,8 +59,7 @@ SUFIXO_UF = re.compile(r"\s*[-/]\s*[A-Z]{2}\s*$")
 NUMERO = re.compile(r"\bN[.ºo°\s]{0,4}(\d[\d.]*)", re.I)
 DATA_EXTENSO = re.compile(r"(\d{1,2})\s+DE\s+([A-ZÀ-Ÿa-zà-ÿ]+)\s+DE\s+(\d{4})", re.I)
 DATA_BARRA = re.compile(r"\b(\d{1,4})\s*/\s*(\d{4})\b")
-MESES = {m: i + 1 for i, m in enumerate(
-    "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split())}
+
 # "DECRETO N 210-2026": o ano grudado no número, no fim da epígrafe
 ANO_NO_SUFIXO = re.compile(r"\bN[.ºo°\s]{0,4}\d[\d.]*-((?:19|20)\d{2})\.?$", re.I)
 SO_A_DATA = re.compile(r"\d{1,2}\s+DE\s+[A-ZÀ-Ÿa-zà-ÿ]+\s+DE\s+\d{4}[.,]?", re.I)
@@ -461,6 +462,41 @@ def data_ilegivel_pela_assinatura(epigrafe_datada, corpo, data_edicao):
     return ("", DATA_DIVERGE) if posterior else (data, "")
 
 
+# a data do título continua na linha de baixo: "DE 15 DE", "DE 29 DE DEZEMBRO", "PORTO VELHO, 06"
+DATA_PELA_METADE = re.compile(r"(?:\bDE|\b\d{1,2}\s+DE\s+[A-ZÇ]+|,\s*\d{1,2})$", re.I)
+
+
+DIA_NA_EPIGRAFE = re.compile(rf"\b\d{{1,2}}/\d{{1,2}}/\d{{4}}|{DATA_EXTENSO.pattern}", re.I)
+# mais de uma no título quer dizer que ele cita outra norma, e a data pode ser a dela
+NOME_DE_NORMA = re.compile(r"\b(?:LEI|DECRETO|RESOLU[ÇC][ÃA]O|PORTARIA|EMENDA)\b", re.I)
+
+
+def data_da_epigrafe_quebrada(titulo, corpo):
+    """A data que começa no título e termina na linha seguinte; a citada depois na ementa não conta."""
+    linhas = [linha.strip() for linha in corpo.split("\n") if linha.strip()]
+    cita_outra = len(NOME_DE_NORMA.findall(titulo)) > 1
+    if len(linhas) < 2 or cita_outra or not DATA_PELA_METADE.search(titulo):
+        return ""
+    junto = f"{titulo} {linhas[1]}"
+    achado = DATA_EXTENSO.search(junto)
+    if not achado or achado.start() >= len(titulo):
+        return ""
+    return data_da_epigrafe(achado.group(0), 0)
+
+
+def data_sem_epigrafe(titulo, corpo, data_edicao, ano):
+    """Só completa: uma data que não existe, de outro ano ou posterior à publicação não vale."""
+    data = data_da_epigrafe_quebrada(titulo, corpo)
+    # a epígrafe que traz o dia, mesmo ilegível, não é contrariada pelo corpo
+    if not data and not DIA_NA_EPIGRAFE.search(titulo):
+        data = data_do_corpo.data_do_corpo(corpo)
+    try:
+        lida = dt.date.fromisoformat(data)
+    except ValueError:
+        return ""
+    return data if str(lida.year) == ano and lida <= data_edicao else ""
+
+
 class Datacao(NamedTuple):
     data: str
     data_na_fonte: str
@@ -481,7 +517,10 @@ def datar(titulo, corpo, data_edicao):
         ano = sufixo.group(1)
         if anos_do_texto(titulo, corpo, data or data_na_fonte) - {ano}:
             erro = DATA_DIVERGE
-    return Datacao(data, data_na_fonte, observacao, ano, erro or ("" if ano else SEM_ANO))
+    erro = erro or ("" if ano else SEM_ANO)
+    if not erro and not data and not data_na_fonte:
+        data = data_sem_epigrafe(titulo, corpo, data_edicao, ano)
+    return Datacao(data, data_na_fonte, observacao, ano, erro)
 
 
 def decidir(uf, municipio, bloco, codigo, municipios, data_edicao):

@@ -30,7 +30,7 @@ class ModulosDoClassificador(unittest.TestCase):
     def test_o_sha_cobre_exatamente_esses_arquivos(self):
         conteudo = b"".join(arquivo.read_bytes() for arquivo in classificador.ARQUIVOS)
 
-        self.assertEqual({"classificador_municipal", "vocabulario"}, NOMES)
+        self.assertEqual({"classificador_municipal", "vocabulario", "data_extenso", "data_do_corpo"}, NOMES)
         self.assertEqual(hashlib.sha256(conteudo).hexdigest(), classificador.CLASSIFICADOR_SHA)
 
     def test_classificar_nao_usa_rede_nem_grava(self):

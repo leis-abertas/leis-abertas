@@ -79,3 +79,7 @@ _ACENTOS = str.maketrans("áàâãäéèêëíìîïóòôõöúùûüçÁÀÂÃ
 def normalizar_chave(s):
     """Minúsculas, sem acento e com um espaço entre palavras — a forma das chaves de CANONICO."""
     return re.sub(r"[^a-z0-9]+", " ", (s or "").translate(_ACENTOS).lower()).strip()
+
+# chaves na forma de normalizar_chave
+MESES = {m: i + 1 for i, m in enumerate(
+    "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split())}

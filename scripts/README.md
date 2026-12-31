@@ -18,6 +18,8 @@ da raiz do repositório.
 | [`dividir_pastas.py`](dividir_pastas.py) | Move para essas pastas o que estiver fora do lugar |
 | [`classificador_municipal.py`](classificador_municipal.py) | Decide o que cada ato de um diário municipal é; seu SHA-256 vai no cabeçalho das normas |
 | [`vocabulario.py`](vocabulario.py) | Os tipos de norma canônicos, usados pelos coletores e pelo classificador |
+| [`data_do_corpo.py`](data_do_corpo.py) | Lê a data no corpo do ato quando a epígrafe não a traz; entra no SHA-256 do classificador |
+| [`data_extenso.py`](data_extenso.py) | Lê datas escritas por extenso; entra no SHA-256 do classificador |
 | [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
 | [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO` |
 | [`comparar_normas_municipais.py`](comparar_normas_municipais.py) | Compara a norma publicada com a gerada de novo; usado pelos dois acima |

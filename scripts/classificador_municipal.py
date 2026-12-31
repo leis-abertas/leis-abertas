@@ -250,7 +250,7 @@ def epigrafe(bloco):
     for indice, bruta in enumerate(linhas):
         linha = linha_epigrafe(linhas, indice)
         if (6 <= len(linha) <= 200 and (e_epigrafe(linha) or epigrafe_contextual(linhas, indice))
-                and not citacao_em_ementa_de_portaria(linhas, indice)):
+                and not citacao_quebrada(linhas, indice)):
             for padrao, chave in TIPOS:
                 if padrao.match(linha):
                     numero = NUMERO.search(linha)
@@ -276,7 +276,42 @@ PEDEM_COMPLEMENTO = frozenset("a o as os à ao às aos de da do das dos em na no
 # A vírgula só vale depois de número ("nº 1058/2004,"): nome e cargo também terminam em vírgula.
 NUMERO_COM_VIRGULA = re.compile(r"\d,\s*$")
 # "eu sanciono a" é seguida pelo título da própria norma, e não por uma citação.
-ANUNCIA_A_NORMA = re.compile(r"\b(?:sanciono|promulgo)\s+a\s*$", re.I)
+ANUNCIA_A_NORMA = re.compile(r"\b(?:sanciono|sanciona|promulgo|promulga|aprovou|decreto|decreta|baixo|baixa)\s+[ao]\s*$", re.I)
+# Em caixa alta só estas: "DE" e "E" terminam cabeçalho, e "A" e "O" rotulam quadra e anexo.
+PEDEM_COMPLEMENTO_EM_CAIXA_ALTA = frozenset("DA DO DAS DOS NA NO NAS NOS AO AOS À ÀS PELA PELO PELAS PELOS "
+                                            "CONFORME".split())
+# "A" sozinha rotula quadra, mas "COM A" e "CONFORME A" pedem complemento.
+PREPOSICAO_E_ARTIGO = re.compile(r"\b(?:COM|CONFORME)\s+A$")
+# Quem decreta ou sanciona é norma: se a epígrafe falta, a citação descartada não pode sumir sem registro.
+# "D E C R E T A" sai espaçado em muitos diários; "sanciona" e "promulga" também aparecem em prosa de contrato.
+VERBOS_DE_NORMA = r"\b(?:d\s*e\s*c\s*r\s*e\s*t\s*a|sanciono|promulgo|(?:sanciona|promulga)\s+[ao]\s+seguinte)\b"
+TEXTO_DE_NORMA = re.compile(VERBOS_DE_NORMA + r"|\bDECRETO\s*:", re.I)
+# o artigo e o "resolve" só abrem uma norma na posição de abertura, e não no meio de uma frase
+ABRE_A_NORMA = re.compile(VERBOS_DE_NORMA + r"|\bresolve\s*(?::|$)|^\s*Art(?:igo|\.)?\s*1(?!\.?\d)", re.I | re.M)
+
+
+def citacao_quebrada(linhas, indice):
+    """A linha continua a frase da linha de cima, e não abre uma norma."""
+    return continua_a_frase(linhas, indice) or citacao_em_ementa_de_portaria(linhas, indice)
+
+
+def continua_a_frase(linhas, indice):
+    """Só a linha imediatamente anterior conta: uma linha em branco encerra a frase."""
+    # shortcut: sem TEXTO_DE_NORMA a citação descartada não deixa registro, inclusive a resolução que só diz
+    # "RESOLVE", verbo que portarias também usam; ampliar se outra norma sumir assim.
+    anterior = linhas[indice - 1].strip() if indice else ""
+    if not anterior or ANUNCIA_A_NORMA.search(anterior):
+        return False
+    if (anterior.split()[-1] in PEDEM_COMPLEMENTO | PEDEM_COMPLEMENTO_EM_CAIXA_ALTA
+            or PREPOSICAO_E_ARTIGO.search(anterior)):
+        return True
+    return anterior.endswith(("–", "-")) and travessao_liga_a_citacao(linhas, indice)
+
+
+def travessao_liga_a_citacao(linhas, indice):
+    """Uma ementa também termina em travessão: a data ou a abertura de norma desmentem a citação."""
+    return (not DATA_EXTENSO.search(linha_epigrafe(linhas, indice))
+            and not ABRE_A_NORMA.search("\n".join(linhas[indice + 1:])))
 
 
 def termina_no_meio_da_frase(linha):
@@ -289,12 +324,21 @@ def termina_no_meio_da_frase(linha):
 def cabecalho_normativo_pendente(bloco):
     """A primeira linha que começa como um título de norma e não é citação quebrada na linha."""
     possiveis = re.finditer(r"^\s*((?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d))", bloco, re.M|re.I)
+    linhas = bloco.split("\n")
+    e_texto_de_norma = bool(TEXTO_DE_NORMA.search(bloco))
     for possivel in possiveis:
-        antes = bloco[:possivel.start(1)].split("\n")
-        if ((len(antes) < 2 or not termina_no_meio_da_frase(antes[-2]))
-                and not citacao_em_ementa_de_portaria(antes, len(antes) - 1)):
+        if cabecalho_fica_pendente(linhas, bloco.count("\n", 0, possivel.start(1)), e_texto_de_norma):
             return bloco[possivel.start(1):].splitlines()[0]
     return ""
+
+
+def cabecalho_fica_pendente(linhas, indice, e_texto_de_norma):
+    """Aqui a vírgula depois de número também abre a frase, o que não basta para descartar uma epígrafe."""
+    frase_aberta = indice > 0 and termina_no_meio_da_frase(linhas[indice - 1])
+    if e_texto_de_norma:
+        # na norma, só a linha que continua a frase e não tem forma de epígrafe é descartada
+        return not frase_aberta or e_epigrafe(linha_epigrafe(linhas, indice))
+    return not frase_aberta and not citacao_quebrada(linhas, indice)
 
 
 def cobertura_bloco(bloco):

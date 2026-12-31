@@ -1,17 +1,16 @@
 """Sistema de legislação usado pela ALES (ES) e pela ALESE (SE) — mesmas páginas ASP.NET.
 
-Índice: consulta-legislacao.aspx?tipo=T&ano=A com 100 itens por página (postback) e exportação CSV de cada página;
+Índice: listagem HTML de consulta-legislacao.aspx?tipo=T&ano=A, com 100 itens por página (postback);
         cada ano é guardado em _indice/anos/ para retomar sem refazer.
 Texto: link /Arquivo/Documents/legislacao/html/... da página norma.aspx?id=N; se não houver, tenta o padrão
        {PREFIXO}{numero}{ano}.html.
 
 Uso: python3 -I scripts/estados/spl_agape.py ES|SE [N]
 """
-import csv
+import glob
 import html as htmllib
 import datetime as dt
 import http.cookiejar
-import io
 import json
 import os
 import re
@@ -21,10 +20,12 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 from datas import TIPO_EPIGRAFE, data_do_texto
+from spl_listagem import ler_listagem, total_de_normas  # noqa: E402
 
 CONFIG = {
     "ES": {
@@ -78,16 +79,20 @@ def listar(tipo, ano):
     url = f"{B}/consulta-legislacao.aspx?tipo={tipo}&ano={ano}"
     html = abrir(op, url).decode("utf-8", "replace")
     html = abrir(op, url, {**ocultos(html), "__EVENTTARGET": DDL, "__EVENTARGUMENT": "", DDL: "100"}).decode("utf-8", "replace")
-    linhas = []
+    total = total_de_normas(html)
+    itens = {}
     for _ in range(200):
-        lote = list(csv.DictReader(io.StringIO(
-            abrir(op, url, {**ocultos(html), DDL: "100", "ctl00$ContentPlaceHolder1$btn_export_csv": "CSV"}).decode("cp1252", "replace"))))
-        linhas += lote
-        if len(lote) < 100 or "lbNext" not in html:
-            return linhas
+        lote = ler_listagem(html)
+        novos = {it["cod"]: it for it in lote if it["cod"] not in itens}
+        itens.update(novos)
+        # o botão de próxima página existe mesmo na última, que então se repete
+        if len(lote) < 100 or not novos:
+            break
         html = abrir(op, url, {**ocultos(html), DDL: "100", "__EVENTTARGET": "ctl00$ContentPlaceHolder1$lbNext",
                                 "__EVENTARGUMENT": ""}).decode("utf-8", "replace")
-    return linhas
+    if len(itens) != total:
+        raise ValueError(f"listagem incompleta: {len(itens)} de {total} normas")
+    return list(itens.values())
 
 
 def indice():
@@ -99,7 +104,7 @@ def indice():
     for tipo in CFG["tipos"]:
         anos = sorted(set(re.findall(rf"consulta-legislacao\.aspx\?tipo={tipo}&(?:amp;)?ano=(\d{{4}})", pagina)), reverse=True)
         for ano in anos:
-            cache = os.path.join(pasta, "anos", f"{tipo}-{ano}.json")
+            cache = os.path.join(pasta, "anos", f"{tipo}-{ano}-listagem.json")
             if os.path.exists(cache):
                 linhas = json.load(open(cache, encoding="utf-8"))
             else:
@@ -119,9 +124,7 @@ def indice():
                     continue
                 json.dump(linhas, open(cache, "w", encoding="utf-8"), ensure_ascii=False)
             for ln in linhas:
-                cod = (ln.get("cod") or "").strip()
-                if cod:
-                    itens[cod] = {"tipo": tipo, **{k.strip(): (v or "").strip() for k, v in ln.items() if k and isinstance(v, str)}}
+                itens[ln["cod"]] = {"tipo": tipo, **ln}
         print(f"[{UF}] índice tipo {tipo}: {sum(1 for i in itens.values() if i['tipo'] == tipo)} ({len(anos)} anos)", flush=True)
     return list(itens.values())
 
@@ -144,13 +147,18 @@ def localizar_texto(it, numero, ano, prefixos):
     return None, None, None
 
 
+def ja_gravada(md, cod):
+    """Pelo id, e não pelo nome todo: o número no nome pode ter ou não zero à esquerda."""
+    return bool(glob.glob(os.path.join(glob.escape(os.path.dirname(md)), f"*-id{cod}.md")))
+
+
 def processar(it):
     pasta, nome, prefixos = CFG["tipos"][it["tipo"]]
     numero = re.sub(r"\D", "", it.get("Numero") or "")
     ano = it.get("Ano") or "sem-ano"
     slug = f"{prefixos[0].lower()}-{numero or 'sn'}-{ano}-id{it['cod']}"
     md, fonte = caminhos(UF, pasta, ano, slug)
-    if os.path.exists(md):
+    if ja_gravada(md, it["cod"]):
         return "pulado", None
     url, bruto, ctype = localizar_texto(it, numero, ano, prefixos)
     if not bruto:
@@ -158,7 +166,7 @@ def processar(it):
     corpo = html_para_md(decodificar(bruto, ctype))
     if len(re.sub(r"\W", "", corpo)) < 40:
         return "sem_texto", {"cod": it["cod"], "url": url, "motivo": "texto vazio"}
-    situacao = next((v for k, v in it.items() if k.startswith("Situa")), "")
+    situacao = it["Situação"]
     d = re.match(r"(\d{2})/(\d{2})/(\d{4})", it.get("Data") or "")
     data_indice = f"{d[3]}-{d[2]}-{d[1]}" if d else ""
     epigrafes = [re.sub(r"[*\\#]", "", ln).strip() for ln in corpo.splitlines() if ln.strip()][:6]

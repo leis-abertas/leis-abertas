@@ -100,18 +100,32 @@ LINHAS_DO_INICIO = 4
 LINHAS_ENTRE_ESTADO_E_ENTIDADE = 2
 
 
+def e_linha_de_estado(linha):
+    """O nome tem de ser de um estado: "ESTADO DE CALAMIDADE PÚBLICA" não abre seção."""
+    estado = ESTADO.match(linha)
+    return bool(estado) and normalizar_chave(estado.group(1)) in UFS
+
+
+def sem_expediente(linhas):
+    """O primeiro ato da edição traz antes a capa e a diretoria do diário."""
+    for i, linha in enumerate(linhas):
+        if e_linha_de_estado(linha):
+            return linhas[i:]
+    return linhas
+
+
 def cabecalhos_de_secao(linhas):
     """Só os pares de estado e entidade: uma entidade sozinha numa linha do corpo não conta."""
     trecho = []
     for i, linha in enumerate(linhas):
-        estados = [a for a in linhas[max(0, i - LINHAS_ENTRE_ESTADO_E_ENTIDADE):i] if ESTADO.match(a)]
+        estados = [a for a in linhas[max(0, i - LINHAS_ENTRE_ESTADO_E_ENTIDADE):i] if e_linha_de_estado(a)]
         if estados and ENTIDADE.match(linha):
             trecho += estados + linhas[i:i + 2]
     return "\n".join(trecho)
 
 
 def cabecalho_no_inicio(linhas):
-    if linhas and (ESTADO.match(linhas[0]) or ENTIDADE.match(linhas[0])):
+    if linhas and (e_linha_de_estado(linhas[0]) or ENTIDADE.match(linhas[0])):
         return cabecalhos_de_secao(linhas[:LINHAS_DO_INICIO])
     return ""
 
@@ -146,7 +160,8 @@ def atos(texto, municipios):
         # Uma citação dentro da própria norma não pode mudar o município da seção.
         titulo, _, inicio = epigrafe(bloco)
         linhas = [linha.strip() for linha in bloco.split("\n") if linha.strip()]
-        cabecalho = bloco[:inicio] if titulo else cabecalho_no_inicio(linhas)
+        primeiro_ato = m.start() == len(bloco)
+        cabecalho = bloco[:inicio] if titulo else cabecalho_no_inicio(sem_expediente(linhas) if primeiro_ato else linhas)
         uf = uf_do_cabecalho(uf, cabecalho)
         for municipio in municipios_do_cabecalho(uf, cabecalho, municipios):
             em_duvida = False

@@ -37,6 +37,36 @@ class MunicipioDaSecao(unittest.TestCase):
         meio = "PORTARIA Nº 1\nESTADO DO PARANÁ\nMUNICÍPIO DE LUGAR NENHUM\n"
         self.assertIsNone(municipio_da_norma_seguinte(meio))
 
+    def test_expediente_antes_do_cabecalho_no_primeiro_ato(self):
+        expediente = "•\nDiário Oficial\nDiretoria 2026\nPresidente: Fulano\nTesoureiro: Sicrano\n"
+        texto = (f"{expediente}{CURITIBA}PORTARIA Nº 1\nCódigo Identificador:D0\n"
+                 f"{LEI.format(3)}Código Identificador:D1\n")
+        atos = list(classificar(texto, MUNICIPIOS, dt.date(2025, 6, 1)))
+
+        self.assertEqual("CURITIBA", atos[1].norma.municipio)
+
+    def test_estado_de_que_nao_e_estado_nao_conta(self):
+        meio = "PORTARIA Nº 1\nESTADO DE CALAMIDADE PÚBLICA NO\nMUNICÍPIO DE CURITIBA\n"
+        self.assertEqual("LAPA", municipio_da_norma_seguinte(meio))
+
+    def test_uma_linha_entre_o_estado_e_a_entidade(self):
+        meio = "ESTADO DO PARANÁ\nPODER EXECUTIVO\nMUNICÍPIO DE CURITIBA\nPORTARIA Nº 1\n"
+        self.assertEqual("CURITIBA", municipio_da_norma_seguinte(meio))
+
+    def test_entidade_longe_do_estado_ou_do_inicio_nao_abre_secao(self):
+        longe_do_estado = "ESTADO DO PARANÁ\nA\nB\nMUNICÍPIO DE CURITIBA\n"
+        self.assertEqual("LAPA", municipio_da_norma_seguinte(longe_do_estado))
+        longe_do_inicio = "PORTARIA Nº 1\nA\nB\nC\n" + CURITIBA
+        self.assertIsNone(municipio_da_norma_seguinte(longe_do_inicio))
+
+    def test_nome_do_municipio_em_duas_linhas(self):
+        meio = "ESTADO DO PARANÁ\nPREFEITURA MUNICIPAL DE SÃO JOSÉ DOS\nPINHAIS\nPORTARIA Nº 1\n"
+        municipios = {"PR": {**MUNICIPIOS["PR"], "sao jose dos pinhais": "SÃO JOSÉ DOS PINHAIS"}}
+        texto = f"{meio}Código Identificador:D0\n{LEI.format(3)}Código Identificador:D1\n"
+
+        self.assertEqual("SÃO JOSÉ DOS PINHAIS",
+                         list(classificar(texto, municipios, dt.date(2025, 6, 1)))[1].norma.municipio)
+
     def test_o_mesmo_municipio_no_meio_do_ato_nao_gera_duvida(self):
         self.assertEqual("LAPA", municipio_da_norma_seguinte("PORTARIA Nº 1\n" + LAPA))
 

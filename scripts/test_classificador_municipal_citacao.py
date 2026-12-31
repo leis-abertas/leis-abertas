@@ -87,6 +87,25 @@ class CitacaoTest(unittest.TestCase):
                    "LEI Nº 14.133, DE 1º DE ABRIL DE 2021, PARA DISPOR\nD E C R E T A:\nArt. 1º Texto.")[0]
         self.assertEqual((None, PENDENTE), (ato.norma, ato.erro))
 
+    def test_lei_descartada_como_citacao_fica_pendente(self):
+        for antes in ("GABINETE DO", "Secretaria Municipal de"):
+            with self.subTest(antes=antes):
+                ato = atos(f"{antes}\n{LEI}")[0]
+                self.assertEqual((None, PENDENTE), (ato.norma, ato.erro))
+
+    def test_resolucao_que_so_diz_resolve_e_cita_uma_lei_fica_pendente(self):
+        ato = atos("DISPÕE SOBRE O REGIMENTO, NOS TERMOS DA\nLEI Nº 14.133/2021.\n"
+                   "A CÂMARA MUNICIPAL RESOLVE:\nArt. 1º Texto.")[0]
+        self.assertEqual((None, PENDENTE), (ato.norma, ato.erro))
+
+    def test_portaria_com_artigos_que_cita_lei_nao_fica_pendente(self):
+        self.assert_nao_e_norma("PORTARIA Nº 1/2026\nNOMEIA SERVIDOR, NOS TERMOS DA\nLEI Nº 14.133/2021.\n"
+                                "O PRESIDENTE DA CÂMARA RESOLVE:\nArt. 1º Texto.")
+
+    def test_portaria_abreviada_com_artigos_nao_fica_pendente(self):
+        self.assert_nao_e_norma("PORT. N°368 CONCEDE SUPRIMENTO, NOS TERMOS DA\nLEI MUNICIPAL Nº 1.251/2026\n"
+                                "Art. 1º Texto.")
+
     def test_ato_depois_da_citacao_mantem_o_municipio(self):
         self.assertEqual("PAULISTA", atos(EXTRATO_COM_DA, "SECRETARIA\n" + LEI)[1].norma.municipio)
 

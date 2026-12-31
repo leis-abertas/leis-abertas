@@ -18,6 +18,8 @@ class DataDoCorpo(unittest.TestCase):
             "Em, 29 de dezembro de 2025": "2025-12-29",
             "PELOTAS, 30/12/2025.": "2025-12-30",
             "Buritis/RO, aos treze dias do\nmês de outubro do ano de dois mil e vinte e seis.": "2026-10-13",
+            "Buritis, aos vinte\ne um dias do mês de outubro de dois mil e vinte\ne seis.": "2026-10-21",
+            "São Felipe d'Oeste/RO, 13 de outubro de 2026.": "2026-10-13",
         }
         for corpo, esperada in casos.items():
             with self.subTest(corpo=corpo):
@@ -29,7 +31,15 @@ class DataDoCorpo(unittest.TestCase):
                       "Art. 2º Os efeitos retroagem a 15 de outubro de 2026.",
                       "revoga a Lei nº 5, 10/10/2020",
                       "nos termos da Resolução de São Paulo, de 24 de maio de 2025.",
-                      "Porto Velho, 24 de setembro de 2026.\nPorto Velho, 28 de agosto de 2026."):
+                      "Porto Velho, 24 de setembro de 2026.\nPorto Velho, 28 de agosto de 2026.",
+                      "Homologado aos quatorze dias do mês de outubro de 2026.",
+                      "Esta Lei entra em vigor no primeiro dia do mês de outubro de 2026.",
+                      "Considerando a reunião realizada aos dez dias do mês de março de 2026,",
+                      "Considerando o falecimento ocorrido nesta cidade, em 10 de outubro de 2026.",
+                      "Aprovada pela Câmara Municipal, em 5 de outubro de 2026.",
+                      "Homologado em:\nPorto Velho, 14 de outubro de 2026.",
+                      "Buritis, aos treze dias do mês de outubro de dois mil e vinte e seis (2025).",
+                      "Buritis, aos 14 (quinze) dias do mês de outubro de 2026.\nBuritis, 2 de outubro de 2026."):
             with self.subTest(corpo=corpo):
                 self.assertEqual("", data_do_corpo(corpo))
 
@@ -48,6 +58,15 @@ class DataQueCompleta(unittest.TestCase):
 
     def test_data_citada_na_ementa_nao_vale(self):
         self.assertEqual("", self.data("DECRETO Nº 9/2026", "Altera a lei de 5 de março de 2026."))
+
+    def test_epigrafe_que_nao_e_completada(self):
+        casos = (("DECRETO Nº 9/2026 ALTERA O DECRETO Nº 8, DE 15 DE", "MARÇO DE 2026, QUE DISPÕE"),
+                 ("DECRETO Nº 9/2026 DE 31 DE", "FEVEREIRO DE 2026 DISPÕE"),
+                 ("DECRETO Nº 9/2026 DE 15/10/2026", "BURITIS, 12/10/2026."),
+                 ("DECRETO Nº 9/2026, DE 15 DE FEVEIRO DE 2026", "BURITIS, 12/02/2026."))
+        for titulo, abaixo in casos:
+            with self.subTest(titulo=titulo):
+                self.assertEqual("", self.data(titulo, abaixo))
 
     def test_data_de_outro_ano_ou_posterior_a_publicacao_nao_vale(self):
         for linha in ("Cidade, 14 de outubro de 2025.", "Cidade, 16 de outubro de 2026."):

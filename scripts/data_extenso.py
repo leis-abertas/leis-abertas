@@ -18,7 +18,7 @@ NUMEROS.update({f"{d} e {u}": vd + vu for d, vd in DEZENAS.items()
                 for u, vu in {**UNIDADES, "tres": 3}.items()})
 
 # as formas compostas vêm primeiro: "vinte e um" antes de "vinte"
-_NUMERO = "|".join(sorted(NUMEROS, key=len, reverse=True))
+_NUMERO = "|".join(n.replace(" ", r"\s+") for n in sorted(NUMEROS, key=len, reverse=True))
 DATA_POR_EXTENSO = re.compile(
     r"\b(?:aos?|no)\s+"
     rf"(?:(?P<dia>\d{{1,2}})[º°]?(?:\s*\(\s*(?P<conferencia>{_NUMERO})\s*\))?|(?P<dia_extenso>{_NUMERO})(?:\s*\(\s*(?P<conferencia_num>\d{{1,2}})\s*\))?)"
@@ -56,6 +56,14 @@ def _iso(achado):
     return data.isoformat() if achado["numerica"] in (None, data.strftime("%d/%m/%Y")) else ""
 
 
+def achados_por_extenso(texto):
+    """(posição, data) de cada trecho por extenso; data "" quando ele se contradiz."""
+    for achado in DATA_POR_EXTENSO.finditer(texto):
+        # um parêntese depois do ano que não foi conferido é outra afirmação da fonte
+        outro_parentese = texto[achado.end():].lstrip().startswith("(")
+        yield achado.start(), "" if outro_parentese else _iso(achado)
+
+
 def datas_por_extenso(texto):
     """As datas AAAA-MM-DD escritas por extenso no texto, na ordem em que aparecem."""
-    return [data for data in map(_iso, DATA_POR_EXTENSO.finditer(texto)) if data]
+    return [data for _, data in achados_por_extenso(texto) if data]

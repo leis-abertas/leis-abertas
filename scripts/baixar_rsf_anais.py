@@ -46,7 +46,7 @@ def main():
     else:
         if a.auditar:
             raise ValueError(f"cache ausente em auditoria offline: {cache}")
-        st,bruto,_=Rede(1).get(a.url,timeout=60,tentativas=1)
+        st,bruto,_=Rede().get(a.url,timeout=60,tentativas=1)
         if st!=200 or not bruto.startswith(b"%PDF"):
             raise ValueError(f"HTTP{st}/fonte nãoPDF")
         cache.write_bytes(gzip.compress(bruto))

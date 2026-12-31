@@ -22,6 +22,7 @@ METAS = {}
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comum import AVISO_OCR, AVISO_OCR_IMAGEM, OCR_BIN, Rede, yaml_str, texto_pdf_para_md
+import ritmo
 from html2md import convert
 
 RAIZ = Path(__file__).resolve().parent.parent / "reguladores" / "rfb"
@@ -610,7 +611,7 @@ def indexar(rede, ate):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=float, default=2)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--limite", type=int, default=0)
     ap.add_argument("--auditar-equivalencias", action="store_true")
     ap.add_argument("--auditar-vigencia", action="store_true")
@@ -618,14 +619,14 @@ def main():
     ap.add_argument("--somente-indice", action="store_true")
     ap.add_argument("--ate", default="15/10/2026")
     args = ap.parse_args()
-    if not 0 < args.rps <= 4:
-        ap.error("rps deve estar entre0 e4")
+    ritmo.definir_rps(args.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas_sijut.jsonl")
     if args.auditar_vigencia:
         auditar_vigencia()
         return 0
     if args.auditar_equivalencias:
         return auditar_equivalencias()
-    rede = Rede(args.rps)
+    rede = Rede()
     try:
         if args.usar_indice:
             estado = json.loads((RAIZ / "_indice" / "sijut" / "indice.json").read_text())

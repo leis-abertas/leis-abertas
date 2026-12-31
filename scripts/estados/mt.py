@@ -33,7 +33,7 @@ CARD = re.compile(
     r'href="/norma-juridica/(urn:lex:[^"/]+)/gerar-pdf-redacao"',
     re.S,
 )
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def indice(refazer=False):

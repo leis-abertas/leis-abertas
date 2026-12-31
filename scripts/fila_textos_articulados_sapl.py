@@ -1,7 +1,7 @@
 """Fila de captura TA pública: uma passagem por portal SIGI, sem publicar normas.
 
 Valida a Casa contra o vínculo SIGI antes de buscar corpos; reaproveita snapshots,
-limita a 1 rps por host e registra indisponibilidades sem contornar bloqueios.
+segue o ritmo do intervalos.json e registra indisponibilidades sem contornar bloqueios.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baixar_organicas_sapl as organicas
 import baixar_textos_articulados_sapl_v2 as coletor
 from comum import normalizar_chave
+import ritmo
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -68,7 +69,7 @@ def prevalidar(item):
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / (sha(url.encode()) + '.json')
     meta = path.with_suffix('.meta.json')
-    rede = organicas.rede_host(host, 1)
+    rede = organicas.rede_host(host)
     if path.exists() and meta.exists():
         b, info = path.read_bytes(), json.loads(meta.read_text())
         if sha(b) != info['sha256'] or info['url'] != url:
@@ -107,7 +108,7 @@ def executar(item, saida, reference, fingerprint):
         coletor.executar(host, saida / host, reference)
         manifest = saida / host / 'manifesto.json'
         record.update(estado='captura concluída; candidatos ainda exigem todos os gates', manifesto=str(manifest.relative_to(ROOT)), sha256_manifesto=sha(manifest.read_bytes()))
-    except Exception as e:
+    except (Exception, ritmo.AcessoNaoPermitido) as e:  # a parada de um site não derruba a fila
         record.update(estado='retido; execução parcial ou fonte indisponível', erro=type(e).__name__ + ': ' + str(e))
     finally:
         # A função original retém a trava até sair do processo. Nesta fila serial

@@ -36,6 +36,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import Limitador, yaml_str  # noqa: E402
+import ritmo
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jurisprudencia"))
 UA = "Mozilla/5.0 (compatible; constituicao-md/1.0)"
@@ -592,12 +593,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--refazer", action="store_true")
     ap.add_argument("--atualizar-indice", action="store_true", help="atualiza páginas BNP, preserva capturas e acrescenta somente registros/versões novos")
-    ap.add_argument("--rps", type=float, default=1)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--somente", choices=["cadernos", "stj-repetitivos", "tcu-sumulas", "stm-sumulas", "tnu-sumulas", "regimentos", "bnp-stf", "bnp-outros"], help="limita a coleta à fonte indicada")
     a = ap.parse_args()
-    if not 0 < a.rps <= 4:
-        ap.error("--rps deve ser maior que zero e no máximo 4")
-    limite = Limitador(a.rps)
+    ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+    limite = Limitador()
     cont = {"ok": 0, "pulado": 0}
 
     if a.somente in (None, "stj-repetitivos"):

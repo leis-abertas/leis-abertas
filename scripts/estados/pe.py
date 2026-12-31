@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
+import ritmo  # noqa: E402
 from pe_identidade import identidade_do_texto, numero_indice
 
 UF = "PE"
@@ -37,7 +38,7 @@ TIPOS = {
     "5": ("decretos-legislativos", "Decreto Legislativo", "dl"),
     "8": ("portarias", "Portaria", "port"),
 }
-rede = Rede(rps=1)
+rede = Rede()
 LINHA = re.compile(
     r"nome-norma\"><a href='texto\.aspx\?id=(\d+)[^>]*>([^<]+)</a></span>\s*<span class=\"publicacao\">([^<]*)</span>(.*?)</tr>",
     re.S,
@@ -80,7 +81,7 @@ def indice(refazer=False):
         return json.load(open(arq, encoding="utf-8"))
     itens = {}
     for tipo in TIPOS:
-        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        op = ritmo.criar_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         rede.limite.esperar()
         pagina = op.open(urllib.request.Request(f"{BASE}/lista.aspx?tiponorma={tipo}", headers={"User-Agent": UA}), timeout=180)
         html = pagina.read().decode("utf-8", "replace")

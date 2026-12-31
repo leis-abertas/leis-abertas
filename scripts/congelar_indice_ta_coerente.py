@@ -49,7 +49,7 @@ def main():
         if json.loads(meta.read_text()).get('status') in (403,429):raise FonteInterrompida('Bloqueio anterior registrado; nao recapturar automaticamente')
     catalog=json.loads((ROOT/'municipais/_indice/organicas-sapl/sigi/catalogo.json').read_text())['candidatos_sapl'];links=[r for r in catalog if urlsplit(r['url']).hostname==host];bindings={(str(r['codigo_ibge']),normalizar_chave(r['municipio']),r['uf']) for r in links}
     if len(bindings)!=1:raise ValueError('Vinculo SIGI ausente/ambiguo')
-    binding=links[0];a.saida.mkdir(parents=True,exist_ok=False);rede=rede_host(host,1);captured=[]
+    binding=links[0];a.saida.mkdir(parents=True,exist_ok=False);rede=rede_host(host);captured=[]
     def api(url):
         if urlsplit(url).hostname!=host:raise ValueError('URL fora da origem')
         rede.limite.esperar();request=urllib.request.Request(url,headers={**rede.headers,'Accept-Encoding':'identity'})

@@ -57,7 +57,7 @@ TIPOS = {
 # O que o SINJ guarda e não é norma de caráter geral: ordem de serviço, ato de mesa diretora,
 # despacho, decisão em processo, ata, edital, parecer em caso concreto, nota técnica, plano. E as
 # ações de controle concentrado (ADI, ADPF), que são processo judicial, não norma distrital.
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def post_datatable(ch_tipo, inicio, tamanho):

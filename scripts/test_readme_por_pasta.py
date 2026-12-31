@@ -53,7 +53,7 @@ class ReadmePorPastaTest(unittest.TestCase):
 
     def test_auditar_municipal_ignora_readme(self):
         # --staged lê o repositório onde o script está, por isso ele roda a partir de uma cópia
-        for nome in ('auditar.py', 'auditar_municipal.py', 'comum.py', 'html2md.py'):
+        for nome in ('auditar.py', 'auditar_municipal.py', 'comum.py', 'html2md.py', 'ritmo.py'):
             shutil.copy(SCRIPTS / nome, self.raiz / 'scripts')
         (self.raiz / 'municipais').mkdir()
         (self.raiz / 'municipais/README.md').write_text('# Texto\n')

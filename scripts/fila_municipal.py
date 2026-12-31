@@ -30,7 +30,7 @@ for ano in range(a.ano_inicial, a.ano_final - 1, -1):
         continue
     print(f"ANO {ano}", flush=True)
     r = subprocess.run(["rtk", "proxy", sys.executable, "-I", "scripts/baixar_municipal.py",
-                        "--de", inicio.isoformat(), "--ate", fim.isoformat(), "--rps", "1"], cwd=raiz)
+                        "--de", inicio.isoformat(), "--ate", fim.isoformat()], cwd=raiz)
     if r.returncode:
         falhou = True
         print(f"ANO {ano}: coleta parcial (status {r.returncode}); seguindo próximo ano", flush=True)

@@ -2,8 +2,18 @@
 
 Registra o intervalo que cada site de legislação pede entre requisições, para que os coletores não sobrecarreguem os servidores.
 
-> [!IMPORTANT]
-> Os coletores ainda não leem o `intervalos.json`. Por enquanto, ele serve de consulta.
+## Como os coletores usam
+
+O [`../ritmo.py`](../ritmo.py) aplica o `intervalos.json` a toda requisição feita com `urllib`, inclusive redirecionamentos e novas tentativas. Ele vale entre os processos de um mesmo computador, com o estado em `~/.cache/leis-abertas/`.
+
+- Cada site espera o seu `intervalo_s`; quem tem `servidor` espera também o limite somado do servidor.
+- Um site fora da lista usa o `intervalo_padrao_s`, com um aviso.
+- `--rps` só deixa a coleta mais lenta.
+- Depois de um 429 ou 503 com `Retry-After`, o site espera pelo menos o tempo pedido.
+- O coletor **para**, com código de saída 77, fora do `horario_utc` e nos caminhos proibidos de um site que proíbe `/`. Para liberar com autorização do órgão, preencha o campo `autorizacao`.
+- Proibições parciais (sem `/`) ainda não são verificadas.
+
+Um coletor novo só precisa importar `comum` ou `ritmo`. Se precisar de um opener próprio, use `ritmo.criar_opener`.
 
 | Arquivo | O que é |
 |---|---|

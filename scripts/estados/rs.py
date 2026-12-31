@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from comum import (  # noqa: E402
     RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, documento_para_md, executar, gravar, html_para_md,
 )
+import ritmo  # noqa: E402
 
 from avisos_fonte import avisos_de_omissao
 from pdf_texto_fiel import conferir_visuais_pdf, extrair_camada_textual
@@ -51,7 +52,7 @@ BRASOES_LEGIS_SHA256 = {
     "d02ad5068bea8d90d536a4acb877100d4251286c0a1ba2cf48e6a0304ac84cac",
 }
 
-rede = Rede(rps=3)
+rede = Rede()
 LINHA = re.compile(
     r'name="Hid_NumeroNorma\d+" value="([^"]*)".*?name="Hid_IdNorma\d+" value="(\d+)".*?'
     r'<td[^>]*class="TextoMenor2"[^>]*>\s*([\d/]+)\s*</td>\s*<td[^>]*class="TextoMenor2"[^>]*>(.*?)</td>',
@@ -117,8 +118,8 @@ class SemRedirect(urllib.request.HTTPRedirectHandler):
 def sessao():
     cj = http.cookiejar.CookieJar()
     return (
-        urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj)),
-        urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj), SemRedirect),
+        ritmo.criar_opener(urllib.request.HTTPCookieProcessor(cj)),
+        ritmo.criar_opener(urllib.request.HTTPCookieProcessor(cj), SemRedirect),
     )
 
 

@@ -16,6 +16,7 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comum import AVISO_OCR, Rede, decodificar, ocr_pdf, texto_pdf_para_md, yaml_str
+import ritmo
 from html2md import convert
 
 RAIZ = Path(__file__).resolve().parent.parent / "tratados"
@@ -215,14 +216,16 @@ def atualizar_metadados(destino, d):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=float, default=2)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--limite", type=int, default=0)
     ap.add_argument("--fonte", choices=("rfb", "oit", "direitos-humanos"), default="rfb")
     a = ap.parse_args()
-    if not 0 < a.rps <= 4 or a.workers < 1:
-        ap.error("rps deve estar entre 0 e 4; workers deve ser positivo")
-    rede = Rede(a.rps)
+    ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas.jsonl")
+    if a.workers < 1:
+        ap.error("workers deve ser positivo")
+    rede = Rede()
     docs = {"rfb": indice_rfb, "oit": indice_oit, "direitos-humanos": indice_dh}[a.fonte](rede)
     indice = RAIZ / "_indice"
     indice.mkdir(parents=True, exist_ok=True)

@@ -40,7 +40,7 @@ CATALOGO = [{
 def main():
     ibge_path = RAIZ / 'municipais/_indice/ibge-municipios.json'
     ibge = {str(x['id']): x for x in json.loads(ibge_path.read_text())}
-    rede = Rede(rps=1)
+    rede = Rede()
     for item in CATALOGO:
         municipio = ibge[item['codigo_ibge']]
         uf = municipio['regiao-imediata']['regiao-intermediaria']['UF']['sigla']

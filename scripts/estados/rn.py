@@ -24,7 +24,7 @@ LISTAS = {
 }
 CONSTITUICAO = f"{B}/documentos/Constituicao_Estadual-2023 - 2024.pdf"
 ITEM = re.compile(r"<li class=\"list-group-item\">\s*<a href='([^']+)'[^>]*>\s*(?:<i[^>]*></i>)?\s*(.*?)</a>\s*(?:<br\s*/?>)?(.*?)</li>", re.S)
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def limpar(s):

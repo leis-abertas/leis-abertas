@@ -26,6 +26,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import Limitador, decodificar  # noqa: E402
+import ritmo
 from html2md import convert  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "federal"))
@@ -208,7 +209,7 @@ def extrair_anexos(html, url, rede):
     return "\n\n".join(partes), fontes, usou_ocr
 
 
-def complementar_pendencias(rps, maximo=0, tipos=None):
+def complementar_pendencias(maximo=0, tipos=None):
     import hashlib
     import unicodedata
     import urllib.parse
@@ -216,7 +217,7 @@ def complementar_pendencias(rps, maximo=0, tipos=None):
     from pathlib import Path
     from comum import Rede
     from baixar_federal import carregar_indice, montar, numero_oficial
-    rede = Rede(rps)
+    rede = Rede()
     tipos = tipos or {"LEI-n", "LCP"}
     lct_urls = {}
     indice_lct = BASE + "LEIS/LCT/Quadro_Lct.htm"
@@ -335,11 +336,13 @@ def main():
     ap.add_argument("--pendencias", action="store_true")
     ap.add_argument("--limite", type=int, default=0)
     ap.add_argument("--refazer", action="store_true")
-    ap.add_argument("--rps", type=float, default=1, help="o Planalto é lento e não gosta de pressa")
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     a = ap.parse_args()
+    ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas_planalto.jsonl"))
     if a.pendencias:
-        return complementar_pendencias(a.rps, a.limite, set(a.tipos.split(",")))
-    limite = Limitador(a.rps)
+        return complementar_pendencias(a.limite, set(a.tipos.split(",")))
+    limite = Limitador()
     cont = {"ok": 0, "pulado": 0, "erro": 0}
     for doc in DOCUMENTOS:
         try:

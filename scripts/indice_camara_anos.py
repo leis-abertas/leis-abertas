@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baixar_camara as camara
 from comum import Rede
+import ritmo
 
 
 def pagina(rede, numero, ano, ordem="data:DESC"):
@@ -87,13 +88,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--de", type=int, default=1808)
     ap.add_argument("--ate", type=int, default=dt.date.today().year)
-    ap.add_argument("--rps", type=float, default=2)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--somente-indice", action="store_true")
     ap.add_argument("--usar-indice", action="store_true")
     args = ap.parse_args()
-    if not 0 < args.rps <= 4 or not 1808 <= args.de <= args.ate <= dt.date.today().year:
-        ap.error("intervalo de anos ou rps inválido")
-    rede = Rede(args.rps)
+    ritmo.definir_rps(args.rps)
+    if not 1808 <= args.de <= args.ate <= dt.date.today().year:
+        ap.error("intervalo de anos inválido")
+    rede = Rede()
     pasta = camara.RAIZ / "_indice/camara-dlg-anos"
     master = camara.RAIZ / "_indice/camara-dlg/indice.json"
     if args.usar_indice:

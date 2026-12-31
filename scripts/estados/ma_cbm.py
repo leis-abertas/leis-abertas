@@ -12,7 +12,7 @@ from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, documento_para_md
 from datas import data_do_texto
 
 URL = "https://cbm.ssp.ma.gov.br/cbmma/institucional/legislacao/"
-rede = Rede(rps=2)
+rede = Rede()
 
 
 def indice():

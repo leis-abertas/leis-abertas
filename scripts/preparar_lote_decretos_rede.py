@@ -2,16 +2,16 @@
 import sys,os,json,gzip,hashlib,threading,shutil,datetime,re,argparse,fcntl
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor,as_completed
-sys.path.insert(0,str(Path(__file__).resolve().parent));import baixar_federal as f;import preparar_lote_decretos_cache as v;import auditar
+sys.path.insert(0,str(Path(__file__).resolve().parent));import baixar_federal as f;import preparar_lote_decretos_cache as v;import auditar;import ritmo
 from identidade_decreto import extrair_epigrafe_decreto,numero_normalizado
 parser=argparse.ArgumentParser(description="Coleta lotes explícitos e retomáveis de decretos com área de validação e promoção controlada, sem Git.")
 parser.add_argument('--entrada',required=True)
 parser.add_argument('--lote',required=True)
-parser.add_argument('--rps',type=float,default=4)
+parser.add_argument('--rps',type=ritmo.taxa,help='só deixa a coleta mais lenta que o intervalos.json')
 parser.add_argument('--workers',type=int,default=4)
 parser.add_argument('--repetir-pendentes',action='store_true',help='Reconsulta pendentes de execução interrompida; resultados concluídos permanecem imutáveis')
 args=parser.parse_args()
-if not 0<args.rps<=4 or not 1<=args.workers<=8:parser.error('Taxa/concorrência fora dos limites')
+if not 1<=args.workers<=8:parser.error('Concorrência fora dos limites')
 if not re.fullmatch(r'[a-z0-9_]+',args.lote):parser.error('Identificador de lote inválido')
 BASE=Path(f.RAIZ);ROOT=BASE.parent;LOTE=args.lote;CACHE=BASE/'_fonte/auditorias'/LOTE;CACHE.mkdir(parents=True,exist_ok=True)
 _run_lock=(CACHE/'run.lock').open('a')

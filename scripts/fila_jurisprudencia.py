@@ -16,4 +16,4 @@ while True:
     time.sleep(5)
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.exit(subprocess.call(["rtk", "proxy", sys.executable, "-I", "scripts/baixar_jurisprudencia.py",
-                          "--somente", "bnp-outros", "--rps", "1"], cwd=raiz))
+                          "--somente", "bnp-outros"], cwd=raiz))

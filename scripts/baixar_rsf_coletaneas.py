@@ -15,6 +15,7 @@ import urllib.parse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from baixar_federal import carregar_indice, montar, numero_oficial
 from comum import Rede, texto_pdf_para_md, yaml_str
+import ritmo
 
 RAIZ = Path(__file__).resolve().parent.parent / "federal"
 CATALOGO = "https://www.senado.leg.br/publicacoes/anais/asp/RE_Resolucoes.asp"
@@ -98,14 +99,16 @@ def markdown(texto):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=float, default=1)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--limite-tomos", type=int, default=0)
     ap.add_argument("--somente-auditar", action="store_true")
     ap.add_argument("--revalidar", action="store_true", help="confere também MDs já extraídos desta coletânea")
     a = ap.parse_args()
-    if not 0 < a.rps <= 4 or a.limite_tomos < 0:
-        ap.error("rps ou limite inválido")
-    rede = Rede(a.rps)
+    ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas_rsf_coletaneas.jsonl")
+    if a.limite_tomos < 0:
+        ap.error("limite inválido")
+    rede = Rede()
     html = obter(rede, CATALOGO, CACHE / "catalogo.html.gz").decode("latin1")
     alvos = []
     for d in carregar_indice({"RSF"}):

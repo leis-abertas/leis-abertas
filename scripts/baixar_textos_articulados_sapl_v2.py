@@ -1,6 +1,6 @@
 """Captura textos articulados públicos vinculados a normas, sem publicar Markdown.
 
-Uma trava e 1 rps por portal. Metadados, HTML e transcrição candidata ficam ligados
+Uma trava por portal; o ritmo vem do intervalos.json. Metadados, HTML e transcrição candidata ficam ligados
 por hashes; projetos, textos em edição, privados e identidades divergentes não
 geram candidatos. Sem limite total: checkpoints e lotes de 500 apenas organizam.
 """
@@ -65,7 +65,7 @@ def executar(host, folder, reference):
     if not re.fullmatch(r'[a-z0-9.-]+\.leg\.br', host):
         raise ValueError('Host deve vir do catálogo oficial .leg.br')
     folder = folder.resolve()
-    rede = rede_host(host, 1)
+    rede = rede_host(host)
     cache = ROOT / 'municipais/_fonte/texto-articulado-sapl' / host
     cache.mkdir(parents=True, exist_ok=True)
     folder.mkdir(parents=True, exist_ok=True)

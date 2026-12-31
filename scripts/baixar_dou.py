@@ -41,6 +41,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
+import ritmo
 from datas import data_do_texto  # noqa: E402
 from html2md import convert  # noqa: E402
 
@@ -403,16 +404,18 @@ def main():
     ap.add_argument("--ate", required=True, help="AAAA-MM-DD")
     ap.add_argument("--orgaos", default="", help="só estes (ex.: anvisa,contran); vazio = todos")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--rps", type=float, default=3)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--listar", action="store_true", help="conta o que seria baixado, sem baixar")
     a = ap.parse_args()
+    ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
 
     de = dt.date.fromisoformat(a.de)
     ate = min(dt.date.fromisoformat(a.ate), dt.datetime.now(ZoneInfo("America/Recife")).date())
-    if de > ate or not 0 < a.rps <= 4 or a.workers < 1:
-        ap.error("intervalo de datas inválido; rps deve estar entre 0 e 4 e workers ser positivo")
+    if de > ate or a.workers < 1:
+        ap.error("intervalo de datas inválido; workers deve ser positivo")
     alvo = {s.strip() for s in a.orgaos.split(",") if s.strip()}
-    limite = Limitador(a.rps)
+    limite = Limitador()
     os.makedirs(RAIZ, exist_ok=True)
     falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
     cont = {"ok": 0, "pulado": 0, "sem_texto": 0, "ignorado": 0, "erro": 0}

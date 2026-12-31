@@ -53,6 +53,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
+import ritmo
 from extrair_diario_municipal import VERSAO, caminhos_cache, texto_colunas_cache
 
 CLASSIFICADOR_SHA = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -265,7 +266,7 @@ def edicoes_historicas(slug, url, inicio, fim, limite, total=None):
             if de > ate:
                 print(f"{slug}: intervalo fora dos limites oficiais conhecidos; sem consultas diárias", flush=True)
                 return
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+    opener = ritmo.criar_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
     limite.esperar()
     with opener.open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
         pagina = r.read().decode("utf-8", errors="replace")
@@ -622,19 +623,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--assoc", default="", help="só estas associações (ex.: famurs,amm-mg)")
     ap.add_argument("--listar", action="store_true")
-    ap.add_argument("--rps", type=float, default=1, help="o portal é lento; uma por segundo basta")
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--de", type=dt.date.fromisoformat, help="início do calendário histórico (AAAA-MM-DD)")
     ap.add_argument("--ate", type=dt.date.fromisoformat, help="fim do calendário histórico (AAAA-MM-DD)")
     a = ap.parse_args()
-    if not 0 < a.rps <= 4:
-        ap.error("--rps deve ser maior que zero e no máximo 4")
+    ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
     if a.ate and not a.de:
         ap.error("--ate exige --de")
     if a.de and (a.ate or dt.date.today()) < a.de:
         ap.error("--ate deve ser igual ou posterior a --de")
 
     municipios_ibge()
-    limite = Limitador(a.rps)
+    limite = Limitador()
     alvo = {s.strip() for s in a.assoc.split(",") if s.strip()}
     lista = [(s, u) for s, u in associacoes(limite) if not alvo or s in alvo]
     print(f"{len(lista)} diários: {', '.join(s for s, _ in lista)}", flush=True)

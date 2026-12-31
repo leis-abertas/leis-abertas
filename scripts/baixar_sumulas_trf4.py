@@ -10,6 +10,7 @@ import sys
 from urllib.parse import urljoin
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comum import Rede, yaml_str
+import ritmo
 
 RAIZ = Path(__file__).resolve().parent.parent / "jurisprudencia"
 URL = "https://www.trf4.jus.br/trf4/controlador.php?acao=sumulas_trf4"
@@ -48,15 +49,14 @@ def analisar(bruto):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=float, default=1)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--refazer", action="store_true")
     a = ap.parse_args()
-    if not 0 < a.rps <= 4:
-        ap.error("rps deve ser maior que zero e no máximo4")
+    ritmo.definir_rps(a.rps)
     cache = RAIZ / "_fonte/trf4/sumulas.html"
     try:
         if not cache.exists():
-            st, b, _ = Rede(rps=a.rps).get(URL, tentativas=1)
+            st, b, _ = Rede().get(URL, tentativas=1)
             if st != 200:
                 raise RuntimeError(f"HTTP {st}")
             analisar(b)

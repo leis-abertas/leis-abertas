@@ -21,7 +21,7 @@ def baixar_host(host,items,pasta):
     with trava.open('a') as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return [{'host':host,'estado':'pendente_coletor_ativo','itens':items}]
-        rede=Rede(rps=1)
+        rede=Rede()
         for item in items:
             r={**item,'estado':'pendente'};a=item['anexo'];url=a['anexo_arquivo'];u=urlsplit(url)
             if u.hostname==host:url='https://'+url.split('://',1)[1]

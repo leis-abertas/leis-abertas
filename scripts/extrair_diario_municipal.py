@@ -143,17 +143,20 @@ def fim_de_tabela_no_topo(bordas, barras, meio):
 MARGEM_ESQUERDA = .12
 MARGEM_DIREITA = .88
 MINIMO_DE_PALAVRAS_JUSTIFICADAS = 3
-VAO_DE_COLUNA = 12
+VAO_DE_COLUNA = 12  # vão que, no meio da página, indica duas colunas
+VAO_MINIMO_JUSTIFICADO = 12
 VARIACAO_DOS_VAOS = 2
 
 
 def e_justificada(palavras, largura):
     """Uma linha só, esticada: duas colunas teriam a calha diferente dos espaços entre palavras."""
+    # shortcut: colunas sem régua com calha igual aos vãos entre palavras, em toda linha da faixa, passariam;
+    # se um diário real tiver isso, exigir que as linhas justificadas não repitam um vão no mesmo x.
     if len(palavras) < MINIMO_DE_PALAVRAS_JUSTIFICADAS:
         return False
     vaos = [b[0]-a[2] for a, b in zip(palavras, palavras[1:])]
     return (palavras[0][0] < largura*MARGEM_ESQUERDA and palavras[-1][2] > largura*MARGEM_DIREITA
-            and min(vaos) > VAO_DE_COLUNA and max(vaos)-min(vaos) <= VARIACAO_DOS_VAOS)
+            and min(vaos) > VAO_MINIMO_JUSTIFICADO and max(vaos)-min(vaos) <= VARIACAO_DOS_VAOS)
 
 
 def sem_linhas_justificadas(linhas, largura):
@@ -394,7 +397,7 @@ def texto_da_pagina(pagina, layout, numero):
     zonas = layout["reguas_colunas"]
     def gap_central(linha):
         ordenadas=sorted(linha,key=lambda w:w[0])
-        return any(largura*.25 <= (a[2]+b[0])/2 <= largura*.75 and b[0]-a[2] > 12
+        return any(largura*.25 <= (a[2]+b[0])/2 <= largura*.75 and b[0]-a[2] > VAO_DE_COLUNA
                    for a,b in zip(ordenadas,ordenadas[1:]))
     largas = [(min(w[1] for w in l),max(w[3] for w in l)) for l in linhas
               if min(w[0] for w in l) < meio-10 and max(w[2] for w in l) > meio+10

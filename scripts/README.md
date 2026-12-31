@@ -14,6 +14,7 @@ da raiz do repositório.
 | [`coletor.py`](coletor.py) | Classe base dos coletores: confere os links antes de coletar |
 | [`plano.py`](plano.py) | Define o escopo: cada tipo de norma, sua pasta, meta e fonte |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
+| [`internet_archive_client.py`](internet_archive_client.py) | Envia originais ao Internet Archive e confere a cópia; chaves no `.env` |
 | [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |
 | [`ocr.swift`](ocr.swift) | OCR de PDFs escaneados, com o framework Vision do macOS |
 | [`auditar.py`](auditar.py) | Confere o formato e a origem dos arquivos; `--staged` examina o próximo commit dos repositórios de legislação |

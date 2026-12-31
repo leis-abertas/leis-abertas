@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from baixar_federal import carregar_indice, montar, numero_oficial
 from baixar_rsf_coletaneas import MESES
 from comum import Rede, yaml_str
+import ritmo
 from html2md import convert
 
 RAIZ = Path(__file__).resolve().parent.parent / "federal"
@@ -42,11 +43,10 @@ def extrair(html):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("urls",nargs="+")
-    ap.add_argument("--rps",type=float,default=1)
+    ap.add_argument("--rps",type=ritmo.taxa,help="só deixa a coleta mais lenta que o intervalos.json")
     a=ap.parse_args()
-    if not 0<a.rps<=1:
-        ap.error("taxa deve ser positiva e no máximo1rps")
-    rede=Rede(a.rps)
+    ritmo.definir_rps(a.rps)
+    rede=Rede()
     primario={(numero_oficial(d),montar(d)["data"]):(d,montar(d)) for d in carregar_indice({"RSF"})}
     for url in a.urls:
         if urllib.parse.urlparse(url).hostname != "www25.senado.leg.br" or "/conselho/" not in url:

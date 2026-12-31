@@ -88,7 +88,7 @@ def main():
     selecao.write_text(json.dumps(dict(selecionado_em=agora(),indice=str(indice),sha256_indice=sha(indice.read_bytes()),
                                       ids_preexistentes_disco=len(ids),ids_anteriores=len(anteriores),itens=selecionados), ensure_ascii=False, indent=2)+'\n')
     log.parent.mkdir(parents=True, exist_ok=True)
-    inicio = agora(); ultimo = 0; falhas = 0; parada = False; contagens = collections.Counter()
+    inicio = agora(); falhas = 0; parada = False; contagens = collections.Counter()
     print('INICIO', len(selecionados), 'preexistentes', len(ids), flush=True)
     with log.open('x') as out:
         for i, it in enumerate(selecionados, 1):
@@ -99,7 +99,6 @@ def main():
             url = f"{pe.BASE}/texto.aspx?id={it['id']}&tipo={modo}"
             r['url'] = url
             try:
-                time.sleep(max(0, 1.1-(time.monotonic()-ultimo))); ultimo = time.monotonic()
                 req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html'})
                 with urllib.request.urlopen(req, timeout=40) as f:
                     bruto = f.read(); status = f.status; ctype = f.headers.get('Content-Type', '')

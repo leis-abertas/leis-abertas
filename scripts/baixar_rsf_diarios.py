@@ -57,7 +57,7 @@ def main():
     if path.exists() and not args.auditar:
         print("pulado", path)
         return
-    rede = Rede(1)
+    rede = Rede()
     pagina_url = f"https://legis.senado.leg.br/diarios/ver/{args.diario}"
     pagina = obter(rede, pagina_url, CACHE / f"diario{args.diario}.html.gz", args.auditar).decode()
     links = [urllib.parse.urljoin(pagina_url, html.unescape(u))

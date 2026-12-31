@@ -29,7 +29,7 @@ LINHA = re.compile(
     r'proposicao/(\d+)"[^>]*>([^<]*)</a>\s*</td>\s*<td class="ls-txt-right">(.*?)</td>',
     re.S,
 )
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def limpar(s):

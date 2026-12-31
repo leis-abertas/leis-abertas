@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md
 
 URL = "https://www2.al.ce.gov.br/legislativo/decleg/decleg.htm"
-rede = Rede(rps=2)
+rede = Rede()
 
 
 def limpar(s):

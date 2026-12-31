@@ -22,6 +22,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
+import ritmo  # noqa: E402
 from datas import TIPO_EPIGRAFE, data_do_texto
 
 CONFIG = {
@@ -56,7 +57,7 @@ CONFIG = {
 UF = sys.argv[1].upper() if len(sys.argv) > 1 and sys.argv[1].upper() in CONFIG else "ES"
 CFG = CONFIG[UF]
 B = CFG["base"] + "/legislacao"
-rede = Rede(rps=3)
+rede = Rede()
 DDL = "ctl00$ContentPlaceHolder1$ddl_ItensExibidos"
 
 
@@ -72,7 +73,7 @@ def abrir(op, url, campos=None):
 
 
 def listar(tipo, ano):
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    op = ritmo.criar_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     url = f"{B}/consulta-legislacao.aspx?tipo={tipo}&ano={ano}"
     html = abrir(op, url).decode("utf-8", "replace")
     html = abrir(op, url, {**ocultos(html), "__EVENTTARGET": DDL, "__EVENTARGUMENT": "", DDL: "100"}).decode("utf-8", "replace")

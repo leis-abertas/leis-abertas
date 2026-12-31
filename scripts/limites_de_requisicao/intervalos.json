@@ -21,28 +21,28 @@
   },
   "legis.senado.leg.br": {
    "grupo": "federal",
-   "intervalo_proposto_s": 0.25,
+   "intervalo_proposto_s": 1,
    "robots": "HTTP 403",
    "conferido_em": "2026-12-30",
-   "intervalo_s": 0.25,
+   "intervalo_s": 1,
    "origem": "proposto"
   },
   "adm.senado.leg.br": {
    "grupo": "federal",
-   "intervalo_proposto_s": 0.25,
+   "intervalo_proposto_s": 1,
    "robots": "HTTP 403",
    "conferido_em": "2026-12-30",
-   "intervalo_s": 0.25,
+   "intervalo_s": 1,
    "origem": "proposto"
   },
   "www.senado.leg.br": {
    "grupo": "federal",
-   "intervalo_proposto_s": 0.25,
+   "intervalo_proposto_s": 1,
    "robots": "sem robots.txt",
    "conferido_em": "2026-12-30",
    "intervalo_publicado_s": null,
    "pastas_proibidas": [],
-   "intervalo_s": 0.25,
+   "intervalo_s": 1,
    "origem": "proposto"
   },
   "www25.senado.leg.br": {
@@ -1006,12 +1006,12 @@
   },
   "legis.alepe.pe.gov.br": {
    "grupo": "estadual",
-   "intervalo_proposto_s": 1,
+   "intervalo_proposto_s": 1.1,
    "robots": "sem robots.txt",
    "conferido_em": "2026-12-30",
    "intervalo_publicado_s": null,
    "pastas_proibidas": [],
-   "intervalo_s": 1,
+   "intervalo_s": 1.1,
    "origem": "proposto"
   },
   "dadosabertos.almg.gov.br": {

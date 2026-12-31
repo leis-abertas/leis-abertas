@@ -47,7 +47,7 @@ TIPO_NORMA = re.compile(r"constitui|emenda|\blei\b|decreto|resolu|regimento", re
 # O que fica de fora não é norma: proposição em tramitação, veto, ato interno de mesa diretora.
 TIPO_EXCLUIR = re.compile(r"projeto|proposta|veto|requerimento|indica[çc][ãa]o|mensagem"
                           r"|portaria|ato da mesa|ato normativo da mesa", re.I)
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def api(uf, caminho):

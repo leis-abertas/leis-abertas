@@ -17,7 +17,7 @@ from comum import RAIZ_ESTADUAIS, Rede, decodificar, caminhos, gravar, html_para
 
 BASE = "https://www3.alerj.rj.gov.br/lotus_notes/default.asp?id=73"
 CACHE = Path(RAIZ_ESTADUAIS) / "RJ" / "_indice" / "constituicao"
-rede = Rede(rps=2)
+rede = Rede()
 
 
 def obter(route):

@@ -30,7 +30,7 @@ FORMS = {
     "EmendaInt": (51, "emendas-constitucionais", "Emenda Constitucional", "ec"),
 }
 CACHE = Path(RAIZ_ESTADUAIS) / UF / "_indice" / "paginas-wrapper"
-rede = Rede(rps=3)
+rede = Rede()
 bloqueado = threading.Event()
 
 

@@ -31,7 +31,7 @@ TIPOS = {
     6: ("portarias", "Portaria", "port-orc"),
     7: ("resolucoes", "Resolução", "res"),
 }
-rede = Rede(rps=4)
+rede = Rede()
 
 
 def indice(refazer=False):

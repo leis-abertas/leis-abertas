@@ -15,6 +15,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+import ritmo  # noqa: F401 — toda requisição passa a respeitar o intervalos.json
 from html2md import HEADINGS, LABEL, convert
 
 RAIZ_ESTADUAIS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "estaduais"))
@@ -22,10 +23,10 @@ UA = "Mozilla/5.0 (compatible; constituicao-md/1.0)"
 
 
 class Limitador:
-    """Limita requisições por segundo entre todas as threads."""
+    """Espera extra, somada ao intervalos.json, entre todas as threads. Sem `rps`, não espera."""
 
-    def __init__(self, rps):
-        self.intervalo = 1.0 / rps
+    def __init__(self, rps=None):
+        self.intervalo = 1.0 / rps if rps else 0
         self.prox = time.monotonic()
         self.lock = threading.Lock()
 
@@ -39,7 +40,7 @@ class Limitador:
 
 
 class Rede:
-    def __init__(self, rps=3, headers=None):
+    def __init__(self, rps=None, headers=None):
         self.limite = Limitador(rps)
         self.headers = {"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})}
 
@@ -237,6 +238,9 @@ def executar(uf, itens, processar, workers=4):
         for n, fut in enumerate(as_completed(futs), 1):
             try:
                 status, extra = fut.result()
+            except ritmo.AcessoNaoPermitido:
+                ex.shutdown(cancel_futures=True)
+                raise
             except Exception as e:
                 status, extra = "erro", {"item": str(futs[fut])[:300], "erro": str(e)[:300]}
             cont[status] += 1

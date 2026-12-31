@@ -39,7 +39,7 @@ TIPOS = [
 MESES = {m: i for i, m in enumerate(
     "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
 MESES["marco"] = 3
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def classificar(titulo):

@@ -35,7 +35,7 @@ TIPOS = {
 }
 CABECALHO = {"Assembleia Legislativa do Estado de São Paulo", "Ficha informativa",
     "Assembleia Legislativa do Estado de São Paulo Ficha informativa"}
-rede = Rede(rps=4)
+rede = Rede()
 
 
 def indice(refazer=False):

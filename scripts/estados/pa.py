@@ -24,7 +24,7 @@ TIPOS = {
     "Decreto Estadual": ("decretos", "Decreto", "dec"),
     "Decreto Legislativo": ("decretos-legislativos", "Decreto Legislativo", "dlg"),
 }
-rede = Rede(rps=3)
+rede = Rede()
 LINHA = re.compile(
     r'class="td-num">Nº ([^<]*)<small>(\d*)</small>.*?class="badge[^"]*">([^<]+)<.*?'
     r'class="td-ementa-txt"[^>]*>(.*?)</div>.*?href="(arquivos/[^"]+\.pdf)"',

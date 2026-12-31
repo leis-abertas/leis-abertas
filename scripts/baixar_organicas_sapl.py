@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comum import Rede, documento_para_md, normalizar_chave, yaml_str
+import ritmo
 from granularidade_sapl import alertas_multiplos_atos, alertas_outras_publicacoes
 
 RAIZ = Path(__file__).resolve().parent.parent / "municipais"
@@ -25,7 +26,7 @@ TRAVAS_HOST = {}
 REDES_HOST = {}
 
 
-def rede_host(host, rps):
+def rede_host(host, rps=None):
     if host not in TRAVAS_HOST:
         pasta = RAIZ / "_indice/organicas-sapl/travas"
         pasta.mkdir(parents=True, exist_ok=True)
@@ -107,7 +108,7 @@ def motivo_retencao(cache, identificador, bruto):
     return None
 
 
-def executar(fontes, rps, modo="organicas", max_documentos=0):
+def executar(fontes, modo="organicas", max_documentos=0):
     ibge = json.loads((RAIZ / "_indice/ibge-municipios.json").read_text())
     registro_path = RAIZ / "_indice/organicas-sapl/municipios.json"
     registro = json.loads(registro_path.read_text()) if registro_path.exists() else {
@@ -115,7 +116,7 @@ def executar(fontes, rps, modo="organicas", max_documentos=0):
                        "estado_descoberta": "fonte ainda não localizada", "fontes": {}} for x in ibge}
     erros = 0
     for nome, uf, host in fontes:
-        rede = rede_host(host, rps)
+        rede = rede_host(host)
         cache = RAIZ / "_indice/organicas-sapl" / host
         def obter(url, destino):
             if destino.exists():
@@ -291,10 +292,10 @@ def executar(fontes, rps, modo="organicas", max_documentos=0):
     return bool(erros)
 
 
-def catalogo_sigi(rps):
+def catalogo_sigi():
     ibge = json.loads((RAIZ / "_indice/ibge-municipios.json").read_text())
     lookup = {(normalizar_chave(x["nome"]), x["regiao-imediata"]["regiao-intermediaria"]["UF"]["sigla"]): str(x["id"]) for x in ibge}
-    rede = Rede(rps=rps)
+    rede = Rede()
     pasta = RAIZ / "_indice/organicas-sapl/sigi"
     url = "https://sigi.interlegis.leg.br/api/servicos/"
     registros = []
@@ -335,18 +336,17 @@ def catalogo_sigi(rps):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--catalogo-sigi", action="store_true", help="captura catálogo oficial de candidatos, sem baixar normas")
-    ap.add_argument("--rps", type=float, default=1)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--modo", choices=["organicas", "legislacao"], default="organicas")
     ap.add_argument("--max-documentos", type=int, default=0, help="limita novas conversões; índice permanece completo")
     ap.add_argument("--host", help="reexecuta uma fonte já identificada")
     ap.add_argument("--descobrir", metavar="HOST", help="valida um SAPL oficial e registra sua identidade IBGE")
     a = ap.parse_args()
+    ritmo.definir_rps(a.rps)
     if a.max_documentos < 0:
         ap.error("max-documentos deve ser não negativo")
-    if not 0 < a.rps <= 4:
-        ap.error("rps deve ser maior que zero e no máximo 4")
     if a.catalogo_sigi:
-        catalogo_sigi(a.rps)
+        catalogo_sigi()
         raise SystemExit(0)
     registro_path = RAIZ / "_indice/organicas-sapl/municipios.json"
     fontes = list(FONTES)
@@ -357,7 +357,7 @@ if __name__ == "__main__":
         if not re.fullmatch(r"[a-z0-9.-]+\.(?:leg|gov)\.br", a.descobrir):
             ap.error("informe um host oficial .leg.br ou .gov.br; identidade da casa será confrontada com IBGE")
         url = f"https://{a.descobrir}/api/base/casalegislativa/"
-        st, bruto, _ = rede_host(a.descobrir, a.rps).get(url, tentativas=1)
+        st, bruto, _ = rede_host(a.descobrir).get(url, tentativas=1)
         if st != 200:
             ap.error(f"fonte indisponível: HTTP {st}")
         casas = json.loads(bruto)["results"]
@@ -369,4 +369,4 @@ if __name__ == "__main__":
     fontes = list(dict.fromkeys(fontes))
     if a.host and not any(f[2] == a.host for f in fontes):
         ap.error("host não identificado; use --descobrir")
-    raise SystemExit(executar([f for f in fontes if not a.host or f[2] == a.host], a.rps, a.modo, a.max_documentos))
+    raise SystemExit(executar([f for f in fontes if not a.host or f[2] == a.host], a.modo, a.max_documentos))

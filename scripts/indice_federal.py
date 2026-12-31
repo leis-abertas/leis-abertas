@@ -31,6 +31,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import Limitador  # noqa: E402
+import ritmo
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "federal"))
 INDICE = os.path.join(RAIZ, "_indice")
@@ -173,12 +174,13 @@ def main():
     ap.add_argument("--de", type=int, default=0, help="ano inicial; vazio = o primeiro de cada série")
     ap.add_argument("--ate", type=int, default=dt.date.today().year)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--rps", type=float, default=3)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--refazer", action="store_true", help="ignora o cache por ano e busca tudo de novo")
     a = ap.parse_args()
+    ritmo.definir_rps(a.rps)
 
-    if not 0 < a.rps <= 4 or a.workers <= 0:
-        ap.error("rps deve ser positivo e no máximo4; workers deve ser positivo")
+    if a.workers <= 0:
+        ap.error("workers deve ser positivo")
     if a.ate > dt.date.today().year or (a.de and a.de > a.ate):
         ap.error("intervalo de anos inválido")
     tipos = [t.strip().upper() for t in a.tipos.split(",") if t.strip()] or list(TIPOS)
@@ -186,7 +188,7 @@ def main():
     if desconhecidos:
         ap.error(f"tipo não conhecido: {', '.join(desconhecidos)}. Conhecidos: {', '.join(TIPOS)}")
 
-    limite = Limitador(a.rps)
+    limite = Limitador()
     os.makedirs(INDICE, exist_ok=True)
     for tipo in tipos:
         anos = range(max(a.de or TIPOS[tipo], TIPOS[tipo]), a.ate + 1)

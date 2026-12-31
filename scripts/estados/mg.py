@@ -35,7 +35,7 @@ TIPOS = {
     "DSN": ("decretos-nao-numerados", "Decreto (não numerado)"),
     "DLB": ("deliberacoes", "Deliberação"),
 }
-rede = Rede(rps=4)
+rede = Rede()
 bloqueado = threading.Event()
 
 

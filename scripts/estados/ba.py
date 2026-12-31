@@ -36,7 +36,7 @@ CATEGORIAS = {
     "26": ("portarias", "Portaria"),
     "92": ("instrucoes-normativas", "Instrução Normativa"),
 }
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def indice(refazer=False):

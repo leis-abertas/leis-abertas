@@ -13,6 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from baixar_federal import carregar_indice,montar,numero_oficial
 from baixar_rsf_coletaneas import MESES
 from comum import Rede,yaml_str
+import ritmo
 from html2md import convert
 
 RAIZ=Path(__file__).resolve().parent.parent/"federal"
@@ -41,8 +42,8 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("ids",nargs="+",type=int)
     a=ap.parse_args()
-    r=Rede(1)
-    opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    r=Rede()
+    opener=ritmo.criar_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     primario={(numero_oficial(d),montar(d)["data"]):(d,montar(d)) for d in carregar_indice({"RSF"})}
     for ident in a.ids:
         url="https://adm.senado.leg.br/normas/ui/pub/normaConsultada?0=&idNorma="+str(ident)

@@ -1,6 +1,6 @@
 """Coleta resoluções da Câmara na busca oficial e textos Legin, com cache e retomada.
 
-    python3 -I scripts/baixar_camara.py --rps 2 --workers 4
+    python3 -I scripts/baixar_camara.py --workers 4
 """
 import argparse
 import datetime as dt
@@ -22,6 +22,7 @@ from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import Rede, decodificar, yaml_str, texto_pdf_para_md
+import ritmo
 from html2md import convert
 
 RAIZ = Path(__file__).resolve().parent.parent / "federal"
@@ -424,7 +425,7 @@ def completar_urns():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=float, default=2)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--completar-urns", action="store_true")
     ap.add_argument("--pendencias", action="store_true")
@@ -435,6 +436,7 @@ def main():
     ap.add_argument("--tipo", choices=TIPOS, default="camara")
     ap.add_argument("--auditar-indices", action="store_true", help="corrige cobertura dos índices em cache sem rede")
     a = ap.parse_args()
+    ritmo.definir_rps(a.rps)
     if a.completar_urns:
         return completar_urns()
     if a.auditar_indices:
@@ -446,9 +448,9 @@ def main():
             gravar_json(path, resumo)
             print(path.parent.name, resumo["documentos_unicos"], "/", resumo["total_fonte"], resumo["estado"], flush=True)
         return
-    if not 0 < a.rps <= 4 or a.workers < 1:
-        ap.error("rps deve estar entre 0 e 4; workers deve ser positivo")
-    rede = Rede(a.rps)
+    if a.workers < 1:
+        ap.error("workers deve ser positivo")
+    rede = Rede()
     if a.reparar_falhas:
         return reparar_falhas(rede, a.tipo)
     if a.pendencias:

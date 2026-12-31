@@ -47,7 +47,7 @@ def consultar_host(host):
     with trava.open('a') as f:
         try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return {'host':host,'estado':'pendente_coletor_ativo','anexos':[],'evidencias':[]}
-        rede=Rede(rps=1);pagina=1;vistos=set();anexos={};evidencias=[];total=None
+        rede=Rede();pagina=1;vistos=set();anexos={};evidencias=[];total=None
         try:
             while pagina:
                 if pagina in vistos:raise ValueError('paginação cíclica')

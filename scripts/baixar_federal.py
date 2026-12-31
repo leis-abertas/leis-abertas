@@ -5,7 +5,7 @@ Texto: versão compilada vigente ("Current") quando existe; senão Original ante
 Decretos com apenas errata ou sem artigo próprio ficam pendentes de revisão da íntegra.
 Retomável: pula normas cujo .md já existe. HTML bruto fica em federal/_fonte (gzip).
 
-Uso: python3 -I scripts/baixar_federal.py [--limite N] [--tipos LEI,LCP,...] [--workers 4] [--rps 4]
+Uso: python3 -I scripts/baixar_federal.py [--limite N] [--tipos LEI,LCP,...] [--workers 4]
 """
 import argparse
 import datetime as dt
@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import AVISO_OCR, AVISO_SEM_TEXTO, extrair_texto, ocr_pdf, texto_pdf_para_md  # noqa: E402
+import ritmo
 from html2md import convert  # noqa: E402
 from integridade_html_federal import Visivel
 from integridade_anexos_decreto import anexo_proprio_ausente
@@ -72,8 +73,8 @@ TIPOS = {
 class Limitador:
     """Limita requisições por segundo entre todas as threads."""
 
-    def __init__(self, rps):
-        self.intervalo = 1.0 / rps
+    def __init__(self, rps=None):
+        self.intervalo = 1.0 / rps if rps else 0
         self.prox = time.monotonic()
         self.lock = threading.Lock()
 
@@ -429,11 +430,12 @@ def main():
     ap.add_argument("--limite", type=int, default=0)
     ap.add_argument("--tipos", default=None)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--rps", type=float, default=4)
+    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     ap.add_argument("--amostra", default="", help="lista de normas do Senado (ex.: LEI-10406-2002-01-10,...)")
     a = ap.parse_args()
-    if not 0 < a.rps <= 4 or a.workers <= 0:
-        ap.error("rps deve estar entre0 e4; workers deve ser positivo")
+    ritmo.definir_rps(a.rps)
+    if a.workers <= 0:
+        ap.error("workers deve ser positivo")
     try:
         tipos = set(a.tipos.split(",")) if a.tipos is not None else set()
         expandir_tipos(tipos)
@@ -441,7 +443,8 @@ def main():
         ap.error(str(exc))
     if a.auditar_numeros or a.completar_numeros:
         return completar_numeros(a.completar_numeros)
-    LIMITE = Limitador(a.rps)
+    ritmo.definir_rps(a.rps)
+    LIMITE = Limitador()
 
     try:
         itens = carregar_indice(tipos)

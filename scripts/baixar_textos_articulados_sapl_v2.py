@@ -65,7 +65,7 @@ def executar(host, folder, reference):
     if not re.fullmatch(r'[a-z0-9.-]+\.leg\.br', host):
         raise ValueError('Host deve vir do catálogo oficial .leg.br')
     folder = folder.resolve()
-    rede = rede_host(host, 1)
+    rede = rede_host(host)
     cache = ROOT / 'municipais/_fonte/texto-articulado-sapl' / host
     cache.mkdir(parents=True, exist_ok=True)
     folder.mkdir(parents=True, exist_ok=True)

@@ -27,7 +27,7 @@ VIEWS = {
 NAVEGACAO = {"Sair", "Editar", "Excluir", "Novo Anexo", "Sair | Editar | Excluir | Novo Anexo"}
 MESES = {m: i for i, m in enumerate(
     "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1)}
-rede = Rede(rps=3)
+rede = Rede()
 
 
 def indice(refazer=False):

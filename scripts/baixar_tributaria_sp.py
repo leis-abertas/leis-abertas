@@ -57,7 +57,7 @@ def main():
     if destino.exists():
         print('já existente', destino)
         return
-    rede = Rede(rps=1)
+    rede = Rede()
     def capturar(url, nome):
         p = pasta / nome
         if not p.exists():

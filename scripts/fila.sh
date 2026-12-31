@@ -24,9 +24,9 @@ senado)
   while pgrep -f "baixar_federal.py --tipos DLG" > /dev/null; do sleep 60; done
 
   # Da série menor para a maior: as resoluções fecham em minutos, os decretos levam um dia.
-  python3 -I scripts/baixar_federal.py --tipos RSF,RCN,RRC --workers 4 --rps 4
-  python3 -I scripts/baixar_federal.py --tipos DEC-sn      --workers 4 --rps 4
-  python3 -I scripts/baixar_federal.py --tipos DEC-n       --workers 4 --rps 4
+  python3 -I scripts/baixar_federal.py --tipos RSF,RCN,RRC --workers 4
+  python3 -I scripts/baixar_federal.py --tipos DEC-sn      --workers 4
+  python3 -I scripts/baixar_federal.py --tipos DEC-n       --workers 4
   ;;
 
 dou)
@@ -38,7 +38,7 @@ dou)
   ANO="$DE"
   FALHOU=0
   while [ "$ANO" -ge "$ATE" ]; do
-    if python3 -I scripts/baixar_dou.py --de "$ANO-01-01" --ate "$ANO-12-31" --workers 4 --rps 3; then
+    if python3 -I scripts/baixar_dou.py --de "$ANO-01-01" --ate "$ANO-12-31" --workers 4; then
       :
     else
       CODIGO=$?

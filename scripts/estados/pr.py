@@ -18,6 +18,7 @@ import urllib.error
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
+import ritmo  # noqa: E402
 
 UF = "PR"
 B = "https://www.legislacao.pr.gov.br/legislacao"
@@ -32,8 +33,8 @@ TIPOS = {
     "13": ("resolucoes", "Resolução", "res"),
     "14": ("portarias", "Portaria", "port"),
 }
-rede = Rede(rps=1)  # o WAF já devolveu 403 a partir da segunda requisição; mantém-se devagar
-_sessao = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+rede = Rede()  # o WAF já devolveu 403 a partir da segunda requisição
+_sessao = ritmo.criar_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 LINHA = re.compile(
     r"codAto=(\d+)&indice.*?_epigrafeAto\">(.*?)</div>.*?_descricaoItemAto\">(.*?)</div>.*?_dataPublicacao\">(.*?)</div>",
     re.S,

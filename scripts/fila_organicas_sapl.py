@@ -13,6 +13,8 @@ import time
 from urllib.parse import urlsplit
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+import ritmo  # noqa: E402
 
 def guardar_resultado(arq, estado, item, resultado):
     resultado.update({"codigo_ibge": item["codigo_ibge"], "verificado_em": dt.datetime.now().isoformat()})
@@ -32,7 +34,9 @@ def executar_host(host, itens, modo, pasta):
             log.write(f"\nFONTE {host} IBGE {item['codigo_ibge']}\n")
             log.flush()
             r = subprocess.run([sys.executable, "-I", str(RAIZ / "scripts/baixar_organicas_sapl.py"),
-                                "--descobrir", host, "--rps", "1", "--modo", modo], stdout=log, stderr=log)
+                                "--descobrir", host, "--modo", modo], stdout=log, stderr=log)
+            if r.returncode == ritmo.CODIGO_PARADA:
+                break  # sem registro: a próxima rodada tenta de novo
             resultados.append((item, {"estado": "execução concluída" if r.returncode == 0 else "execução parcial; revisar falhas",
                                       "exit_code": r.returncode, "url": item["url"]}))
     return resultados
@@ -69,7 +73,7 @@ def executar_paralelo(candidatos, arq, estado, args, pasta):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--trabalhadores", type=int, default=1, help="1 a 4 hosts distintos; cada host a 1 rps")
+    ap.add_argument("--trabalhadores", type=int, default=1, help="1 a 4 hosts distintos; cada um no ritmo do intervalos.json")
     ap.add_argument("--modo", choices=["organicas", "legislacao"], default="organicas")
     ap.add_argument("--aguardar-pid", type=int)
     ap.add_argument("--limite-fontes", type=int, default=0)
@@ -119,7 +123,9 @@ def main():
                 log.write(f"\nFONTE {host} IBGE {item['codigo_ibge']}\n")
                 log.flush()
                 r = subprocess.run([sys.executable, "-I", str(RAIZ / "scripts/baixar_organicas_sapl.py"),
-                                    "--descobrir", host, "--rps", "1", "--modo", a.modo], stdout=log, stderr=log)
+                                    "--descobrir", host, "--modo", a.modo], stdout=log, stderr=log)
+            if r.returncode == ritmo.CODIGO_PARADA:
+                continue  # sem registro: a próxima rodada tenta de novo
             resultado = {"estado": "execução concluída" if r.returncode == 0 else "execução parcial; revisar falhas",
                          "exit_code": r.returncode, "url": item["url"]}
             rodadas += 1

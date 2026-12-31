@@ -25,7 +25,7 @@ DOCUMENTOS = [
 
 
 def main():
-    rede = Rede(1)
+    rede = Rede()
     cache = RAIZ / "_fonte" / "regimentos"
     cache.mkdir(parents=True, exist_ok=True)
     for slug, titulo, numero, data, url, atualizado, artigo_final in DOCUMENTOS:

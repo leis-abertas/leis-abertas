@@ -12,6 +12,7 @@ from unittest import mock
 
 import baixar_municipal as municipal
 import reconciliar_diarios_municipais as reconciliar
+from classificador_municipal import cabecalho_normativo_pendente
 
 DADOS = Path(__file__).resolve().parent / "dados/classificador_municipal"
 IBGE = [{"nome": "Lapa", "regiao-imediata": {"regiao-intermediaria": {"UF": {"sigla": "PR"}}}}]
@@ -119,12 +120,20 @@ class ResultadoDaClassificacao(unittest.TestCase):
                            "cabecalho": "LEI Nº 8 que trata de assunto citado,"}], sem_revisao["falhas"])
         self.assertEqual([], com_revisao["falhas"])
 
+    def test_cabecalho_pendente_em_qualquer_posicao_do_ato(self):
+        for antes in ("", "Art. 1º x\n", "\n", "Art. 1º x\n\n", "\n\f"):
+            with self.subTest(antes=antes):
+                self.assertEqual("LEI Nº 8 citada,", cabecalho_normativo_pendente(antes + "LEI Nº 8 citada,"))
+        self.assertEqual("", cabecalho_normativo_pendente("\nArt. 1º Texto.\n"))
+
     def test_coletor_para_no_primeiro_erro_e_mantem_o_ja_gravado(self):
         casos = {
             "Art. 1º Texto.\nLEI Nº 8 citada,\n":
                 "cabeçalho normativo não reconhecido, código D2: LEI Nº 8 citada,",
             "ESTADO DE SANTA CATARINA\n" + LEI.format(n=2):
                 "município sem correspondência exata no cadastro IBGE da UF",
+            "\nLEI Nº 8 citada,\n":
+                "cabeçalho normativo não reconhecido, código D2: LEI Nº 8 citada,",
             "RESOLUÇÃO Nº 7 – CMAS\nArt. 1º Sem ano.\n":
                 "ano da norma não determinado na epígrafe; exige revisão da assinatura",
         }

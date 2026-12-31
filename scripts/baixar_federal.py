@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletor import Coletor  # noqa: E402
-from comum import AVISO_OCR, AVISO_SEM_TEXTO, extrair_texto, ocr_pdf, texto_pdf_para_md  # noqa: E402
+from comum import AVISO_OCR, AVISO_SEM_TEXTO, FalhaDoOcr, extrair_texto, ocr_pdf, texto_pdf_para_md  # noqa: E402
 import copia_federal
 import copia_original
 import ritmo
@@ -301,7 +301,11 @@ def processar(d, *, revisao_identidade=False):
     if html.startswith(b"%PDF"):
         _, texto = extrair_texto(html, url)
         if not re.search(r"\bArt\.?\s*\d", texto, re.I):
-            reconhecido = ocr_pdf(html)
+            try:
+                reconhecido = ocr_pdf(html)
+            except FalhaDoOcr as e:
+                return "sem_texto", info["slug"], {"id": d["id"], "norma": d["norma"], "urn": urn,
+                                                   "url": url, "motivo": str(e)}
             if re.search(r"\bArt\.?\s*\d", reconhecido, re.I):
                 texto = reconhecido
                 corpo = AVISO_OCR + texto_pdf_para_md(texto)

@@ -29,7 +29,7 @@ let doc = ehPDF ? PDFDocument(url: entrada) : nil
 let fonteImagem = ehPDF ? nil : CGImageSourceCreateWithURL(entrada as CFURL, nil)
 guard doc != nil || fonteImagem != nil else {
     FileHandle.standardError.write("documento não reconhecido\n".data(using: .utf8)!)
-    exit(2)
+    exit(3)  // CODIGO_DOCUMENTO_ILEGIVEL em comum.py: defeito do arquivo, não do OCR
 }
 
 /// Procura a calha entre duas colunas e devolve sua posição em x (0 a 1), ou nil se a página for
@@ -75,23 +75,29 @@ let escala: CGFloat = 2.5  // ~180 dpi: bom equilíbrio entre precisão e tempo
 var saida = ""
 
 let paginas = doc?.pageCount ?? fonteImagem.map { CGImageSourceGetCount($0) } ?? 0
+/// Uma página que falha derruba a execução: pulá-la publicaria o documento incompleto (issue #5).
+func falhar(_ pagina: Int, _ causa: String) -> Never {
+    FileHandle.standardError.write("OCR página \(pagina + 1): \(causa)\n".data(using: .utf8)!)
+    exit(1)
+}
+
 for i in 0..<paginas {
     let imagem: CGImage
     if let fonte = fonteImagem {
-        guard let original = CGImageSourceCreateImageAtIndex(fonte, i, nil) else { continue }
+        guard let original = CGImageSourceCreateImageAtIndex(fonte, i, nil) else { falhar(i, "quadro da imagem ilegível") }
         imagem = original
     } else {
-    guard let pagina = doc?.page(at: i) else { continue }
+    guard let pagina = doc?.page(at: i) else { falhar(i, "página ilegível") }
     let caixa = pagina.bounds(for: .mediaBox)
     let largura = Int(caixa.width * escala), altura = Int(caixa.height * escala)
     guard let ctx = CGContext(data: nil, width: largura, height: altura, bitsPerComponent: 8, bytesPerRow: 0,
                               space: CGColorSpaceCreateDeviceRGB(),
-                              bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { continue }
+                              bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { falhar(i, "sem contexto para desenhar") }
     ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
     ctx.fill(CGRect(x: 0, y: 0, width: largura, height: altura))
     ctx.scaleBy(x: escala, y: escala)
     pagina.draw(with: .mediaBox, to: ctx)
-    guard let renderizada = ctx.makeImage() else { continue }
+    guard let renderizada = ctx.makeImage() else { falhar(i, "página não renderizada") }
     imagem = renderizada
     }
 
@@ -102,8 +108,7 @@ for i in 0..<paginas {
     do {
         try VNImageRequestHandler(cgImage: imagem, options: [:]).perform([pedido])
     } catch {
-        FileHandle.standardError.write("OCR página \(i + 1): \(error)\n".data(using: .utf8)!)
-        continue
+        falhar(i, "\(error)")
     }
 
     let observacoes = pedido.results ?? []

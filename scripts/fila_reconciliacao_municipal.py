@@ -9,6 +9,9 @@ import subprocess
 import sys
 import datetime as dt
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from classificador_municipal import ARQUIVOS, CLASSIFICADOR_SHA  # noqa: E402
+
 REPO=Path(__file__).resolve().parent.parent
 
 
@@ -67,9 +70,9 @@ def main():
         dados=json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
         inventario=json.loads(a.inventario.read_text())
         fingerprints={p:sha(REPO/"scripts"/p) for p in
-                      ("baixar_municipal.py","extrair_diario_municipal.py","reconciliar_diarios_municipais.py")}
+                      ("baixar_municipal.py","extrair_diario_municipal.py","reconciliar_diarios_municipais.py",
+                       *(arquivo.name for arquivo in ARQUIVOS))}
         versao="".join(fingerprints.values())
-        classificador=fingerprints["baixar_municipal.py"]
         tarefas=[]
         falhas_preflight=0
         for e in inventario["edicoes"]:
@@ -97,7 +100,7 @@ def main():
                 chave=pendentes[futuro]
                 try:registro=futuro.result()
                 except Exception as erro:registro={"estado":"falha de preparação","erro":str(erro)}
-                registro["sha256_classificador"]=classificador
+                registro["sha256_classificador"]=CLASSIFICADOR_SHA
                 registro["sha256_extrator"]=fingerprints["extrair_diario_municipal.py"]
                 registro["sha256_reconciliador"]=fingerprints["reconciliar_diarios_municipais.py"]
                 registro["sha256_pipeline"]=hashlib.sha256(versao.encode()).hexdigest()

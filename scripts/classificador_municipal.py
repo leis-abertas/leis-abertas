@@ -1,0 +1,323 @@
+"""Tudo o que decide o resultado da classificação de uma edição de diário municipal.
+
+Só usa a biblioteca padrão e o `vocabulario`, sem rede nem escrita: o `CLASSIFICADOR_SHA` é o
+SHA-256 desses dois arquivos, e uma mudança neles faz as normas já gravadas pedirem reconciliação.
+O que não decide o resultado (rede, calendário, caminho, cabeçalho) fica em `baixar_municipal`.
+"""
+import datetime as dt
+import hashlib
+import re
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+import vocabulario
+from vocabulario import CANONICO, normalizar_chave
+
+ARQUIVOS = (Path(__file__), Path(vocabulario.__file__))
+CLASSIFICADOR_SHA = hashlib.sha256(b"".join(arquivo.read_bytes() for arquivo in ARQUIVOS)).hexdigest()
+
+PENDENTE = "cabeçalho normativo não reconhecido; revisão obrigatória"
+SEM_MUNICIPIO = "norma sem cabeçalho municipal confirmado"
+FORA_DO_CADASTRO = "município sem correspondência exata no cadastro IBGE da UF"
+SEM_ANO = "ano da norma não determinado na epígrafe; exige revisão da assinatura"
+
+UFS = {
+    "acre": "AC", "alagoas": "AL", "amapa": "AP", "amazonas": "AM", "bahia": "BA", "ceara": "CE",
+    "distrito federal": "DF", "espirito santo": "ES", "goias": "GO", "maranhao": "MA",
+    "mato grosso": "MT", "mato grosso do sul": "MS", "minas gerais": "MG", "para": "PA",
+    "paraiba": "PB", "parana": "PR", "pernambuco": "PE", "piaui": "PI", "rio de janeiro": "RJ",
+    "rio grande do norte": "RN", "rio grande do sul": "RS", "rondonia": "RO", "roraima": "RR",
+    "santa catarina": "SC", "sao paulo": "SP", "sergipe": "SE", "tocantins": "TO",
+}
+
+# Só o que é norma. A edição municipal é dominada por extrato de contrato, aviso de licitação,
+# portaria de nomeação e resultado de concurso — nenhum deles é norma de caráter geral.
+TIPOS = [
+    (re.compile(r"^LEI\s+COMPLEMENTAR\s+N", re.I), "lei complementar"),
+    (re.compile(r"^LEI\s+ORG[ÂA]NICA", re.I), "lei organica"),
+    (re.compile(r"^EMENDA\s+[ÀA]\s+LEI\s+ORG[ÂA]NICA", re.I), "emenda a lei organica"),
+    (re.compile(r"^LEI\s+(?:(?:MUNICIPAL|ORDIN[ÁA]RIA)\s+)?N", re.I), "lei ordinaria"),
+    (re.compile(r"^DECRETO\s+LEGISLATIVO\s+N", re.I), "decreto legislativo"),
+    (re.compile(r"^RESOLU[ÇC][ÃA]O\s+N", re.I), "resolucao"),
+    (re.compile(r"^DECRETO\s+(?:MUNICIPAL\s+)?N", re.I), "decreto"),
+]
+
+CODIGO = re.compile(r"^Código Identificador:\s*(\w+)\s*$", re.M)
+# Os cabeçalhos variam por diário: "ESTADO DE MINAS GERAIS", "ESTADO DO RIO GRANDE DO SUL",
+# "ESTADO DA BAHIA"; e "PREFEITURA MUNICIPAL DO CARPINA" ao lado de "MUNICÍPIO DE ALEXÂNIA-GO".
+# A preposição entra como D[AEO]S? e o nome do estado é validado contra UFS — assim uma linha que
+# só começa igual ("ESTADO DE GOIÁS, E A EMPRESA...") não vira cabeçalho.
+ENTIDADE = re.compile(r"^(?:PREFEITURA\s+DO\s+MUNIC[ÍI]PIO|PREFEITURA\s+MUNICIPAL|PREFEITURA|MUNIC[ÍI]PIO|C[ÂA]MARA\s+MUNICIPAL"
+                      r"|C[ÂA]MARA|GOVERNO\s+MUNICIPAL)\s+D[AEO]S?\s+(.+?)\s*$", re.M)
+ESTADO = re.compile(r"^ESTADO\s+D[AEO]S?\s+(.+?)\s*$", re.M)
+# "ALEXÂNIA-GO", "SÃO PAULO/SP": a sigla do estado no fim do nome do município
+SUFIXO_UF = re.compile(r"\s*[-/]\s*[A-Z]{2}\s*$")
+NUMERO = re.compile(r"\bN[.ºo°\s]{0,4}(\d[\d.]*)", re.I)
+DATA_EXTENSO = re.compile(r"(\d{1,2})\s+DE\s+([A-ZÀ-Ÿa-zà-ÿ]+)\s+DE\s+(\d{4})", re.I)
+DATA_BARRA = re.compile(r"\b(\d{1,4})\s*/\s*(\d{4})\b")
+MESES = {m: i + 1 for i, m in enumerate(
+    "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split())}
+
+
+def chaves_municipio(nome):
+    nome = re.sub(r"['’‘´ʼ]\s*", "'", nome)
+    formas = {nome, nome.replace("'", "")}
+    # Grafia expandida dos nomes oficiais D'Oeste encontrada nos próprios diários.
+    formas.add(re.sub(r"\bD'OESTE\b", "DO OESTE", nome, flags=re.I))
+    return {normalizar_chave(x) for x in formas}
+
+
+def cadastro_por_uf(registros):
+    """{UF: {chave: NOME OFICIAL}} a partir dos registros de municípios do IBGE."""
+    cadastro = {}
+    for registro in registros:
+        regiao = registro.get("microrregiao")
+        uf = regiao["mesorregiao"]["UF"]["sigla"] if regiao else registro["regiao-imediata"]["regiao-intermediaria"]["UF"]["sigla"]
+        for chave in chaves_municipio(registro["nome"]):
+            nomes = cadastro.setdefault(uf, {})
+            if chave in nomes and nomes[chave] != registro["nome"].upper():
+                raise RuntimeError("alias IBGE ambíguo: " + chave)
+            nomes[chave] = registro["nome"].upper()
+    return cadastro
+
+
+def municipio_oficial(municipios, uf, candidato, prefixo=False):
+    nomes = municipios.get(uf, {})
+    chaves = chaves_municipio(SUFIXO_UF.sub("", candidato))
+    encontrados = {nomes[c] for c in chaves if c in nomes}
+    if len(encontrados) == 1:
+        return encontrados.pop()
+    chave = max(chaves, key=len)
+    if prefixo:
+        candidatos = [n for n in nomes if chave.startswith(n + " ")]
+        if candidatos:
+            return nomes[max(candidatos, key=len)]
+    return None
+
+
+def atos(texto, municipios):
+    """Divide a edição em atos, carregando a UF e o município da seção corrente."""
+    uf = municipio = None
+    pos = 0
+    for m in CODIGO.finditer(texto):
+        bloco = texto[pos:m.start()]
+        pos = m.end()
+        # Uma citação dentro da própria norma não pode mudar o município da seção.
+        titulo, _, inicio = epigrafe(bloco)
+        cabecalho = bloco[:inicio] if titulo else bloco
+        for e in ESTADO.finditer(cabecalho):
+            uf = UFS.get(normalizar_chave(e.group(1))) or uf
+        for e in ENTIDADE.finditer(cabecalho):
+            candidato = e.group(1)
+            proxima = cabecalho[e.end():].lstrip("\n").split("\n", 1)[0].strip()
+            nome = municipio_oficial(municipios, uf, candidato + " " + proxima) if proxima else None
+            municipio = nome or municipio_oficial(municipios, uf, candidato, prefixo=True)
+        yield uf, municipio, bloco, m.group(1)
+
+
+def linha_epigrafe(linhas, indice):
+    linha = linhas[indice].strip()
+    if re.search(r"\bDE(?:\s+\d{1,2}(?:\s+DE)?)?$", linha, re.I) and indice + 1 < len(linhas):
+        continuacao = linhas[indice + 1].strip()
+        if re.fullmatch(r"(?:\d{1,2}\s+DE\s+)?(?:[A-ZÀ-Ÿa-zà-ÿ]+\s+DE\s+)?\d{4}[.,]?", continuacao, re.I):
+            linha += " " + continuacao
+    return linha
+
+
+def epigrafe_contextual(linhas, indice):
+    linha=linhas[indice].strip()
+    if not re.fullmatch(r"LEI(?:\s+(?:MUNICIPAL|ORDIN[ÁA]RIA|COMPLEMENTAR))?\s+N[.ºo°\s]{0,4}\d[\d.]*/\d{4}(?:[-/][A-Z]+)?[.]?",linha,re.I):
+        return False
+    anterior="\n".join(linhas[:indice])
+    if re.search(r"^\s*(?:PORTARIA|AVISO|CONTRATO|CONSIDERANDO|RESOLVE|Art\.)\b",anterior,re.M|re.I):
+        return False
+    abertura=" ".join(linhas[indice+1:indice+18])
+    return bool(re.search(r"\bsanciono\b",abertura,re.I) and re.search(r"\bArt\.\s*1[º°.]?\b",abertura,re.I))
+
+
+def epigrafe(bloco):
+    """Epígrafe e posição original; repetições próprias podem completar seus metadados."""
+    pos = 0
+    linhas = bloco.split("\n")
+    for indice, bruta in enumerate(linhas):
+        linha = linha_epigrafe(linhas, indice)
+        if 6 <= len(linha) <= 200 and (e_epigrafe(linha) or epigrafe_contextual(linhas, indice)):
+            for padrao, chave in TIPOS:
+                if padrao.match(linha):
+                    numero = NUMERO.search(linha)
+                    if numero and not DATA_EXTENSO.search(linha):
+                        for proximo in range(indice + 1, min(indice + 9, len(linhas))):
+                            repetida = linha_epigrafe(linhas, proximo)
+                            if re.match(r"^(?:Art\.|CONSIDERANDO|RESOLVE|DECRETA|O PREFEITO)\b", repetida, re.I):
+                                break
+                            outro = NUMERO.search(repetida)
+                            if (padrao.match(repetida) and outro
+                                    and outro.group(1).replace(".", "") == numero.group(1).replace(".", "")
+                                    and DATA_EXTENSO.search(repetida) and e_epigrafe(repetida)):
+                                return repetida, chave, pos
+                    return linha, chave, pos
+        pos += len(bruta) + 1
+    return None, None, 0
+
+
+def cabecalho_normativo_pendente(bloco):
+    possivel = re.search(r"^\s*(?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d)", bloco, re.M|re.I)
+    return bloco[possivel.start():].splitlines()[0] if possivel else ""
+
+
+def cobertura_bloco(bloco):
+    titulo, _, inicio = epigrafe(bloco)
+    cabecalho = bloco[:inicio] if titulo else bloco[:600]
+    if re.search(r"^\s*ANEXO(?:\s+[ÚU]NICO|\s+[IVXLC\d]+)?\s*(?:[-–:]|$)", cabecalho, re.M|re.I):
+        return "anexo; documento vinculado ao ato principal, sem contagem como nova norma"
+    if re.search(r"^\s*EXTRATO\s+DE\s+(?:LEI|DECRETO|RESOLU[ÇC][ÃA]O)\b", cabecalho, re.M|re.I):
+        return "extrato; texto integral e anexos externos pendentes de verificação"
+    if re.search(r"^\s*(?:ERRATA|RETIFICA[ÇC][ÃA]O)\b", cabecalho, re.M|re.I):
+        return "retificação; não substitui a publicação integral do ato"
+    return ""
+
+
+def e_epigrafe(linha):
+    """Distingue a epígrafe de uma citação à mesma norma no meio de uma frase.
+
+    O texto corrido quebra onde calha, e uma linha pode começar em "Lei Orgânica do Município e
+    Constituição Federal, FAZ SABER que" — que casa com o padrão de tipo mas não é epígrafe
+    nenhuma. Duas exigências separam uma coisa da outra: a epígrafe municipal é escrita em caixa
+    alta, e traz o número da norma. A lei orgânica é a exceção ao número, porque não tem; dela se
+    exige, em troca, que a linha seja curta — citação costuma continuar a frase.
+    """
+    if linha != linha.upper():
+        # Certos diários mantêm LEI em caixa alta e escrevem somente a data em caixa mista.
+        # A frase deve encerrar na data, para não aceitar citações dentro de portarias.
+        if (not re.match(r"^(?:LEI|DECRETO|RESOLUÇÃO)\s+", linha)
+                or not NUMERO.search(linha)
+                or not DATA_EXTENSO.search(linha)
+                or not re.search(r"\b\d{4}[.,\s]*$", linha)):
+            return False
+    if NUMERO.search(linha) or DATA_BARRA.search(linha):
+        return True
+    return len(linha) <= 60 and not linha.rstrip().endswith((",", ";", ":", "E", "QUE", "DO", "DE"))
+
+
+def data_da_epigrafe(linha, ano_padrao):
+    m = DATA_EXTENSO.search(linha)
+    if m:
+        mes = MESES.get(normalizar_chave(m.group(2)))
+        if mes:
+            return f"{int(m.group(3)):04d}-{mes:02d}-{int(m.group(1)):02d}"
+    # "LEI MUNICIPAL Nº 4120/2026": só o ano é afirmado pela fonte
+    m = DATA_BARRA.search(linha)
+    if m and 1800 <= int(m.group(2)) <= ano_padrao:
+        return ""
+    return ""
+
+
+@dataclass(frozen=True)
+class Norma:
+    """Os campos calculados de um ato que vira arquivo."""
+    municipio: str
+    pasta: str
+    tipo_nome: str
+    numero: str
+    data: str
+    ano: str
+    data_na_fonte: str
+    observacao_data: str
+    corpo: str
+
+
+@dataclass(frozen=True)
+class Ato:
+    """A decisão sobre um ato. No máximo um entre `cobertura` (referência parcial), `erro` e
+    `norma` vem preenchido; nenhum deles quer dizer que o ato não é norma."""
+    codigo: str
+    uf: str | None
+    municipio: str | None
+    bloco: str
+    titulo: str | None
+    tipo: str | None
+    inicio: int
+    cobertura: str = ""
+    erro: str = ""
+    cabecalho: str = ""
+    norma: Norma | None = None
+
+    @property
+    def numero(self):
+        return numero_da_epigrafe(self.titulo)
+
+
+def numero_da_epigrafe(titulo):
+    numero = NUMERO.search(titulo or "")
+    return numero.group(1).replace(".", "") if numero else ""
+
+
+def data_da_assinatura(corpo, data_edicao):
+    """A última data de assinatura na segunda metade do ato que não passa da publicação."""
+    data = ""
+    for assinatura in DATA_EXTENSO.finditer(corpo):
+        prefixo = corpo[max(0, assinatura.start() - 80):assinatura.start()]
+        if assinatura.start() < len(corpo) / 2 or not re.search(r"(?:\bEm|,)\s*$", prefixo, re.I):
+            continue
+        candidata = data_da_epigrafe(assinatura.group(0), data_edicao.year)
+        try:
+            if candidata and dt.date.fromisoformat(candidata) <= data_edicao:
+                data = candidata
+        except ValueError:
+            pass
+    return data
+
+
+def data_do_ato(titulo, corpo, data_edicao):
+    """(data, data_na_fonte, observacao_data): uma data inválida na epígrafe é substituída."""
+    data = data_da_epigrafe(titulo, data_edicao.year)
+    if not data:
+        return "", "", ""
+    try:
+        invalida = dt.date.fromisoformat(data) > data_edicao
+    except ValueError:
+        invalida = True
+    if not invalida:
+        return data, "", ""
+    assinada = data_da_assinatura(corpo, data_edicao)
+    observacao = "Data da epígrafe posterior à publicação ou inválida; " + (
+        "data registrada conforme assinatura no corpo." if assinada else "data não determinada.")
+    return assinada, data, observacao
+
+
+def ano_do_ato(titulo, data, data_na_fonte):
+    if data:
+        return data[:4]
+    ano_citado = re.search(r"/(?:[A-Z.-]+/)*(\d{4})\b", titulo, re.I)
+    return ano_citado.group(1) if ano_citado else data_na_fonte[:4]
+
+
+def decidir(uf, municipio, bloco, codigo, municipios, data_edicao):
+    """A ordem das decisões: referência parcial, sem norma, erro, norma."""
+    titulo, tipo, inicio = epigrafe(bloco)
+    ato = Ato(codigo, uf, municipio, bloco, titulo, tipo, inicio)
+    cobertura = cobertura_bloco(bloco)
+    if cobertura:
+        return replace(ato, cobertura=cobertura)
+    if not titulo:
+        cabecalho = cabecalho_normativo_pendente(bloco)
+        return replace(ato, erro=PENDENTE, cabecalho=cabecalho) if cabecalho else ato
+    if not uf or not municipio:
+        return replace(ato, erro=SEM_MUNICIPIO)
+    oficial = municipio_oficial(municipios, uf, municipio)
+    if not oficial:
+        return replace(ato, erro=FORA_DO_CADASTRO)
+    corpo = bloco[inicio:]
+    data, data_na_fonte, observacao = data_do_ato(titulo, corpo, data_edicao)
+    ano = ano_do_ato(titulo, data, data_na_fonte)
+    if not ano:
+        return replace(ato, erro=SEM_ANO)
+    pasta, tipo_nome = CANONICO[tipo]
+    return replace(ato, norma=Norma(oficial, pasta, tipo_nome, ato.numero, data, ano, data_na_fonte,
+                                    observacao, re.sub(r"\n{3,}", "\n\n", corpo.strip())))
+
+
+def classificar(texto, municipios, data_edicao):
+    """Um `Ato` por "Código Identificador" da edição, na ordem do texto."""
+    for uf, municipio, bloco, codigo in atos(texto, municipios):
+        yield decidir(uf, municipio, bloco, codigo, municipios, data_edicao)

@@ -8,6 +8,7 @@ from unittest import mock
 
 import baixar_capitais_documentos as capitais
 import baixar_municipal as municipal
+from classificador_municipal import decidir
 import baixar_organicas_sapl as organicas
 from test_copia_original import PDF, SHA, Base, Cliente
 
@@ -33,8 +34,9 @@ class Diarios(Base):
 
     def gravar_duas(self):
         for codigo in ("A", "B"):
-            municipal.gravar("PR", "Lapa", "LEI Nº 1, DE 1 DE MARÇO DE 2025", "lei ordinaria", CORPO, codigo,
-                             dt.date(2026, 1, 2), "https://x")
+            bloco = f"LEI Nº 1, DE 1 DE MARÇO DE 2025\n{CORPO}\n"
+            ato = decidir("PR", "Lapa", bloco, codigo, municipal.MUNICIPIOS, dt.date(2026, 1, 2))
+            municipal.gravar(ato, dt.date(2026, 1, 2), "https://x")
         return sorted(self.pasta.glob("PR/**/*.md"))
 
     def test_um_envio_por_edicao_e_todas_as_normas_apontam_para_ele(self):

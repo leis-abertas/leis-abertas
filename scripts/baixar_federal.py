@@ -24,6 +24,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coletor import Coletor  # noqa: E402
 from comum import AVISO_OCR, AVISO_SEM_TEXTO, extrair_texto, ocr_pdf, texto_pdf_para_md  # noqa: E402
 import ritmo
 from html2md import convert  # noqa: E402
@@ -422,63 +423,75 @@ def completar_numeros(aplicar=False):
     return int(bool(conflitos))
 
 
+class ColetorFederal(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--auditar-numeros", action="store_true")
+        ap.add_argument("--completar-numeros", action="store_true")
+        ap.add_argument("--limite", type=int, default=0)
+        ap.add_argument("--tipos", default=None)
+        ap.add_argument("--workers", type=int, default=4)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--amostra", default="", help="lista de normas do Senado (ex.: LEI-10406-2002-01-10,...)")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["federal"]
+
+    def coletar(self, a):
+        global LIMITE
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+        if a.workers <= 0:
+            ap.error("workers deve ser positivo")
+        try:
+            tipos = set(a.tipos.split(",")) if a.tipos is not None else set()
+            expandir_tipos(tipos)
+        except ValueError as exc:
+            ap.error(str(exc))
+        if a.auditar_numeros or a.completar_numeros:
+            return completar_numeros(a.completar_numeros)
+        LIMITE = Limitador()
+
+        try:
+            itens = carregar_indice(tipos)
+        except ValueError as exc:
+            ap.error(str(exc))
+        if a.amostra:
+            alvo = set(a.amostra.split(","))
+            itens = [d for d in itens if d["norma"] in alvo]
+        # mais recentes primeiro: são as mais consultadas
+        itens.sort(key=lambda d: d["dataassinatura"][6:] + d["dataassinatura"][3:5] + d["dataassinatura"][:2], reverse=True)
+        if a.limite:
+            itens = itens[: a.limite]
+
+        falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
+        cont = {"ok": 0, "pulado": 0, "sem_texto": 0, "erro": 0}
+        inicio = time.time()
+        with ThreadPoolExecutor(a.workers) as ex, open(falhas_path, "a", encoding="utf-8") as falhas:
+            futs = {ex.submit(processar, d): d for d in itens}
+            for n, fut in enumerate(as_completed(futs), 1):
+                d = futs[fut]
+                try:
+                    status, slug, extra = fut.result()
+                except Exception as e:
+                    status, slug, extra = "erro", d["norma"], {"id": d["id"], "norma": d["norma"], "erro": str(e)[:300]}
+                cont[status] += 1
+                if extra:
+                    extra["status"] = status
+                    falhas.write(json.dumps(extra, ensure_ascii=False) + "\n")
+                    falhas.flush()
+                if n % 50 == 0 or n == len(itens):
+                    taxa = n / max(1, time.time() - inicio)
+                    resta = (len(itens) - n) / max(taxa, 1e-9)
+                    print(f"{n}/{len(itens)} {cont} ~{resta / 60:.0f} min restantes", flush=True)
+        print("FIM", cont, flush=True)
+
+
 def main():
-    global LIMITE
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--auditar-numeros", action="store_true")
-    ap.add_argument("--completar-numeros", action="store_true")
-    ap.add_argument("--limite", type=int, default=0)
-    ap.add_argument("--tipos", default=None)
-    ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--amostra", default="", help="lista de normas do Senado (ex.: LEI-10406-2002-01-10,...)")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
-    if a.workers <= 0:
-        ap.error("workers deve ser positivo")
-    try:
-        tipos = set(a.tipos.split(",")) if a.tipos is not None else set()
-        expandir_tipos(tipos)
-    except ValueError as exc:
-        ap.error(str(exc))
-    if a.auditar_numeros or a.completar_numeros:
-        return completar_numeros(a.completar_numeros)
-    LIMITE = Limitador()
-
-    try:
-        itens = carregar_indice(tipos)
-    except ValueError as exc:
-        ap.error(str(exc))
-    if a.amostra:
-        alvo = set(a.amostra.split(","))
-        itens = [d for d in itens if d["norma"] in alvo]
-    # mais recentes primeiro: são as mais consultadas
-    itens.sort(key=lambda d: d["dataassinatura"][6:] + d["dataassinatura"][3:5] + d["dataassinatura"][:2], reverse=True)
-    if a.limite:
-        itens = itens[: a.limite]
-
-    falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
-    cont = {"ok": 0, "pulado": 0, "sem_texto": 0, "erro": 0}
-    inicio = time.time()
-    with ThreadPoolExecutor(a.workers) as ex, open(falhas_path, "a", encoding="utf-8") as falhas:
-        futs = {ex.submit(processar, d): d for d in itens}
-        for n, fut in enumerate(as_completed(futs), 1):
-            d = futs[fut]
-            try:
-                status, slug, extra = fut.result()
-            except Exception as e:
-                status, slug, extra = "erro", d["norma"], {"id": d["id"], "norma": d["norma"], "erro": str(e)[:300]}
-            cont[status] += 1
-            if extra:
-                extra["status"] = status
-                falhas.write(json.dumps(extra, ensure_ascii=False) + "\n")
-                falhas.flush()
-            if n % 50 == 0 or n == len(itens):
-                taxa = n / max(1, time.time() - inicio)
-                resta = (len(itens) - n) / max(taxa, 1e-9)
-                print(f"{n}/{len(itens)} {cont} ~{resta / 60:.0f} min restantes", flush=True)
-    print("FIM", cont, flush=True)
+    return ColetorFederal().rodar()
 
 
 if __name__ == "__main__":

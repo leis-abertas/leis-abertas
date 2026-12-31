@@ -14,16 +14,15 @@ planejar. As duas coisas precisam de correção humana, por isso aparecem no fim
 import argparse
 import collections
 import datetime as dt
-import fnmatch
 import glob
 import os
 import sys
-import subprocess
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plano import FASES, PLANO, por_setor  # noqa: E402
 from pendencias_integralidade import carregar as carregar_pendencias
+from repositorios import faltando  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
@@ -40,7 +39,7 @@ def contar_md(caminho, pendentes=()):
     if not os.path.isdir(caminho):
         return 0
     n = 0
-    for dirpath, dirs, arquivos in os.walk(caminho):
+    for dirpath, dirs, arquivos in os.walk(caminho, followlinks=True):
         dirs[:] = [d for d in dirs if not d.startswith("_")]
         n += sum(1 for a in arquivos if eh_documento(a)
                  and os.path.relpath(os.path.join(dirpath, a), RAIZ) not in pendentes)
@@ -68,47 +67,10 @@ def medir(pendentes=()):
     return medidas, cobertas
 
 
-def medir_git(pendentes=()):
-    """Conta o index que será publicado, sem incluir downloads ainda não adicionados."""
-    saida = subprocess.check_output(["git", "ls-files", "--cached", "-z"], cwd=RAIZ)
-    arquivos = {p for p in saida.decode().split("\0") if eh_documento(p)
-                and not any(c.startswith(("_", ".")) for c in p.split("/"))}
-    arquivos.difference_update(pendentes)
-    contagem = collections.Counter()
-    for path in arquivos:
-        partes = path.split("/")
-        contagem[path] += 1
-        for n in range(1, len(partes)):
-            contagem["/".join(partes[:n])] += 1
-    por_profundidade = collections.defaultdict(list)
-    for path in contagem:
-        por_profundidade[path.count("/")].append(path)
-    medidas, cobertas = [], set()
-    for item in PLANO:
-        alvos = set()
-        for padrao in item.caminho.split(","):
-            padrao = padrao.strip()
-            if "*" in padrao:
-                alvos.update(p for p in por_profundidade[padrao.count("/")]
-                             if fnmatch.fnmatchcase(p, padrao))
-            elif padrao in contagem:
-                alvos.add(padrao)
-        medidas.append((item, sum(contagem[p] for p in alvos)))
-        cobertas.update(alvos)
-    achadas = collections.Counter()
-    for path in arquivos:
-        partes = path.split("/")
-        if len(partes) == 1:
-            continue
-        if not any("/".join(partes[:n]) in cobertas for n in range(1, len(partes))):
-            achadas["/".join(partes[:-1][:3])] += 1
-    return medidas, achadas
-
-
 def orfas(cobertas):
     """Pastas com .md que o plano não menciona — nome fora do padrão ou tipo não planejado."""
     achadas = collections.Counter()
-    for dirpath, dirs, arquivos in os.walk(RAIZ):
+    for dirpath, dirs, arquivos in os.walk(RAIZ, followlinks=True):
         dirs[:] = [d for d in dirs if not d.startswith(("_", "."))]
         if not any(eh_documento(a) for a in arquivos):
             continue
@@ -277,18 +239,24 @@ def markdown(medidas, achadas, pendentes=()):
     return "\n".join(L) + "\n"
 
 
+def exigir_links():
+    """Um relatório gravado sem algum repositório publicaria um total menor que o real."""
+    faltam = faltando(RAIZ)
+    if faltam:
+        sys.exit("não gravei: faltam os links " + ", ".join(faltam)
+                 + ". Rode scripts/ligar_repositorios.py ou use --conferir.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--conferir", action="store_true", help="só imprime o resumo, não grava arquivos")
-    ap.add_argument("--git-index", action="store_true", help="mede somente arquivos adicionados ao próximo commit")
     args = ap.parse_args()
 
-    pendentes = carregar_pendencias(RAIZ, args.git_index)
-    if args.git_index:
-        medidas, achadas = medir_git(pendentes)
-    else:
-        medidas, cobertas = medir(pendentes)
-        achadas = orfas(cobertas)
+    if not args.conferir:
+        exigir_links()
+    pendentes = carregar_pendencias(RAIZ)
+    medidas, cobertas = medir(pendentes)
+    achadas = orfas(cobertas)
     for setor, itens in por_setor().items():
         print(setor + ": " + resumo([(i, n) for i, n in medidas if i in itens]))
     print("\nTOTAL: " + resumo(medidas))

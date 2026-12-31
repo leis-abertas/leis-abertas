@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 from datas import data_do_texto as data_da_epigrafe
 
@@ -138,11 +139,19 @@ def processar(id_):
     return "ok", None
 
 
+class ColetorSC(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        ids = list(range(ID_MAX, 0, -1))
+        if "--inicio" in sys.argv:
+            inicio = int(sys.argv[sys.argv.index("--inicio") + 1])
+            ids = list(range(inicio, 0, -1))
+        elif len(sys.argv) > 1:
+            ids = [int(x) for x in sys.argv[1].split(",")] if "," in sys.argv[1] else ids[-int(sys.argv[1]):]
+        executar(UF, ids, processar, workers=3)
+
+
 if __name__ == "__main__":
-    ids = list(range(ID_MAX, 0, -1))
-    if "--inicio" in sys.argv:
-        inicio = int(sys.argv[sys.argv.index("--inicio") + 1])
-        ids = list(range(inicio, 0, -1))
-    elif len(sys.argv) > 1:
-        ids = [int(x) for x in sys.argv[1].split(",")] if "," in sys.argv[1] else ids[-int(sys.argv[1]):]
-    executar(UF, ids, processar, workers=3)
+    sys.exit(ColetorSC().rodar())

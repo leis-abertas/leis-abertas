@@ -9,6 +9,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from baixar_federal import carregar_indice, montar, numero_oficial
 from comum import yaml_str
 
@@ -63,29 +64,39 @@ def corpo_revisado():
     return r, corpo
 
 
+class ColetorRsf691978(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--auditar", action="store_true")
+        return ap.parse_args()
+
+    def destinos(self, args):
+        return ["federal"]
+
+    def coletar(self, args):
+        r, corpo = corpo_revisado()
+        candidatos = [d for d in carregar_indice({"RSF"}) if montar(d)["urn"] == r["urn"]]
+        assert len(candidatos) == 1
+        d = candidatos[0]
+        info = montar(d)
+        assert numero_oficial(d) == r["numero"] and info["data"] == r["data"]
+        path = Path(info["md"])
+        if args.auditar:
+            atual = path.read_text().split("---\n", 2)[2].strip().split("\n\n", 1)[1]
+            assert atual == corpo, path
+            print("auditado", path, sha(corpo.encode()))
+            return
+        if path.exists():
+            raise ValueError(f"destino existente; use --auditar: {path}")
+        meta = {"titulo": d["normaNome"], "tipo": info["nome"], "numero": numero_oficial(d), "data": info["data"], "data_publicacao": r["data_publicacao"], "ementa": d.get("ementa", ""), "urn": info["urn"], "revogada": None, "versao_texto": "publicação original no Diário do Congresso Nacional (Seção II), com documentos referidos", "metodo_extracao": "transcrição visual do ato; OCR dos documentos referidos integralmente revisto por confronto visual", "fonte": r["fonte"], "id_senado": d["id"], "paginas_fonte": "PDF16–24; impressas4676–4684", "sha256_pdf_fonte": r["sha256_pdf"], "sha256_texto": sha(corpo.encode()), "sha256_texto_normativo": r["sha256_texto_norma"], "baixado_em": dt.date.today().isoformat()}
+        cab = "---\n" + "".join(k + ": " + ("null" if v is None else yaml_str(str(v))) + "\n" for k, v in meta.items()) + "---\n"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(cab + "# " + d["normaNome"] + "\n\n" + corpo + "\n")
+        print("ok", path, len(corpo))
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--auditar", action="store_true")
-    args = ap.parse_args()
-    r, corpo = corpo_revisado()
-    candidatos = [d for d in carregar_indice({"RSF"}) if montar(d)["urn"] == r["urn"]]
-    assert len(candidatos) == 1
-    d = candidatos[0]
-    info = montar(d)
-    assert numero_oficial(d) == r["numero"] and info["data"] == r["data"]
-    path = Path(info["md"])
-    if args.auditar:
-        atual = path.read_text().split("---\n", 2)[2].strip().split("\n\n", 1)[1]
-        assert atual == corpo, path
-        print("auditado", path, sha(corpo.encode()))
-        return
-    if path.exists():
-        raise ValueError(f"destino existente; use --auditar: {path}")
-    meta = {"titulo": d["normaNome"], "tipo": info["nome"], "numero": numero_oficial(d), "data": info["data"], "data_publicacao": r["data_publicacao"], "ementa": d.get("ementa", ""), "urn": info["urn"], "revogada": None, "versao_texto": "publicação original no Diário do Congresso Nacional (Seção II), com documentos referidos", "metodo_extracao": "transcrição visual do ato; OCR dos documentos referidos integralmente revisto por confronto visual", "fonte": r["fonte"], "id_senado": d["id"], "paginas_fonte": "PDF16–24; impressas4676–4684", "sha256_pdf_fonte": r["sha256_pdf"], "sha256_texto": sha(corpo.encode()), "sha256_texto_normativo": r["sha256_texto_norma"], "baixado_em": dt.date.today().isoformat()}
-    cab = "---\n" + "".join(k + ": " + ("null" if v is None else yaml_str(str(v))) + "\n" for k, v in meta.items()) + "---\n"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(cab + "# " + d["normaNome"] + "\n\n" + corpo + "\n")
-    print("ok", path, len(corpo))
+    return ColetorRsf691978().rodar()
 
 
 if __name__ == "__main__":

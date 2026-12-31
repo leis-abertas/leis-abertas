@@ -25,6 +25,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coletor import Coletor  # noqa: E402
 from comum import Limitador, decodificar  # noqa: E402
 import ritmo
 from html2md import convert  # noqa: E402
@@ -330,32 +331,42 @@ def complementar_pendencias(maximo=0, tipos=None):
     return int(bool(cont["erro"]))
 
 
+class ColetorPlanalto(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--tipos", default="LEI-n,LCP")
+        ap.add_argument("--pendencias", action="store_true")
+        ap.add_argument("--limite", type=int, default=0)
+        ap.add_argument("--refazer", action="store_true")
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["federal"]
+
+    def coletar(self, a):
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas_planalto.jsonl"))
+        if a.pendencias:
+            return complementar_pendencias(a.limite, set(a.tipos.split(",")))
+        limite = Limitador()
+        cont = {"ok": 0, "pulado": 0, "erro": 0}
+        for doc in DOCUMENTOS:
+            try:
+                st = baixar(limite, *doc, refazer=a.refazer)
+            except Exception as e:
+                st = "erro"
+                print(f"  erro em {doc[1]}: {str(e)[:120]}", flush=True)
+                with open(os.path.join(RAIZ, "_falhas_planalto.jsonl"), "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"fonte": BASE + doc[2], "documento": doc[1], "erro": str(e)}, ensure_ascii=False) + "\n")
+            cont[st] += 1
+            print(f"{st:7} {doc[0]}/{doc[1]}", flush=True)
+        print("FIM", cont)
+        return 1 if cont["erro"] else 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--tipos", default="LEI-n,LCP")
-    ap.add_argument("--pendencias", action="store_true")
-    ap.add_argument("--limite", type=int, default=0)
-    ap.add_argument("--refazer", action="store_true")
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas_planalto.jsonl"))
-    if a.pendencias:
-        return complementar_pendencias(a.limite, set(a.tipos.split(",")))
-    limite = Limitador()
-    cont = {"ok": 0, "pulado": 0, "erro": 0}
-    for doc in DOCUMENTOS:
-        try:
-            st = baixar(limite, *doc, refazer=a.refazer)
-        except Exception as e:
-            st = "erro"
-            print(f"  erro em {doc[1]}: {str(e)[:120]}", flush=True)
-            with open(os.path.join(RAIZ, "_falhas_planalto.jsonl"), "a", encoding="utf-8") as f:
-                f.write(json.dumps({"fonte": BASE + doc[2], "documento": doc[1], "erro": str(e)}, ensure_ascii=False) + "\n")
-        cont[st] += 1
-        print(f"{st:7} {doc[0]}/{doc[1]}", flush=True)
-    print("FIM", cont)
-    return 1 if cont["erro"] else 0
+    return ColetorPlanalto().rodar()
 
 
 if __name__ == "__main__":

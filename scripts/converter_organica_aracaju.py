@@ -14,6 +14,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from comum import yaml_str
 from marcar_tachados_sapl_revisados import marcar
 
@@ -67,58 +68,66 @@ def preparar(layout, bbox, groups):
     return '\f'.join(result)+ '\f', proof
 
 
+class ColetorOrganicaAracaju(Coletor):
+    def destinos(self, argumentos):
+        return ["municipais/SE"]
+
+    def coletar(self, argumentos):
+        source = (ROOT/PDF).read_bytes()
+        plan_raw = (ROOT/PLAN).read_bytes()
+        if sha(source) != PDF_SHA or sha(plan_raw) != PLAN_SHA:
+            raise ValueError('Fonte ou plano visual mudou')
+        plan = json.loads(plan_raw)
+        review = ROOT/'municipais/_lotes/20261021-aracaju-inspecao-tachados/revisao-visual.json'
+        if sha(review.read_bytes()) != plan['sha256_revisao_visual']:
+            raise ValueError('Revisão visual mudou')
+        layout = subprocess.check_output(['/opt/homebrew/bin/pdftotext', '-layout', '-enc', 'UTF-8', str(ROOT/PDF), '-']).decode()
+        bbox = subprocess.check_output(['/opt/homebrew/bin/pdftotext', '-bbox-layout', '-enc', 'UTF-8', str(ROOT/PDF), '-'])
+        marked, proof = preparar(layout, bbox, plan['grupos'])
+        if '```' in marked or not re.search(r'Aracaju,\s*5 de abril de 1990\.', layout):
+            raise ValueError('Delimitador ou data literal não conferida')
+        ibge = next(c for c in json.loads((ROOT/'municipais/_indice/ibge-municipios.json').read_text()) if str(c['id']) == '2800308')
+        if ibge['nome'] != 'Aracaju' or ibge['regiao-imediata']['regiao-intermediaria']['UF']['sigla'] != 'SE':
+            raise ValueError('Identidade IBGE diverge')
+        target = ROOT/'municipais/SE/aracaju/lei-organica/1990/lei-organica-aracaju-1990.md'
+        if target.exists() or list(target.parent.parent.glob('**/*.md')):
+            raise ValueError('Lei Orgânica existente exige conciliação; não substituir')
+        title = 'Lei Orgânica do Município de Aracaju — compilação disponibilizada pela Câmara'
+        note = ('Nota de transcrição: a edição oficial reúne redações tachadas e não tachadas. '
+                'As 73 passagens com tachado confirmado visualmente estão delimitadas por rótulos explícitos com página e grupo; '
+                'os rótulos são contextuais e podem incluir pontuação ou letras de alínea associadas, sem afirmar que todo glifo seja atravessado pelo risco. '
+                'Todas as 107 páginas físicas, notas de alteração, revogação e efeitos, fólios, alíneas e valores foram mantidos. '
+                'A nota da Emenda nº 72/2023 na página 77 também aparece tachada na fonte e conserva essa distinção. '
+                'A grade de nomes e cargos da página 107 mantém seu alinhamento. '
+                'O [mapa visual](../../../../_lotes/20261021-aracaju-inspecao-tachados/revisao-visual.json) documenta a apresentação. '
+                'A marcação não decide vigência jurídica nem certifica atualização integral além do snapshot.\n\n')
+        body = note+'```text\n'+marked.replace('\f', '\n\n').rstrip('\n')+'\n```'
+        capture = json.loads((ROOT/'municipais/_fonte/capitais/aracaju/lei-organica-atualizada.fonte.json').read_text())
+        metadata = dict(titulo=title, tipo='Lei Orgânica', numero='', data='1990-04-05', municipio='Aracaju', uf='SE', codigo_ibge='2800308',
+                        origem_data='data literal de promulgação no fólio 106 do PDF oficial: Aracaju, 5 de abril de 1990',
+                        versao_texto='compilação oficial disponível no portal da Câmara, sem rótulo global de data de edição; inclui notas até a Emenda 73/2026, sem certificar que todas as alterações até essa data estejam incorporadas; redações tachadas preservadas com rótulos contextuais',
+                        fonte=capture['url'], sha256_fonte=PDF_SHA, sha256_texto=sha(body.encode()),
+                        capturado_em_fonte=capture['capturado_em'], fuso_dia_captura='não informado no timestamp original; dia literal preservado', baixado_em=capture['capturado_em'][:10])
+        output = '\n'.join(['---']+[k+': '+yaml_str(v) for k,v in metadata.items()]+['revogada: null','---','','# '+title,'',body,''])
+        out = ROOT/'municipais/_lotes/20261021-aracaju-lo'
+        out.mkdir(exist_ok=False)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('x') as f:
+            f.write(output)
+        (out/'extracao-integral.json.gz').write_bytes(gzip.compress(json.dumps(dict(layout_original=layout,bbox=bbox.decode(),layout_com_rotulos=marked),ensure_ascii=False).encode(),mtime=0))
+        (out/'prova-paginas.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
+        (out/'normas.paths.txt').write_text(str(target.relative_to(ROOT))+'\n')
+        manifest = dict(documento=str(target.relative_to(ROOT)), sha256=sha(target.read_bytes()), fonte=str(PDF), sha256_fonte=PDF_SHA,
+                        paginas=107, sequencia_nativa_igual_em=105, fluxos_visuais=[70,107], grupos_tachados_preservados=73,
+                        reversao='Remover apenas os rótulos inseridos recompõe cada página nativa byte a byte. Nenhuma linha numérica, margem, nota, pontuação, alínea ou palavra é removida.',
+                        plano=str(PLAN), sha256_plano=PLAN_SHA, codigo_sha256=sha(Path(__file__).read_bytes()),
+                        limite='Distinção gráfica atribuída ao PDF oficial, sem inferir efeito jurídico; data de captura original preservada. Exige gates finais de renderização, fonte e identidade antes de entrega.')
+        (out/'manifesto.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+        print(json.dumps(manifest,ensure_ascii=False))
+
+
 def main():
-    source = (ROOT/PDF).read_bytes()
-    plan_raw = (ROOT/PLAN).read_bytes()
-    if sha(source) != PDF_SHA or sha(plan_raw) != PLAN_SHA:
-        raise ValueError('Fonte ou plano visual mudou')
-    plan = json.loads(plan_raw)
-    review = ROOT/'municipais/_lotes/20261021-aracaju-inspecao-tachados/revisao-visual.json'
-    if sha(review.read_bytes()) != plan['sha256_revisao_visual']:
-        raise ValueError('Revisão visual mudou')
-    layout = subprocess.check_output(['/opt/homebrew/bin/pdftotext', '-layout', '-enc', 'UTF-8', str(ROOT/PDF), '-']).decode()
-    bbox = subprocess.check_output(['/opt/homebrew/bin/pdftotext', '-bbox-layout', '-enc', 'UTF-8', str(ROOT/PDF), '-'])
-    marked, proof = preparar(layout, bbox, plan['grupos'])
-    if '```' in marked or not re.search(r'Aracaju,\s*5 de abril de 1990\.', layout):
-        raise ValueError('Delimitador ou data literal não conferida')
-    ibge = next(c for c in json.loads((ROOT/'municipais/_indice/ibge-municipios.json').read_text()) if str(c['id']) == '2800308')
-    if ibge['nome'] != 'Aracaju' or ibge['regiao-imediata']['regiao-intermediaria']['UF']['sigla'] != 'SE':
-        raise ValueError('Identidade IBGE diverge')
-    target = ROOT/'municipais/SE/aracaju/lei-organica/1990/lei-organica-aracaju-1990.md'
-    if target.exists() or list(target.parent.parent.glob('**/*.md')):
-        raise ValueError('Lei Orgânica existente exige conciliação; não substituir')
-    title = 'Lei Orgânica do Município de Aracaju — compilação disponibilizada pela Câmara'
-    note = ('Nota de transcrição: a edição oficial reúne redações tachadas e não tachadas. '
-            'As 73 passagens com tachado confirmado visualmente estão delimitadas por rótulos explícitos com página e grupo; '
-            'os rótulos são contextuais e podem incluir pontuação ou letras de alínea associadas, sem afirmar que todo glifo seja atravessado pelo risco. '
-            'Todas as 107 páginas físicas, notas de alteração, revogação e efeitos, fólios, alíneas e valores foram mantidos. '
-            'A nota da Emenda nº 72/2023 na página 77 também aparece tachada na fonte e conserva essa distinção. '
-            'A grade de nomes e cargos da página 107 mantém seu alinhamento. '
-            'O [mapa visual](../../../../_lotes/20261021-aracaju-inspecao-tachados/revisao-visual.json) documenta a apresentação. '
-            'A marcação não decide vigência jurídica nem certifica atualização integral além do snapshot.\n\n')
-    body = note+'```text\n'+marked.replace('\f', '\n\n').rstrip('\n')+'\n```'
-    capture = json.loads((ROOT/'municipais/_fonte/capitais/aracaju/lei-organica-atualizada.fonte.json').read_text())
-    metadata = dict(titulo=title, tipo='Lei Orgânica', numero='', data='1990-04-05', municipio='Aracaju', uf='SE', codigo_ibge='2800308',
-                    origem_data='data literal de promulgação no fólio 106 do PDF oficial: Aracaju, 5 de abril de 1990',
-                    versao_texto='compilação oficial disponível no portal da Câmara, sem rótulo global de data de edição; inclui notas até a Emenda 73/2026, sem certificar que todas as alterações até essa data estejam incorporadas; redações tachadas preservadas com rótulos contextuais',
-                    fonte=capture['url'], sha256_fonte=PDF_SHA, sha256_texto=sha(body.encode()),
-                    capturado_em_fonte=capture['capturado_em'], fuso_dia_captura='não informado no timestamp original; dia literal preservado', baixado_em=capture['capturado_em'][:10])
-    output = '\n'.join(['---']+[k+': '+yaml_str(v) for k,v in metadata.items()]+['revogada: null','---','','# '+title,'',body,''])
-    out = ROOT/'municipais/_lotes/20261021-aracaju-lo'
-    out.mkdir(exist_ok=False)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open('x') as f:
-        f.write(output)
-    (out/'extracao-integral.json.gz').write_bytes(gzip.compress(json.dumps(dict(layout_original=layout,bbox=bbox.decode(),layout_com_rotulos=marked),ensure_ascii=False).encode(),mtime=0))
-    (out/'prova-paginas.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
-    (out/'normas.paths.txt').write_text(str(target.relative_to(ROOT))+'\n')
-    manifest = dict(documento=str(target.relative_to(ROOT)), sha256=sha(target.read_bytes()), fonte=str(PDF), sha256_fonte=PDF_SHA,
-                    paginas=107, sequencia_nativa_igual_em=105, fluxos_visuais=[70,107], grupos_tachados_preservados=73,
-                    reversao='Remover apenas os rótulos inseridos recompõe cada página nativa byte a byte. Nenhuma linha numérica, margem, nota, pontuação, alínea ou palavra é removida.',
-                    plano=str(PLAN), sha256_plano=PLAN_SHA, codigo_sha256=sha(Path(__file__).read_bytes()),
-                    limite='Distinção gráfica atribuída ao PDF oficial, sem inferir efeito jurídico; data de captura original preservada. Exige gates finais de renderização, fonte e identidade antes de entrega.')
-    (out/'manifesto.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print(json.dumps(manifest,ensure_ascii=False))
+    return ColetorOrganicaAracaju().rodar()
 
 
 if __name__ == '__main__':

@@ -21,6 +21,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 from datas import TIPO_EPIGRAFE, data_do_texto
@@ -188,10 +189,18 @@ def processar(it):
     return "ok", None
 
 
+class ColetorSPLAgape(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        itens = indice()  # o cache é por (tipo, ano): tipo novo entra sozinho, sem --refazer
+        itens.sort(key=lambda i: (i.get("Ano") or "", int(re.sub(r"\D", "", i.get("Numero") or "0") or 0)), reverse=True)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        if len(sys.argv) > 2:
+            itens = itens[: int(sys.argv[2])]
+        executar(UF, itens, processar, workers=3)
+
+
 if __name__ == "__main__":
-    itens = indice()  # o cache é por (tipo, ano): tipo novo entra sozinho, sem --refazer
-    itens.sort(key=lambda i: (i.get("Ano") or "", int(re.sub(r"\D", "", i.get("Numero") or "0") or 0)), reverse=True)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    if len(sys.argv) > 2:
-        itens = itens[: int(sys.argv[2])]
-    executar(UF, itens, processar, workers=3)
+    sys.exit(ColetorSPLAgape().rodar())

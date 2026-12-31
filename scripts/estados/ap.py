@@ -11,6 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, documento_para_md, executar, gravar  # noqa: E402
 
 UF = "AP"
@@ -111,10 +112,18 @@ def processar(it):
     return "ok", None
 
 
+class ColetorAP(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        itens = indice(refazer="--refazer" in sys.argv)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        limite = [a for a in sys.argv[1:] if a.isdigit()]
+        if limite:
+            itens = itens[: int(limite[0])]
+        executar(UF, itens, processar, workers=3)
+
+
 if __name__ == "__main__":
-    itens = indice(refazer="--refazer" in sys.argv)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    limite = [a for a in sys.argv[1:] if a.isdigit()]
-    if limite:
-        itens = itens[: int(limite[0])]
-    executar(UF, itens, processar, workers=3)
+    sys.exit(ColetorAP().rodar())

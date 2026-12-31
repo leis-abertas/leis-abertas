@@ -13,6 +13,7 @@ import sys
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 
@@ -196,11 +197,19 @@ def processar(it):
     return "ok", None
 
 
+class ColetorBA(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        ritmo.registrar_paradas_em(os.path.join(RAIZ_ESTADUAIS, UF, "_falhas.jsonl"))
+        itens = indice(refazer="--refazer" in sys.argv)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        limite = [a for a in sys.argv[1:] if a.isdigit()]
+        if limite:
+            itens = itens[: int(limite[0])]
+        executar(UF, itens, processar, workers=3)
+
+
 if __name__ == "__main__":
-    ritmo.registrar_paradas_em(os.path.join(RAIZ_ESTADUAIS, UF, "_falhas.jsonl"))
-    itens = indice(refazer="--refazer" in sys.argv)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    limite = [a for a in sys.argv[1:] if a.isdigit()]
-    if limite:
-        itens = itens[: int(limite[0])]
-    executar(UF, itens, processar, workers=3)
+    sys.exit(ColetorBA().rodar())

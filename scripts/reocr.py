@@ -36,7 +36,7 @@ def mapa_de_fontes(bases):
     """(unidade, nome do arquivo) -> original; nomes coincidem entre esferas e UFs."""
     mapa = {}
     for base in bases:
-        for dirpath, dirs, arquivos in os.walk(base):
+        for dirpath, dirs, arquivos in os.walk(base, followlinks=True):
             if os.sep + "_fonte" not in dirpath + os.sep:
                 continue
             for a in arquivos:
@@ -49,7 +49,7 @@ def mapa_de_fontes(bases):
 
 def arquivos_com_ocr(bases):
     for base in bases:
-        for dirpath, dirs, arquivos in os.walk(base):
+        for dirpath, dirs, arquivos in os.walk(base, followlinks=True):
             dirs[:] = [d for d in dirs if not d.startswith("_")]
             for a in arquivos:
                 if not a.endswith(".md"):

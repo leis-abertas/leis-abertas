@@ -35,6 +35,7 @@ import urllib.request
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coletor import Coletor  # noqa: E402
 from comum import Limitador, yaml_str  # noqa: E402
 import ritmo
 
@@ -589,104 +590,114 @@ def stj_repetitivos(limite, refazer=False):
     return cont
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--refazer", action="store_true")
-    ap.add_argument("--atualizar-indice", action="store_true", help="atualiza páginas BNP, preserva capturas e acrescenta somente registros/versões novos")
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--somente", choices=["cadernos", "stj-repetitivos", "tcu-sumulas", "stm-sumulas", "tnu-sumulas", "regimentos", "bnp-stf", "bnp-outros"], help="limita a coleta à fonte indicada")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
-    limite = Limitador()
-    cont = {"ok": 0, "pulado": 0}
+class ColetorJurisprudencia(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--refazer", action="store_true")
+        ap.add_argument("--atualizar-indice", action="store_true", help="atualiza páginas BNP, preserva capturas e acrescenta somente registros/versões novos")
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--somente", choices=["cadernos", "stj-repetitivos", "tcu-sumulas", "stm-sumulas", "tnu-sumulas", "regimentos", "bnp-stf", "bnp-outros"], help="limita a coleta à fonte indicada")
+        return ap.parse_args()
 
-    if a.somente in (None, "stj-repetitivos"):
-        try:
-            resultado = stj_repetitivos(limite, a.refazer)
-            for chave in cont:
-                cont[chave] += resultado[chave]
-        except Exception as e:
-            registrar_falha("stj/repetitivos", e)
-    if a.somente in (None, "tcu-sumulas"):
-        try:
-            resultado = tcu_sumulas(limite, a.refazer)
-            for chave in cont:
-                cont[chave] += resultado[chave]
-        except Exception as e:
-            registrar_falha("tcu/sumulas", e)
-    if a.somente in (None, "stm-sumulas"):
-        try:
-            resultado = stm_sumulas(limite, a.refazer)
-            for chave in cont:
-                cont[chave] += resultado[chave]
-        except Exception as e:
-            registrar_falha("stm/sumulas", e)
-    if a.somente in (None, "tnu-sumulas"):
-        try:
-            resultado = tnu_sumulas(limite, a.refazer)
-            for chave in cont:
-                cont[chave] += resultado[chave]
-            resultado = tnu_sumulas_complementares(limite, a.refazer)
-            for chave in cont:
-                cont[chave] += resultado[chave]
-        except Exception as e:
-            registrar_falha("tnu/sumulas", e)
-    if a.somente in (None, "regimentos"):
-        resultado = regimentos(limite, a.refazer)
-        for chave in cont:
-            cont[chave] += resultado[chave]
-    if a.somente in (None, "bnp-stf"):
-        resultado = bnp_stf(limite, a.refazer, atualizar_indice=a.atualizar_indice)
-        for chave in cont:
-            cont[chave] += resultado[chave]
-    if a.somente in (None, "bnp-outros"):
-        for tribunal in ("TNU", "TSE", "STM"):
-            resultado = bnp_stf(limite, a.refazer, tribunal, atualizar_indice=a.atualizar_indice)
-            for chave in cont:
-                cont[chave] += resultado[chave]
-    for tribunal, pasta, prefixo, url, analisar, tipo, molde in CADERNOS if a.somente in (None, "cadernos") else []:
-        pdf = os.path.join(RAIZ, "_fonte", tribunal, os.path.basename(url.split("?")[0]))
-        try:
-            baixar_pdf(url, pdf, limite)
-        except Exception as e:
-            registrar_falha(f"{tribunal}/{pasta}", e, url)
-            continue
-        texto = texto_do_pdf(pdf)
+    def destinos(self, a):
+        return ["jurisprudencia"]
 
-        # o mesmo número aparece mais de uma vez no caderno — no sumário por assunto e no corpo.
-        # Fica o bloco mais longo, que é sempre o do enunciado de verdade; os outros são remissões.
-        melhor = {}
-        for numero, bloco in analisar(texto):
-            if len(bloco) > len(melhor.get(numero, "")):
-                melhor[numero] = bloco
+    def coletar(self, a):
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+        limite = Limitador()
+        cont = {"ok": 0, "pulado": 0}
 
-        n_ok = n_pulado = 0
-        for numero, bloco in sorted(melhor.items(), key=lambda x: (len(x[0]), x[0])):
-            slug = f"{prefixo}-{numero.lower()}"
-            md = os.path.join(RAIZ, tribunal, pasta, slug + ".md")
-            if os.path.exists(md) and not a.refazer:
-                n_pulado += 1
+        if a.somente in (None, "stj-repetitivos"):
+            try:
+                resultado = stj_repetitivos(limite, a.refazer)
+                for chave in cont:
+                    cont[chave] += resultado[chave]
+            except Exception as e:
+                registrar_falha("stj/repetitivos", e)
+        if a.somente in (None, "tcu-sumulas"):
+            try:
+                resultado = tcu_sumulas(limite, a.refazer)
+                for chave in cont:
+                    cont[chave] += resultado[chave]
+            except Exception as e:
+                registrar_falha("tcu/sumulas", e)
+        if a.somente in (None, "stm-sumulas"):
+            try:
+                resultado = stm_sumulas(limite, a.refazer)
+                for chave in cont:
+                    cont[chave] += resultado[chave]
+            except Exception as e:
+                registrar_falha("stm/sumulas", e)
+        if a.somente in (None, "tnu-sumulas"):
+            try:
+                resultado = tnu_sumulas(limite, a.refazer)
+                for chave in cont:
+                    cont[chave] += resultado[chave]
+                resultado = tnu_sumulas_complementares(limite, a.refazer)
+                for chave in cont:
+                    cont[chave] += resultado[chave]
+            except Exception as e:
+                registrar_falha("tnu/sumulas", e)
+        if a.somente in (None, "regimentos"):
+            resultado = regimentos(limite, a.refazer)
+            for chave in cont:
+                cont[chave] += resultado[chave]
+        if a.somente in (None, "bnp-stf"):
+            resultado = bnp_stf(limite, a.refazer, atualizar_indice=a.atualizar_indice)
+            for chave in cont:
+                cont[chave] += resultado[chave]
+        if a.somente in (None, "bnp-outros"):
+            for tribunal in ("TNU", "TSE", "STM"):
+                resultado = bnp_stf(limite, a.refazer, tribunal, atualizar_indice=a.atualizar_indice)
+                for chave in cont:
+                    cont[chave] += resultado[chave]
+        for tribunal, pasta, prefixo, url, analisar, tipo, molde in CADERNOS if a.somente in (None, "cadernos") else []:
+            pdf = os.path.join(RAIZ, "_fonte", tribunal, os.path.basename(url.split("?")[0]))
+            try:
+                baixar_pdf(url, pdf, limite)
+            except Exception as e:
+                registrar_falha(f"{tribunal}/{pasta}", e, url)
                 continue
-            corpo = limpar(bloco)
-            titulo = molde.format(numero)
-            data = data_do_enunciado(corpo)
-            cab = ["---", f"titulo: {yaml_str(titulo)}", f"tribunal: {yaml_str(tribunal.upper())}",
-                   f"tipo: {yaml_str(tipo)}", f"numero: {yaml_str(numero)}", f"data: {data}",
-                   f"revogada: {'true' if cancelada_no_caderno(corpo, tribunal, numero) else 'false'}", 'versao_texto: "caderno consolidado do tribunal"',
-                   f"fonte: {yaml_str(url)}", f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
-            os.makedirs(os.path.dirname(md), exist_ok=True)
-            tmp = md + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                f.write("\n".join(cab) + f"# {titulo}\n\n" + corpo + "\n")
-            os.replace(tmp, md)
-            n_ok += 1
-        cont["ok"] += n_ok
-        cont["pulado"] += n_pulado
-        print(f"{tribunal}/{pasta}: {n_ok} gravados, {n_pulado} já existiam", flush=True)
-    cont["erro"] = FALHAS
-    print("FIM PARCIAL" if FALHAS else "FIM", cont, flush=True)
-    return 1 if FALHAS else 0
+            texto = texto_do_pdf(pdf)
+
+            # o mesmo número aparece mais de uma vez no caderno — no sumário por assunto e no corpo.
+            # Fica o bloco mais longo, que é sempre o do enunciado de verdade; os outros são remissões.
+            melhor = {}
+            for numero, bloco in analisar(texto):
+                if len(bloco) > len(melhor.get(numero, "")):
+                    melhor[numero] = bloco
+
+            n_ok = n_pulado = 0
+            for numero, bloco in sorted(melhor.items(), key=lambda x: (len(x[0]), x[0])):
+                slug = f"{prefixo}-{numero.lower()}"
+                md = os.path.join(RAIZ, tribunal, pasta, slug + ".md")
+                if os.path.exists(md) and not a.refazer:
+                    n_pulado += 1
+                    continue
+                corpo = limpar(bloco)
+                titulo = molde.format(numero)
+                data = data_do_enunciado(corpo)
+                cab = ["---", f"titulo: {yaml_str(titulo)}", f"tribunal: {yaml_str(tribunal.upper())}",
+                       f"tipo: {yaml_str(tipo)}", f"numero: {yaml_str(numero)}", f"data: {data}",
+                       f"revogada: {'true' if cancelada_no_caderno(corpo, tribunal, numero) else 'false'}", 'versao_texto: "caderno consolidado do tribunal"',
+                       f"fonte: {yaml_str(url)}", f"baixado_em: {dt.date.today().isoformat()}", "---", ""]
+                os.makedirs(os.path.dirname(md), exist_ok=True)
+                tmp = md + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    f.write("\n".join(cab) + f"# {titulo}\n\n" + corpo + "\n")
+                os.replace(tmp, md)
+                n_ok += 1
+            cont["ok"] += n_ok
+            cont["pulado"] += n_pulado
+            print(f"{tribunal}/{pasta}: {n_ok} gravados, {n_pulado} já existiam", flush=True)
+        cont["erro"] = FALHAS
+        print("FIM PARCIAL" if FALHAS else "FIM", cont, flush=True)
+        return 1 if FALHAS else 0
+
+
+def main():
+    return ColetorJurisprudencia().rodar()
 
 
 if __name__ == "__main__":

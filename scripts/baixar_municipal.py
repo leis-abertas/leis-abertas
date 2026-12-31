@@ -52,6 +52,8 @@ import urllib.request
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from repositorios import LIGACOES, exigir_links  # noqa: E402
+from coletor import Coletor  # noqa: E402
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
 import ritmo
 from extrair_diario_municipal import VERSAO, caminhos_cache, texto_colunas_cache
@@ -606,7 +608,8 @@ def gravar(uf, municipio, titulo, chave, bloco, codigo, data_edicao, link):
 
 def verificar_edicao_reconciliada(link):
     resultado = subprocess.run(
-        ["rtk", "proxy", "rg", "-l", "-F", "--glob", "*.md",
+        ["rtk", "proxy", "rg", "-l", "-F", "--follow", "--no-ignore",
+         "--glob", "*.md", "--glob", "!_*",
          "fonte: " + yaml_str(link), RAIZ], capture_output=True, text=True)
     if resultado.returncode not in (0, 1):
         raise RuntimeError("não foi possível verificar documentos anteriores da edição")
@@ -619,95 +622,114 @@ def verificar_edicao_reconciliada(link):
             raise RuntimeError("edição possui versão anterior não reconciliada: " + caminho)
 
 
+def exigir_link_municipal(uf):
+    """O DF não tem municípios, nem link."""
+    if f"municipais/{uf}" in LIGACOES:
+        exigir_links(f"municipais/{uf}")
+
+
+class ColetorMunicipal(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--assoc", default="", help="só estas associações (ex.: famurs,amm-mg)")
+        ap.add_argument("--listar", action="store_true")
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--de", type=dt.date.fromisoformat, help="início do calendário histórico (AAAA-MM-DD)")
+        ap.add_argument("--ate", type=dt.date.fromisoformat, help="fim do calendário histórico (AAAA-MM-DD)")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return []  # a UF só aparece no diário: coletar() confere antes de gravar cada ato
+
+    def coletar(self, a):
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+        if a.ate and not a.de:
+            ap.error("--ate exige --de")
+        if a.de and (a.ate or dt.date.today()) < a.de:
+            ap.error("--ate deve ser igual ou posterior a --de")
+
+        municipios_ibge()
+        limite = Limitador()
+        alvo = {s.strip() for s in a.assoc.split(",") if s.strip()}
+        lista = [(s, u) for s, u in associacoes(limite) if not alvo or s in alvo]
+        print(f"{len(lista)} diários: {', '.join(s for s, _ in lista)}", flush=True)
+        if a.listar:
+            return
+
+        os.makedirs(RAIZ, exist_ok=True)
+        falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
+        total = {"ok": 0, "pulado": 0, "sem_norma": 0, "referencias_parciais": 0, "sem_edicao": 0, "erro": 0}
+        with open(falhas_path, "a", encoding="utf-8") as falhas:
+            for slug, url in lista:
+                try:
+                    edicoes = edicoes_historicas(slug, url, a.de or dt.date.today(), a.ate or dt.date.today(), limite, total)
+                    for link, data_circulacao, numero_edicao in edicoes:
+                        try:
+                            if not link:
+                                total["sem_edicao"] += 1
+                                falhas.write(json.dumps({"assoc": slug, "status": "sem_edicao",
+                                                         "data": dt.date.today().isoformat()}, ensure_ascii=False) + "\n")
+                                print(f"{slug}: sem edição publicada hoje", flush=True)
+                                continue
+                            data_edicao = data_circulacao or data_do_link(link)
+                            pdf = os.path.join(RAIZ, "_fonte", slug, f"{data_edicao.isoformat()}{'-' + slugify(numero_edicao) if numero_edicao else ''}.pdf")
+                            if not os.path.exists(pdf):
+                                st, dados = http(link, limite)
+                                if not dados.startswith(b"%PDF"):
+                                    raise RuntimeError("a edição não veio como PDF")
+                                os.makedirs(os.path.dirname(pdf), exist_ok=True)
+                                with open(pdf + ".tmp", "wb") as f:
+                                    f.write(dados)
+                                os.replace(pdf + ".tmp", pdf)
+
+                            n_ok = n_pulado = n_sem = n_ref = 0
+                            texto = texto_do_pdf(pdf)
+                            verificar_edicao_reconciliada(link)
+                            for uf, municipio, bloco, codigo in atos(texto):
+                                titulo, chave, inicio = epigrafe(bloco)
+                                cobertura = cobertura_bloco(bloco)
+                                if cobertura:
+                                    gravar_referencia(uf,municipio,bloco,codigo,data_edicao,link,cobertura)
+                                    n_ref += 1
+                                    continue
+                                if not titulo:
+                                    pendente = cabecalho_normativo_pendente(bloco)
+                                    if pendente:
+                                        raise RuntimeError("cabeçalho normativo não reconhecido, código " + codigo + ": " + pendente)
+                                    n_sem += 1
+                                    continue
+                                if not uf or not municipio:
+                                    raise RuntimeError("norma sem cabeçalho municipal confirmado, código " + codigo)
+                                exigir_link_municipal(uf)
+                                if gravar(uf, municipio, titulo, chave, bloco[inicio:], codigo, data_edicao, link):
+                                    n_ok += 1
+                                else:
+                                    n_pulado += 1
+                            total["ok"] += n_ok
+                            total["pulado"] += n_pulado
+                            total["sem_norma"] += n_sem
+                            total["referencias_parciais"] += n_ref
+                            print(f"{slug} {data_edicao}: {n_ok} normas novas, {n_pulado} já tinha, "
+                                  f"{n_sem} atos fora do recorte, {n_ref} referências parciais", flush=True)
+                        except Exception as e:
+                            total["erro"] += 1
+                            falhas.write(json.dumps({"assoc": slug, "fonte": link, "erro": str(e)}, ensure_ascii=False) + "\n")
+                            falhas.flush()
+                            print(f"{slug}: edição falhou: {str(e)[:120]}", flush=True)
+                except Exception as e:
+                    total["erro"] += 1
+                    falhas.write(json.dumps({"assoc": slug, "erro": str(e)}, ensure_ascii=False) + "\n")
+                    falhas.flush()
+                    print(f"{slug}: calendário falhou: {str(e)[:120]}", flush=True)
+        print("FIM PARCIAL" if total["erro"] else "FIM", total, flush=True)
+        return 1 if total["erro"] else 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--assoc", default="", help="só estas associações (ex.: famurs,amm-mg)")
-    ap.add_argument("--listar", action="store_true")
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--de", type=dt.date.fromisoformat, help="início do calendário histórico (AAAA-MM-DD)")
-    ap.add_argument("--ate", type=dt.date.fromisoformat, help="fim do calendário histórico (AAAA-MM-DD)")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
-    if a.ate and not a.de:
-        ap.error("--ate exige --de")
-    if a.de and (a.ate or dt.date.today()) < a.de:
-        ap.error("--ate deve ser igual ou posterior a --de")
-
-    municipios_ibge()
-    limite = Limitador()
-    alvo = {s.strip() for s in a.assoc.split(",") if s.strip()}
-    lista = [(s, u) for s, u in associacoes(limite) if not alvo or s in alvo]
-    print(f"{len(lista)} diários: {', '.join(s for s, _ in lista)}", flush=True)
-    if a.listar:
-        return
-
-    os.makedirs(RAIZ, exist_ok=True)
-    falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
-    total = {"ok": 0, "pulado": 0, "sem_norma": 0, "referencias_parciais": 0, "sem_edicao": 0, "erro": 0}
-    with open(falhas_path, "a", encoding="utf-8") as falhas:
-        for slug, url in lista:
-            try:
-                edicoes = edicoes_historicas(slug, url, a.de or dt.date.today(), a.ate or dt.date.today(), limite, total)
-                for link, data_circulacao, numero_edicao in edicoes:
-                    try:
-                        if not link:
-                            total["sem_edicao"] += 1
-                            falhas.write(json.dumps({"assoc": slug, "status": "sem_edicao",
-                                                     "data": dt.date.today().isoformat()}, ensure_ascii=False) + "\n")
-                            print(f"{slug}: sem edição publicada hoje", flush=True)
-                            continue
-                        data_edicao = data_circulacao or data_do_link(link)
-                        pdf = os.path.join(RAIZ, "_fonte", slug, f"{data_edicao.isoformat()}{'-' + slugify(numero_edicao) if numero_edicao else ''}.pdf")
-                        if not os.path.exists(pdf):
-                            st, dados = http(link, limite)
-                            if not dados.startswith(b"%PDF"):
-                                raise RuntimeError("a edição não veio como PDF")
-                            os.makedirs(os.path.dirname(pdf), exist_ok=True)
-                            with open(pdf + ".tmp", "wb") as f:
-                                f.write(dados)
-                            os.replace(pdf + ".tmp", pdf)
-
-                        n_ok = n_pulado = n_sem = n_ref = 0
-                        texto = texto_do_pdf(pdf)
-                        verificar_edicao_reconciliada(link)
-                        for uf, municipio, bloco, codigo in atos(texto):
-                            titulo, chave, inicio = epigrafe(bloco)
-                            cobertura = cobertura_bloco(bloco)
-                            if cobertura:
-                                gravar_referencia(uf,municipio,bloco,codigo,data_edicao,link,cobertura)
-                                n_ref += 1
-                                continue
-                            if not titulo:
-                                pendente = cabecalho_normativo_pendente(bloco)
-                                if pendente:
-                                    raise RuntimeError("cabeçalho normativo não reconhecido, código " + codigo + ": " + pendente)
-                                n_sem += 1
-                                continue
-                            if not uf or not municipio:
-                                raise RuntimeError("norma sem cabeçalho municipal confirmado, código " + codigo)
-                            if gravar(uf, municipio, titulo, chave, bloco[inicio:], codigo, data_edicao, link):
-                                n_ok += 1
-                            else:
-                                n_pulado += 1
-                        total["ok"] += n_ok
-                        total["pulado"] += n_pulado
-                        total["sem_norma"] += n_sem
-                        total["referencias_parciais"] += n_ref
-                        print(f"{slug} {data_edicao}: {n_ok} normas novas, {n_pulado} já tinha, "
-                              f"{n_sem} atos fora do recorte, {n_ref} referências parciais", flush=True)
-                    except Exception as e:
-                        total["erro"] += 1
-                        falhas.write(json.dumps({"assoc": slug, "fonte": link, "erro": str(e)}, ensure_ascii=False) + "\n")
-                        falhas.flush()
-                        print(f"{slug}: edição falhou: {str(e)[:120]}", flush=True)
-            except Exception as e:
-                total["erro"] += 1
-                falhas.write(json.dumps({"assoc": slug, "erro": str(e)}, ensure_ascii=False) + "\n")
-                falhas.flush()
-                print(f"{slug}: calendário falhou: {str(e)[:120]}", flush=True)
-    print("FIM PARCIAL" if total["erro"] else "FIM", total, flush=True)
-    return 1 if total["erro"] else 0
+    return ColetorMunicipal().rodar()
 
 
 if __name__ == "__main__":

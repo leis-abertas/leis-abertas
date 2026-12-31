@@ -9,3 +9,13 @@ __pycache__/
 *.py[cod]
 *.log
 *.tmp
+
+# links para os repositórios de legislação (scripts/ligar_repositorios.py); sem "/" no fim,
+# porque o padrão com "/" não casa com link simbólico
+/federal
+/reguladores
+/jurisprudencia
+/tratados
+/constituicao.md
+/estaduais/[A-Z][A-Z]
+/municipais/[A-Z][A-Z]

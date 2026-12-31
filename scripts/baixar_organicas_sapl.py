@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from comum import Rede, documento_para_md, normalizar_chave, yaml_str
 import ritmo
 from granularidade_sapl import alertas_multiplos_atos, alertas_outras_publicacoes
@@ -333,40 +334,60 @@ def catalogo_sigi():
           len(nao_vinculados), "pendências IBGE", flush=True)
 
 
+class ColetorOrganicas(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--catalogo-sigi", action="store_true", help="captura catálogo oficial de candidatos, sem baixar normas")
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--modo", choices=["organicas", "legislacao"], default="organicas")
+        ap.add_argument("--max-documentos", type=int, default=0, help="limita novas conversões; índice permanece completo")
+        ap.add_argument("--host", help="reexecuta uma fonte já identificada")
+        ap.add_argument("--descobrir", metavar="HOST", help="valida um SAPL oficial e registra sua identidade IBGE")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        if a.catalogo_sigi:
+            return []  # só grava o catálogo, em municipais/_indice
+        self.fontes = self.selecionar(a)
+        return [f"municipais/{uf}" for _, uf, _ in self.fontes]
+
+    def selecionar(self, a):
+        """As fontes pedidas; --descobrir confere a identidade da casa antes."""
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        if a.max_documentos < 0:
+            ap.error("max-documentos deve ser não negativo")
+        registro_path = RAIZ / "_indice/organicas-sapl/municipios.json"
+        fontes = list(FONTES)
+        if registro_path.exists():
+            for municipio in json.loads(registro_path.read_text()).values():
+                fontes.extend((municipio["municipio"], municipio["uf"], host) for host in municipio["fontes"])
+        if a.descobrir:
+            if not re.fullmatch(r"[a-z0-9.-]+\.(?:leg|gov)\.br", a.descobrir):
+                ap.error("informe um host oficial .leg.br ou .gov.br; identidade da casa será confrontada com IBGE")
+            url = f"https://{a.descobrir}/api/base/casalegislativa/"
+            st, bruto, _ = rede_host(a.descobrir).get(url, tentativas=1)
+            if st != 200:
+                ap.error(f"fonte indisponível: HTTP {st}")
+            casas = json.loads(bruto)["results"]
+            if len(casas) != 1:
+                ap.error("fonte sem identidade única")
+            c = casas[0]
+            fontes = [(c["municipio"], c["uf"], a.descobrir)]
+            escrever(RAIZ / "_indice/organicas-sapl" / a.descobrir / (hashlib.sha256(url.encode()).hexdigest() + ".json"), bruto)
+        fontes = list(dict.fromkeys(fontes))
+        if a.host and not any(f[2] == a.host for f in fontes):
+            ap.error("host não identificado; use --descobrir")
+        return [f for f in fontes if not a.host or f[2] == a.host]
+
+    def coletar(self, a):
+        if a.catalogo_sigi:
+            ritmo.definir_rps(a.rps)
+            catalogo_sigi()
+            return 0
+        return executar(self.fontes, a.modo, a.max_documentos)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--catalogo-sigi", action="store_true", help="captura catálogo oficial de candidatos, sem baixar normas")
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--modo", choices=["organicas", "legislacao"], default="organicas")
-    ap.add_argument("--max-documentos", type=int, default=0, help="limita novas conversões; índice permanece completo")
-    ap.add_argument("--host", help="reexecuta uma fonte já identificada")
-    ap.add_argument("--descobrir", metavar="HOST", help="valida um SAPL oficial e registra sua identidade IBGE")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    if a.max_documentos < 0:
-        ap.error("max-documentos deve ser não negativo")
-    if a.catalogo_sigi:
-        catalogo_sigi()
-        raise SystemExit(0)
-    registro_path = RAIZ / "_indice/organicas-sapl/municipios.json"
-    fontes = list(FONTES)
-    if registro_path.exists():
-        for municipio in json.loads(registro_path.read_text()).values():
-            fontes.extend((municipio["municipio"], municipio["uf"], host) for host in municipio["fontes"])
-    if a.descobrir:
-        if not re.fullmatch(r"[a-z0-9.-]+\.(?:leg|gov)\.br", a.descobrir):
-            ap.error("informe um host oficial .leg.br ou .gov.br; identidade da casa será confrontada com IBGE")
-        url = f"https://{a.descobrir}/api/base/casalegislativa/"
-        st, bruto, _ = rede_host(a.descobrir).get(url, tentativas=1)
-        if st != 200:
-            ap.error(f"fonte indisponível: HTTP {st}")
-        casas = json.loads(bruto)["results"]
-        if len(casas) != 1:
-            ap.error("fonte sem identidade única")
-        c = casas[0]
-        fontes = [(c["municipio"], c["uf"], a.descobrir)]
-        escrever(RAIZ / "_indice/organicas-sapl" / a.descobrir / (hashlib.sha256(url.encode()).hexdigest() + ".json"), bruto)
-    fontes = list(dict.fromkeys(fontes))
-    if a.host and not any(f[2] == a.host for f in fontes):
-        ap.error("host não identificado; use --descobrir")
-    raise SystemExit(executar([f for f in fontes if not a.host or f[2] == a.host], a.modo, a.max_documentos))
+    sys.exit(ColetorOrganicas().rodar())

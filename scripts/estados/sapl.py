@@ -17,6 +17,9 @@ import sys
 import subprocess
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
+# -I não inclui a pasta do script, onde estão os módulos vizinhos
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import (  # noqa: E402
     RAIZ_ESTADUAIS, Rede, _ACENTOS, caminhos, canonico, documento_para_md, executar, gravar,
     extrair_texto, html_para_md, imagem_bruta,
@@ -306,16 +309,26 @@ def processar_factory(uf, tipos):
     return processar
 
 
+class ColetorSAPL(Coletor):
+    """`sapl.py <indice|reconciliar|baixar> <UF>`."""
+
+    def destinos(self, argumentos):
+        return [f"estaduais/{argumentos[1].upper()}"]
+
+    def coletar(self, argumentos):
+        acao, uf = argumentos[0], argumentos[1].upper()
+        refazer = "--refazer" in argumentos
+        if acao == "indice":
+            cobertura(uf, refazer)
+        elif acao == "reconciliar":
+            reconciliar(uf, "--aplicar" in argumentos)
+        elif acao == "baixar":
+            d = indice(uf, refazer)
+            itens = sorted(d["normas"], key=lambda n: n.get("data") or "", reverse=True)
+            if len(argumentos) > 2:
+                itens = itens[: int(argumentos[2])]
+            executar(uf, itens, processar_factory(uf, d["tipos"]), workers=3)
+
+
 if __name__ == "__main__":
-    acao, uf = sys.argv[1], sys.argv[2].upper()
-    refazer = "--refazer" in sys.argv
-    if acao == "indice":
-        cobertura(uf, refazer)
-    elif acao == "reconciliar":
-        reconciliar(uf, "--aplicar" in sys.argv)
-    elif acao == "baixar":
-        d = indice(uf, refazer)
-        itens = sorted(d["normas"], key=lambda n: n.get("data") or "", reverse=True)
-        if len(sys.argv) > 3:
-            itens = itens[: int(sys.argv[3])]
-        executar(uf, itens, processar_factory(uf, d["tipos"]), workers=3)
+    sys.exit(ColetorSAPL().rodar())

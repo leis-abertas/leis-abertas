@@ -87,7 +87,7 @@ def campos(cabecalho):
 def normas():
     """Lista de (data, caminho_relativo, meta, corpo), sem ordenação."""
     saida = []
-    for dp, dn, fn in os.walk(RAIZ):
+    for dp, dn, fn in os.walk(RAIZ, followlinks=True):
         dn[:] = [d for d in dn if not d.startswith(("_", ".")) and d not in ("scripts", "fonte")]
         for f in sorted(fn):
             if not f.endswith(".md") or f in ("README.md", "COBERTURA.md"):

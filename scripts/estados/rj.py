@@ -19,6 +19,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md
 from datas import data_do_texto
 
@@ -158,30 +159,38 @@ def processar(it):
     return "ok", None
 
 
+class ColetorRJ(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        trava = (CACHE.parent / "rj-coleta.lock").open("w")
+        fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        limite = int(sys.argv[1]) if len(sys.argv) > 1 else None
+        for form in FORMS:
+            route = f"/contlei.nsf/{form}?OpenForm"
+            vistos, documentos = set(), set()
+            while route and route not in vistos:
+                vistos.add(route)
+                pagina = pagina_indice(form, route)
+                itens = [it for it in pagina["itens"] if it["href"] not in documentos]
+                documentos.update(it["href"] for it in itens)
+                if not pagina["itens"]:
+                    raise RuntimeError(f"índice sem normas: {form} {route}")
+                if limite is not None:
+                    itens = itens[:limite]
+                    limite -= len(itens)
+                print(f"[RJ] {form}: página {len(vistos)}, {len(documentos)} atos indexados", flush=True)
+                executar(UF, itens, processar, workers=3)
+                if bloqueado.is_set() or limite == 0:
+                    return
+                route = pagina["proximo"]
+
+
 def main():
-    limite = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    for form in FORMS:
-        route = f"/contlei.nsf/{form}?OpenForm"
-        vistos, documentos = set(), set()
-        while route and route not in vistos:
-            vistos.add(route)
-            pagina = pagina_indice(form, route)
-            itens = [it for it in pagina["itens"] if it["href"] not in documentos]
-            documentos.update(it["href"] for it in itens)
-            if not pagina["itens"]:
-                raise RuntimeError(f"índice sem normas: {form} {route}")
-            if limite is not None:
-                itens = itens[:limite]
-                limite -= len(itens)
-            print(f"[RJ] {form}: página {len(vistos)}, {len(documentos)} atos indexados", flush=True)
-            executar(UF, itens, processar, workers=3)
-            if bloqueado.is_set() or limite == 0:
-                return
-            route = pagina["proximo"]
+    return ColetorRJ().rodar()
 
 
 if __name__ == "__main__":
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    trava = (CACHE.parent / "rj-coleta.lock").open("w")
-    fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    main()
+    sys.exit(main())

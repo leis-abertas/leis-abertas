@@ -33,6 +33,7 @@ import time
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pastas import ano_da_pasta  # noqa: E402
 from signatarios import signatarios  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -109,8 +110,8 @@ def normas():
                     data = f"{ano}-01-01"
                     meta["_data_aproximada"] = "só o ano é conhecido"
                 else:
-                    pasta = os.path.basename(dp)
-                    if re.fullmatch(r"\d{4}", pasta):
+                    pasta = ano_da_pasta(rel.replace(os.sep, "/"))
+                    if pasta and pasta.isdigit():
                         data = f"{pasta}-01-01"
                         meta["_data_aproximada"] = "só o ano é conhecido"
                     else:

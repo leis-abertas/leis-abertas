@@ -37153,7 +37153,7 @@
       }
     },
     {
-      "path": "reguladores/rfb/2019/rfb-sijut-102140.md",
+      "path": "reguladores/rfb/2019/07/rfb-sijut-102140.md",
       "sha256_md": "45d0361ee1547ebca7a682ffe82f04119eb08962cbfd8925f2792a6c7043b392",
       "estado": "fidelidade_renderizada_em_revisao",
       "motivo": "Alerta conservador de renderização de listas, separadores ou apresentação. Exige contexto da estrutura HTML antes de inferir ausência; sem ausência normativa confirmada.",

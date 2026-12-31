@@ -15,6 +15,7 @@ import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
+import pastas  # noqa: E402
 from datas import data_do_texto as data_da_epigrafe
 
 UF = "SC"
@@ -80,6 +81,14 @@ def norma_revogada(html, cabeca):
     return True if re.search(r"(?m)^\s*(?:CONSOLIDADA E )?REVOGAD[AO] (?:PELAS?|PELOS?|INTEGRALMENTE|TOTALMENTE)\b", notas) else None
 
 
+def caminhos_da_norma(pasta, ano, slug, numero):
+    """(`.md`, original): só o `.md` dos decretos sem ano é dividido por faixa."""
+    md, fonte = caminhos(UF, pasta, ano, slug)
+    relativa = pastas.pasta(f"estaduais/{UF}/{pasta}", ano, numero=numero)
+    nome = os.path.basename(md)
+    return os.path.join(RAIZ_ESTADUAIS, relativa.removeprefix("estaduais/"), nome), fonte
+
+
 def processar(id_):
     url = f"{BASE}/ato-normativo/legislativo/{id_}"
     st, bruto, ctype = rede.get(url, timeout=180)
@@ -119,7 +128,7 @@ def processar(id_):
     num_meta = re.search(r'<meta\s+name="Numero"\s+content="0*(\d+)"', html, re.I)
     numero = num_meta.group(1) if num_meta else num.group(1).replace(".", "") if num else ""
     slug = f"{prefixo}-{numero or 'sn'}-{ano}-id{id_}"
-    md, fonte = caminhos(UF, pasta, ano, slug)
+    md, fonte = caminhos_da_norma(pasta, ano, slug, numero)
     if os.path.exists(md):
         return "pulado", None
     if len(re.sub(r"\W", "", corpo)) < 40:

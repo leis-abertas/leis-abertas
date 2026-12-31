@@ -18,8 +18,21 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pastas  # noqa: E402
 BASES = ("federal", "estaduais", "reguladores", "jurisprudencia", "tratados", "municipais")
 CAMPOS = {"titulo", "tipo", "numero", "data", "versao_texto", "fonte", "baixado_em"}
+
+
+def erros_de_pasta(caminho, campos):
+    """Recusa a norma de uma série dividida que está fora da pasta prevista por `pastas.py`."""
+    try:
+        esperada = pastas.pasta_esperada(caminho, campos)
+    except ValueError as erro:
+        return [f"pasta não determinada: {erro}"]
+    if esperada is None or esperada == caminho.rpartition("/")[0]:
+        return []
+    return ["pasta difere da regra da série"]
 
 
 def validar(texto, caminho, hoje):
@@ -62,6 +75,7 @@ def validar(texto, caminho, hoje):
         erros.append("fonte não é URL HTTP(S)")
     if caminho.startswith("estaduais/") and campos.get("uf") != caminho.split("/")[1]:
         erros.append("UF do cabeçalho difere da pasta")
+    erros += erros_de_pasta(caminho, campos)
     linhas = corpo.lstrip().splitlines()
     if not linhas or not linhas[0].startswith("# "):
         erros.append("título H1 ausente")

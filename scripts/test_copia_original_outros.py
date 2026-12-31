@@ -60,11 +60,11 @@ class Coletores(Base):
         rfb.salvar(rfb.cache_sijut(url, ".json.gz"), gzip.compress(resposta))
         rfb.salvar(rfb.cache_sijut(anexo_url, ".pdf.gz"), gzip.compress(PDF))
         doc = {"idAto": 5, "epigrafeCompleta": "Portaria 1", "_anexos_pdf": [rfb.cache_sijut(anexo_url, ".pdf.gz")],
-               "epigrafe": {"tipoAto": {"idTipoAto": rfb.TIPOS[0], "nomeTipoAto": "Portaria"}}}
+               "epigrafe": {"tipoAto": {"idTipoAto": rfb.TIPOS[0], "nomeTipoAto": "Portaria"}, "dataAto": "2020-01-02"}}
         with mock.patch.object(rfb, "obter", return_value=doc), mock.patch.object(rfb, "extrair", return_value="x"), \
                 mock.patch.object(rfb, "encontrar_equivalente", return_value=(None, None)):
-            rfb.processar(None, {"idAto": 5, "anoAto": 2020})
-        return self.pasta / "2020" / "rfb-sijut-5.md", resposta
+            rfb.processar(None, {"idAto": 5, "anoAto": 2020, "dataAto": "02/01/2020"})
+        return self.pasta / "2020" / "01" / "rfb-sijut-5.md", resposta
 
     def test_rfb_envia_a_resposta_e_o_anexo(self):
         self.ligar(self.cliente)
@@ -88,7 +88,7 @@ class Coletores(Base):
         with mock.patch.object(dou, "http", return_value=(200, html)):
             self.assertEqual("ok", dou.processar(ato, dt.date(2020, 1, 2), None, set())[0])
 
-        md = next(self.pasta.glob("*/*/2020/*.md"))
+        md = next(self.pasta.rglob("*.md"))
         self.assertEqual(sha(html), depois_da_fonte(md)["arquivo_sha256"])
 
     def test_tributaria_envia_html_e_anexo_e_descreve_o_html(self):

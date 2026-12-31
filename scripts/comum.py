@@ -194,7 +194,10 @@ def caminhos(uf, pasta, ano, slug):
 def campos_da_copia(md_path, fonte_path, original):
     """Envia o original de estaduais/<uf>/<pasta>/<ano>/ e devolve os campos `arquivo_*`."""
     uf, *pasta, _ = os.path.relpath(md_path, RAIZ_ESTADUAIS).split(os.sep)
-    ano = pasta.pop() if pasta and (pasta[-1].isdigit() or pasta[-1] == "sem-ano") else None
+    # o que vem depois do ano (a faixa em sem-ano/) não muda o item do Internet Archive
+    posicao = next((i for i, p in enumerate(pasta) if p.isdigit() or p == "sem-ano"), len(pasta))
+    ano = pasta[posicao] if posicao < len(pasta) else None
+    pasta = pasta[:posicao]
     return copia_original.campos(original, uf, "-".join(pasta), ano, os.path.basename(fonte_path))
 
 

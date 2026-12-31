@@ -1,5 +1,8 @@
 """Relê uma vez as edições das normas municipais publicadas e preenche `municipais/_edicoes.jsonl`.
 
+Aqui, "passada" é um backfill: preenche o registro para o que foi publicado antes de ele existir. O nome
+fica no script, no campo do registro e na pasta dos PDFs.
+
 Não grava, altera nem apaga normas. Os PDFs ficam em `municipais/_fonte/_passada/`. Pode ser
 interrompido: pula as edições já lidas com o classificador e o extrator atuais e tenta de novo as
 "não lida". Para quando a fonte recusa o acesso. Termine com uma execução sem --limite, que tenta

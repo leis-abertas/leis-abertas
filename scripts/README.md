@@ -23,7 +23,7 @@ da raiz do repositório.
 | [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
 | [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO`; [libera](#liberar-um-alerta-de-cabeçalho) alerta de cabeçalho conferido no PDF |
 | [`completar_copias_do_registro.py`](completar_copias_do_registro.py) | Preenche o `copia_pdf` que falta no registro das reconciliações; publica o PDF no Internet Archive |
-| [`passada_edicoes_municipais.py`](passada_edicoes_municipais.py) | Relê as edições publicadas e preenche o registro; só altera norma com `--atualizar-impressoes` |
+| [`passada_edicoes_municipais.py`](passada_edicoes_municipais.py) | Backfill (a "passada"): relê as edições publicadas e preenche o registro; só altera norma com `--atualizar-impressoes` |
 | [`registro_edicoes.py`](registro_edicoes.py) | O `municipais/_edicoes.jsonl`: uma linha por edição, com a situação e os atos com erro |
 | [`comparar_normas_municipais.py`](comparar_normas_municipais.py) | Compara a norma publicada com a gerada de novo; usado pelos dois acima |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |

@@ -150,8 +150,6 @@ VARIACAO_DOS_VAOS = 2
 
 def e_justificada(palavras, largura):
     """Uma linha só, esticada: duas colunas teriam a calha diferente dos espaços entre palavras."""
-    # shortcut: colunas sem régua com calha igual aos vãos entre palavras, em toda linha da faixa, passariam;
-    # se um diário real tiver isso, exigir que as linhas justificadas não repitam um vão no mesmo x.
     if len(palavras) < MINIMO_DE_PALAVRAS_JUSTIFICADAS:
         return False
     vaos = [b[0]-a[2] for a, b in zip(palavras, palavras[1:])]
@@ -159,9 +157,15 @@ def e_justificada(palavras, largura):
             and min(vaos) > VAO_MINIMO_JUSTIFICADO and max(vaos)-min(vaos) <= VARIACAO_DOS_VAOS)
 
 
+def repetem_vao(uma, outra):
+    """Uma palavra depois de um vão começa no mesmo x nas duas linhas, como numa calha entre colunas."""
+    return any(abs(a[0]-b[0]) <= VARIACAO_DOS_VAOS for a in uma[1:] for b in outra[1:])
+
+
 def sem_linhas_justificadas(linhas, largura):
-    justificadas = {w for base in agrupar_pela_base([w for l in linhas for w in l])
-                    if e_justificada(base, largura) for w in base}
+    candidatas = [base for base in agrupar_pela_base([w for l in linhas for w in l]) if e_justificada(base, largura)]
+    justificadas = {w for base in candidatas
+                    if not any(repetem_vao(base, outra) for outra in candidatas if outra is not base) for w in base}
     return [l for l in linhas if not justificadas.issuperset(l)]
 
 

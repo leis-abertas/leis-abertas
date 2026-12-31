@@ -34,6 +34,9 @@ class LinhaJustificada(unittest.TestCase):
     def test_recusa_linha_que_nao_vai_de_margem_a_margem(self):
         self.assert_recusada((30, 500, "a"), (180, 500, "b"), (330, 500, "c"))
 
+    def test_recusa_colunas_com_calha_igual_aos_vaos(self):
+        self.assert_recusada(*JUSTIFICADA, *[(x, 530, texto) for x, _, texto in JUSTIFICADA])
+
     def test_nao_libera_colunas_na_mesma_pagina(self):
         self.assert_recusada(*JUSTIFICADA, (30, 600, "esquerda"), (400, 600, "direita"))
 

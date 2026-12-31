@@ -14,7 +14,7 @@ Código do acervo da legislação brasileira em Markdown: os scripts Python que 
 
 Os clones ficam lado a lado, e `scripts/ligar_repositorios.py` cria neste os links que os scripts usam. Não percorra com `find`, `grep` ou `git add .` um repositório de legislação inteiro: limite sempre a uma pasta.
 
-**Onde entra cada mudança:** código, plano e issues, aqui. Normas e `_falhas.jsonl`, no repositório da UF ou no federal. A exceção é `municipais/_falhas.jsonl`, que é versionado aqui.
+**Onde entra cada mudança:** código, plano e issues, aqui. Normas e `_falhas.jsonl`, no repositório da UF ou no federal. As exceções são `municipais/_falhas.jsonl` e `municipais/_edicoes.jsonl` (o registro por edição de diário municipal), versionados aqui.
 
 Os originais baixados e as provas de auditoria do acervo anterior à divisão estão em [`ctresb/leis`](https://github.com/ctresb/leis).
 

@@ -60,6 +60,7 @@ from classificador_municipal import (CLASSIFICADOR_SHA, PENDENTE, SEM_MUNICIPIO,
                                      classificar)
 from vocabulario import normalizar_chave  # noqa: E402
 import ritmo
+import registro_edicoes
 from extrair_diario_municipal import VERSAO, caminhos_cache, texto_colunas_cache
 
 EXTRACAO_ATUAL = {}
@@ -419,12 +420,9 @@ def verificar_edicao_reconciliada(link):
 
 def motivo_da_falha(ato):
     """"" quando o ato pode ser gravado. O link da UF é exigido antes dos erros que dependem dela."""
-    if ato.erro == PENDENTE:
-        return f"cabeçalho normativo não reconhecido, código {ato.codigo}: {ato.cabecalho}"
-    if ato.erro == SEM_MUNICIPIO:
-        return f"{SEM_MUNICIPIO}, código {ato.codigo}"
-    exigir_link_municipal(ato.uf)
-    return ato.erro
+    if ato.erro not in (PENDENTE, SEM_MUNICIPIO):
+        exigir_link_municipal(ato.uf)
+    return registro_edicoes.mensagem_da_falha(ato)
 
 
 def chave_da_falha(registro):
@@ -515,7 +513,8 @@ class ColetorMunicipal(Coletor):
                             n_ok = n_pulado = n_sem = n_ref = n_falha = 0
                             texto = texto_do_pdf(pdf)
                             verificar_edicao_reconciliada(link)
-                            for ato in classificar(texto, municipios_ibge(), data_edicao):
+                            atos = list(classificar(texto, municipios_ibge(), data_edicao))
+                            for ato in atos:
                                 if ato.cobertura:
                                     gravar_referencia(ato, data_edicao, link)
                                     n_ref += 1
@@ -533,6 +532,8 @@ class ColetorMunicipal(Coletor):
                                     n_ok += 1
                                 else:
                                     n_pulado += 1
+                            registro_edicoes.registrar(RAIZ, registro_edicoes.linha_da_edicao(
+                                link, data_edicao, registro_edicoes.JA_ATUAL, atos))
                             total["ok"] += n_ok
                             total["pulado"] += n_pulado
                             total["sem_norma"] += n_sem

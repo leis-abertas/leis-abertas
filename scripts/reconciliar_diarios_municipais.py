@@ -19,6 +19,7 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baixar_municipal as municipal
 import copia_original
+import registro_edicoes
 from auditar_municipal import metadados
 from classificador_municipal import CLASSIFICADOR_SHA, PENDENTE, classificar, numero_da_epigrafe
 from comparar_normas_municipais import linhas_diferentes, sem_impressoes
@@ -150,7 +151,8 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
     municipal.EXTRACAO_ATUAL["copia"]=copia_original.preservar([p.read_text() for p in anteriores],Path(pdf).read_bytes())
     municipal.RAIZ=str(trabalho/"municipais")
     blocos={};falhas=[];referencias=[]
-    for ato in classificar(texto,municipal.MUNICIPIOS,data):
+    atos=list(classificar(texto,municipal.MUNICIPIOS,data))
+    for ato in atos:
         codigo=ato.codigo
         if codigo in blocos:
             falhas.append({"codigo":codigo,"erro":"código repetido na mesma edição; exige revisão"})
@@ -312,6 +314,8 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
         dados["aplicado_em"]=dt.datetime.now().isoformat()
         salvar(manifesto,dados)
         registrar_ledger(raiz,dados,manifesto)
+        registro_edicoes.registrar(raiz/"municipais",registro_edicoes.linha_da_edicao(
+            fonte,data,registro_edicoes.JA_ATUAL,atos,aceites_citacoes))
     return dados,manifesto
 
 

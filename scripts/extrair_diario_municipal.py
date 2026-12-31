@@ -90,6 +90,45 @@ LAYOUTS_VERIFICADOS = {('6e4f6233bbb4f2b53371a3ed1a89e9c1dc9e6ecbcd08adc4979f18a
                                                                                       'do PDF.'}}
 
 
+# Medidas em pontos, com y a partir do topo da página.
+TOPO_DO_CONTEUDO = 40
+ALTURA_REGUA_NO_TOPO = (25, 35)  # acima disso, vale a regra geral das réguas de coluna
+FOLGA = 2
+
+
+def reguas_curtas_no_topo(bordas, horizontais, meio):
+    """Fim das duas colunas da página anterior: régua central solta, baixa demais para a regra geral.
+
+    Régua tocada por um traço horizontal é borda de tabela, e não separa colunas.
+    """
+    minima, maxima = ALTURA_REGUA_NO_TOPO
+    return [(a, b) for x, a, b in bordas
+            if abs(x-meio) < FOLGA and a <= TOPO_DO_CONTEUDO and minima <= b-a <= maxima
+            and not any(x1-FOLGA <= x <= x2+FOLGA and a-FOLGA <= y <= b+FOLGA for y, x1, x2 in horizontais)]
+
+
+def fim_de_tabela_no_topo(bordas, barras, meio):
+    """Última linha de uma tabela da página anterior: bordas que começam no topo e um traço que as fecha.
+
+    Exige uma borda interna fora do meio. Ao contrário da "continuação no topo" das grades,
+    não depende de haver outra linha da mesma grade logo abaixo.
+    """
+    no_topo = [borda for borda in bordas if borda[1] <= TOPO_DO_CONTEUDO]
+    faixas = []
+    for y, x1, x2 in sorted(barras):
+        externas = [(x, a) for x, a, b in no_topo
+                    if (abs(x-x1) < FOLGA or abs(x-x2) < FOLGA) and a+FOLGA < y <= b+FOLGA]
+        if not (any(abs(x-x1) < FOLGA for x, _ in externas) and any(abs(x-x2) < FOLGA for x, _ in externas)):
+            continue
+        inicio = max(a for _, a in externas)
+        internas = [x for x, a, b in bordas
+                    if x1+4 < x < x2-4 and a <= inicio+FOLGA and b >= y-FOLGA]
+        if internas and not any(abs(x-meio) < FOLGA for x in internas):
+            faixas.append((inicio, y+1))
+        break  # só o primeiro traço que fecha as bordas: abaixo dele valem as outras regras
+    return faixas
+
+
 def layout_vetorial(pdf):
     from pypdf import PdfReader
     saida = []
@@ -244,7 +283,9 @@ def layout_vetorial(pdf):
                             for le,ld,la,lb,li in linhas_grade)
                 if base and proxima:
                     grades.append((a,b))
+        zonas.extend(reguas_curtas_no_topo(bordas, [(y,x1,x2) for y,segmentos in linhas_h for x1,x2 in segmentos], meio))
         tabelas.extend(grades)
+        tabelas.extend(fim_de_tabela_no_topo(bordas, barras, meio))
         prova = LAYOUTS_VERIFICADOS.get((sha_pdf,numero))
         if prova:
             if any(abs(a-b)>.5 for a,b in zip(prova["dimensoes"],[largura,altura])):

@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 TOLERANCIA_DA_BASE = 1.5
 
 
-def linhas_palavras(palavras):
+def agrupar_pela_base(palavras):
     linhas = []
     # agrupa pela base (yMax): o travessão tem o topo cerca de 2 pt acima do das outras palavras
     for w in sorted(palavras, key=lambda w: (w[3], w[0])):
@@ -27,9 +27,12 @@ def linhas_palavras(palavras):
             linhas[-1][1].append(w)
         else:
             linhas.append([w[3], [w]])
+    return [sorted(words, key=lambda w: w[0]) for _, words in linhas]
+
+
+def linhas_palavras(palavras):
     textos = []
-    for _, words in linhas:
-        words.sort(key=lambda w: w[0])
+    for words in agrupar_pela_base(palavras):
         texto = ""
         anterior = None
         for w in words:
@@ -136,6 +139,52 @@ def fim_de_tabela_no_topo(bordas, barras, meio):
     return faixas
 
 
+# Linha justificada: vai de margem a margem (frações da largura) com vãos grandes e iguais, em pontos.
+MARGEM_ESQUERDA = .12
+MARGEM_DIREITA = .88
+MINIMO_DE_PALAVRAS_JUSTIFICADAS = 3
+VAO_DE_COLUNA = 12  # vão que, no meio da página, indica duas colunas
+VAO_MINIMO_JUSTIFICADO = 12
+VARIACAO_DOS_VAOS = 2
+
+
+def e_justificada(palavras, largura):
+    """Uma linha só, esticada: vãos grandes e iguais de margem a margem."""
+    # shortcut: numa linha isolada, colunas sem régua com calha igual aos vãos passariam; a geometria de uma
+    # linha só não as distingue, e seria preciso outra prova se um diário real tiver isso.
+    if len(palavras) < MINIMO_DE_PALAVRAS_JUSTIFICADAS:
+        return False
+    vaos = [b[0]-a[2] for a, b in zip(palavras, palavras[1:])]
+    return (palavras[0][0] < largura*MARGEM_ESQUERDA and palavras[-1][2] > largura*MARGEM_DIREITA
+            and min(vaos) > VAO_MINIMO_JUSTIFICADO and max(vaos)-min(vaos) <= VARIACAO_DOS_VAOS)
+
+
+def mesma_posicao(umas, outras, borda):
+    return any(abs(a[borda]-b[borda]) <= VARIACAO_DOS_VAOS for a in umas for b in outras)
+
+
+def repetem_vao(uma, outra):
+    """Um vão começa ou termina no mesmo x nas duas linhas, como numa calha entre colunas."""
+    INICIO, FIM = 0, 2
+    return mesma_posicao(uma[1:], outra[1:], INICIO) or mesma_posicao(uma[:-1], outra[:-1], FIM)
+
+
+def sem_linhas_justificadas(linhas, largura):
+    candidatas = [base for base in agrupar_pela_base([w for l in linhas for w in l]) if e_justificada(base, largura)]
+    justificadas = {w for base in candidatas
+                    if not any(repetem_vao(base, outra) for outra in candidatas if outra is not base) for w in base}
+    return [l for l in linhas if not justificadas.issuperset(l)]
+
+
+def recusar_texto_nao_horizontal(linhas):
+    """Numa página girada, o texto tem de ter ficado em pé depois da rotação."""
+    for linha in linhas:
+        if any(len(w[4]) >= 3 and w[3]-w[1] > 1.5*(w[2]-w[0]) for w in linha):
+            raise RuntimeError("texto deitado em página girada")
+        if any(b[0] < a[0] for a, b in zip(linha, linha[1:])):
+            raise RuntimeError("texto invertido em página girada")
+
+
 def layout_vetorial(pdf):
     from pypdf import PdfReader
     saida = []
@@ -143,8 +192,8 @@ def layout_vetorial(pdf):
     for numero,pagina in enumerate(PdfReader(pdf).pages,1):
         largura, altura = float(pagina.mediabox.width), float(pagina.mediabox.height)
         rotacao = pagina.rotation % 360
-        if rotacao != 0:
-            raise RuntimeError(f"página {numero}: rotação de página não zero; layout exige revisão antes da extração")
+        if rotacao not in (0, 90):
+            raise RuntimeError(f"página {numero}: rotação de {rotacao} graus; layout exige revisão antes da extração")
         matrix = (1, 0, 0, 1, 0, 0)
         pilha, formas, ponto, retangulos, horizontais = [], [], None, [], []
         def transformar(x, y):
@@ -298,7 +347,7 @@ def layout_vetorial(pdf):
             if any(abs(a-b)>.5 for a,b in zip(prova["dimensoes"],[largura,altura])):
                 raise RuntimeError(f"página {numero}: dimensões divergem da prova local verificada")
             tabelas.extend(prova["faixas"])
-        saida.append({"largura":largura,"altura":altura,"reguas_colunas":zonas,"tabelas_largura_total":tabelas,"grades_largura_total":grades,"prova_layout_verificado":prova})
+        saida.append({"rotacao":rotacao,"largura":largura,"altura":altura,"reguas_colunas":zonas,"tabelas_largura_total":tabelas,"grades_largura_total":grades,"prova_layout_verificado":prova})
     return saida
 
 
@@ -338,6 +387,9 @@ def linhas_do_corpo(linhas, altura, numero):
 
 def texto_da_pagina(pagina, layout, numero):
     largura, altura = float(pagina.attrib["width"]), float(pagina.attrib["height"])
+    girada = layout["rotacao"] == 90
+    if girada:  # o pdftotext dá o tamanho sem a rotação, e as palavras já giradas
+        largura, altura = altura, largura
     if abs(largura-layout["largura"]) > .5 or abs(altura-layout["altura"]) > .5:
         raise RuntimeError("dimensões bbox e vetoriais divergentes; coordenadas não comparáveis")
     meio = largura / 2
@@ -350,22 +402,26 @@ def texto_da_pagina(pagina, layout, numero):
         if palavras:
             linhas.append(palavras)
     linhas = linhas_do_corpo(linhas, altura, numero)
+    if girada:
+        recusar_texto_nao_horizontal(linhas)
     palavras = [w for l in linhas for w in l]
     zonas = layout["reguas_colunas"]
     def gap_central(linha):
         ordenadas=sorted(linha,key=lambda w:w[0])
-        return any(largura*.25 <= (a[2]+b[0])/2 <= largura*.75 and b[0]-a[2] > 12
+        return any(largura*.25 <= (a[2]+b[0])/2 <= largura*.75 and b[0]-a[2] > VAO_DE_COLUNA
                    for a,b in zip(ordenadas,ordenadas[1:]))
     largas = [(min(w[1] for w in l),max(w[3] for w in l)) for l in linhas
               if min(w[0] for w in l) < meio-10 and max(w[2] for w in l) > meio+10
               and not gap_central(l)]
     inteiras = layout["tabelas_largura_total"] + largas
     limites = sorted({0,altura,*[y for z in zonas+inteiras for y in z]})
+    # sem régua central o texto sai linha a linha, e a justificada não é prova de duas colunas
+    provas = linhas if zonas else sem_linhas_justificadas(linhas, largura)
     for inicio,fim in zip(limites,limites[1:]):
         centro=(inicio+fim)/2
         if any(a<=centro<=b for a,b in zonas+inteiras):
             continue
-        locais=[l for l in linhas if inicio <= sum(w[1]+w[3] for w in l)/(2*len(l)) < fim]
+        locais=[l for l in provas if inicio <= sum(w[1]+w[3] for w in l)/(2*len(l)) < fim]
         esquerda=sum(max(w[2] for w in l)<meio+5 or gap_central(l) for l in locais)
         direita=sum(min(w[0] for w in l)>meio-5 or gap_central(l) for l in locais)
         origens_duplas=any(

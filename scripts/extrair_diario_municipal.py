@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 
 def linhas_palavras(palavras):
     linhas = []
-    # agrupa pela base (yMax): o travessão tem o topo cerca de 2 pt abaixo ou acima das outras palavras
+    # agrupa pela base (yMax): o travessão tem o topo cerca de 2 pt acima do das outras palavras
     for w in sorted(palavras, key=lambda w: (w[3], w[0])):
         if linhas and abs(linhas[-1][0] - w[3]) < 1.5:
             linhas[-1][1].append(w)

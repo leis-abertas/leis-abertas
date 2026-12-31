@@ -15,7 +15,7 @@ class LinhasPalavras(unittest.TestCase):
 
     def test_linhas_proximas_continuam_separadas(self):
         # as caixas se sobrepõem, mas as bases diferem mais que a tolerância
-        palavras = [(40.0, 100.0, 90.0, 108.0, "primeira"), (40.0, 106.0, 90.0, 114.0, "segunda")]
+        palavras = [(40.0, 100.0, 90.0, 108.0, "primeira"), (40.0, 102.0, 90.0, 110.0, "segunda")]
         self.assertEqual("primeira\nsegunda", linhas_palavras(palavras))
 
 

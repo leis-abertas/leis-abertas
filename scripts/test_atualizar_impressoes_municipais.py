@@ -19,8 +19,7 @@ IBGE = [{"nome": "Lapa", "regiao-imediata": {"regiao-intermediaria": {"UF": {"si
 FONTE, DATA, PDF = "https://exemplo/d", "2025-06-01", b"%PDF"
 EDICAO = ("ESTADO DO PARANÁ\nPREFEITURA MUNICIPAL DA LAPA\n\n"
           "LEI Nº 1, DE 1 DE MARÇO DE 2025\nArt. 1º Texto.\nCódigo Identificador:AAA111\n")
-PENDENTE = ("ESTADO DO PARANÁ\nPREFEITURA MUNICIPAL DA LAPA\n\n"
-            "Súmula: trata do assunto.\n\nDECRETA\nArt. 1º Texto.\nCódigo Identificador:BBB222\n")
+PENDENTE = "Art. 1º Texto.\nLEI Nº 8 citada,\nCódigo Identificador:BBB222\n"
 
 
 def extrator(texto, sha_extrator):
@@ -124,7 +123,7 @@ class Atualizacao(unittest.TestCase):
 
     def test_publicada_nao_gerada_mostra_o_motivo(self):
         antes = self.arquivos()
-        codigo, saida = self.rodar("--aplicar", texto=PENDENTE.replace("BBB222", "AAA111"))
+        codigo, saida = self.rodar("--aplicar", texto=EDICAO.replace("AAA111", "CCC333") + PENDENTE.replace("BBB222", "AAA111"))
         self.assertEqual(1, codigo, saida)
         self.assertIn("cabeçalho normativo", saida)
         self.assertEqual(antes, self.arquivos())

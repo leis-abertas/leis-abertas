@@ -17,6 +17,7 @@ da raiz do repositório.
 | [`dividir_pastas.py`](dividir_pastas.py) | Move para essas pastas o que estiver fora do lugar |
 | [`classificador_municipal.py`](classificador_municipal.py) | Decide o que cada ato de um diário municipal é; seu SHA-256 vai no cabeçalho das normas |
 | [`vocabulario.py`](vocabulario.py) | Os tipos de norma canônicos, usados pelos coletores e pelo classificador |
+| [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
 | [`internet_archive_client.py`](internet_archive_client.py) | Envia originais ao Internet Archive e confere a cópia; chaves no `.env` |
 | [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |
@@ -40,6 +41,7 @@ O começo do nome indica a função:
 | `auditar_`, `verificar_`, `conferir_` | Conferem documentos ou lotes |
 | `selecionar_`, `preparar_`, `materializar_`, `empacotar_` | Etapas da montagem de um lote |
 | `dividir_` | Redistribui arquivos entre pastas |
+| `atualizar_` | Atualizam campos de normas já publicadas, sem mudar o texto |
 | `corrigir_`, `recuperar_`, `preservar_` | Corrigem ou recuperam textos |
 | `test_` | Testes automatizados |
 

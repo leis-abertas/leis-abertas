@@ -4,6 +4,7 @@ Por padrão grava somente candidatos e manifesto. --aplicar preserva cada versã
 por hash antes de substituir/remover documentos da mesma fonte/edição. Norma publicada que
 mudaria de caminho ou de conteúdo, além das impressões e do baixado_em, só é substituída com
 --confirmar-substituicao CODIGO; enquanto faltar uma confirmação, nada da edição é gravado.
+Ato com "cabeçalho normativo não reconhecido" só é liberado por --revisao (veja scripts/README.md).
 """
 import argparse
 import fcntl
@@ -133,6 +134,22 @@ def avaliar_substituicoes(publicadas,candidatos,confirmados):
     return substituicoes,falhas
 
 
+def falha_do_ato(ato,sha256_bloco):
+    falha={"codigo":ato.codigo,"erro":ato.erro,**({"cabecalho":ato.cabecalho} if ato.cabecalho else {})}
+    if ato.erro==PENDENTE:
+        falha["sha256_bloco"]=sha256_bloco  # é o que o registro de liberação repete
+    return falha
+
+
+def recusa_de_liberacao(codigo,pendentes,publicados):
+    """Motivo para não liberar o alerta de cabeçalho do código; vazio se pode."""
+    if codigo in publicados:
+        return "liberação recusada: código de norma publicada"
+    if codigo not in pendentes:
+        return "liberação recusada: código sem erro de cabeçalho"
+    return ""
+
+
 def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=(),revisao=None,citacoes_confirmadas=(),
              substituicoes_confirmadas=()):
     data=dt.date.fromisoformat(data)
@@ -164,8 +181,7 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
             referencias.append({"codigo":codigo,"cobertura":ato.cobertura,"arquivo":str(referencia),"sha256":digest(referencia)})
             blocos[codigo]["cobertura"]=ato.cobertura
         elif ato.erro:
-            extras={"cabecalho":ato.cabecalho} if ato.cabecalho else {}
-            falhas.append({"codigo":codigo,"erro":ato.erro,**extras})
+            falhas.append(falha_do_ato(ato,blocos[codigo]["sha256_bloco"]))
         elif ato.norma:
             try:
                 municipal.gravar(ato,data,fonte)
@@ -185,12 +201,17 @@ def preparar(pdf,fonte,data,raiz,saida,aplicar=False,nao_normativos_confirmados=
         revisado=json.loads(Path(revisao).read_text())
         if not isinstance(revisado,dict):
             raise RuntimeError("revisão exige registros por fonte+código+SHA do bloco")
+        pendentes={f["codigo"] for f in falhas if f["erro"]==PENDENTE}
+        publicados={metadados(p.read_text()).get("codigo_identificador") for p in anteriores}
         for registro in revisado.get("alertas",[]):
             if registro.get("fonte")!=fonte or not registro.get("confirmar_alerta_cabecalho"):
                 continue
             codigo=registro.get("codigo")
-            if blocos.get(codigo,{}).get("sha256_bloco")!=registro.get("sha256_bloco"):
-                falhas.append({"codigo":codigo,"erro":"SHA do bloco diverge da revisão específica"})
+            recusa=recusa_de_liberacao(codigo,pendentes,publicados)
+            if not recusa and blocos[codigo]["sha256_bloco"]!=registro.get("sha256_bloco"):
+                recusa="SHA do bloco diverge da revisão específica"
+            if recusa:
+                falhas.append({"codigo":codigo,"erro":recusa})
                 continue
             aceites_citacoes.add(codigo)
             provas_aceitas.append(registro)
@@ -340,8 +361,8 @@ def main():
     ap.add_argument("--raiz",type=Path,default=REPO)
     ap.add_argument("--saida",type=Path,default=REPO/"municipais/_indice/_reconciliacao-geometria")
     ap.add_argument("--aplicar",action="store_true")
-    ap.add_argument("--confirmar-citacao",action="append",default=[],metavar="CODIGO",help="citação conferida no bloco oficial; repetível")
-    ap.add_argument("--revisao",type=Path,help="evidência independente preservada junto ao manifesto")
+    ap.add_argument("--confirmar-citacao",action="append",default=[],metavar="CODIGO",help="exige que --revisao libere este código; sozinho não libera; repetível")
+    ap.add_argument("--revisao",type=Path,help="JSON que libera alertas de cabeçalho e retiradas, por código; preservado junto ao manifesto")
     ap.add_argument("--confirmar-nao-normativo",action="append",default=[],metavar="CODIGO",
                     help="código cuja retirada foi revisada no bloco oficial; repetível")
     ap.add_argument("--confirmar-substituicao",action="append",default=[],metavar="CODIGO",

@@ -21,7 +21,7 @@ da raiz do repositório.
 | [`data_do_corpo.py`](data_do_corpo.py) | Lê a data no corpo do ato quando a epígrafe não a traz; entra no SHA-256 do classificador |
 | [`data_extenso.py`](data_extenso.py) | Lê datas escritas por extenso; entra no SHA-256 do classificador |
 | [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
-| [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO` |
+| [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO`; [libera](#liberar-um-alerta-de-cabeçalho) alerta de cabeçalho conferido no PDF |
 | [`passada_edicoes_municipais.py`](passada_edicoes_municipais.py) | Relê as edições publicadas e preenche o registro; só altera norma com `--atualizar-impressoes` |
 | [`registro_edicoes.py`](registro_edicoes.py) | O `municipais/_edicoes.jsonl`: uma linha por edição, com a situação e os atos com erro |
 | [`comparar_normas_municipais.py`](comparar_normas_municipais.py) | Compara a norma publicada com a gerada de novo; usado pelos dois acima |
@@ -35,6 +35,22 @@ da raiz do repositório.
 | [`relatorio.py`](relatorio.py) | Gera `COBERTURA.md` |
 | [`estatisticas.py`](estatisticas.py) | Gera `estatisticas.html` |
 | [`fila.sh`](fila.sh) | Encadeia as coletas longas, uma fila por servidor de origem |
+
+## Liberar um alerta de cabeçalho
+
+Um ato com "cabeçalho normativo não reconhecido" trava a gravação da edição. Depois de conferi-lo no PDF, libere o código na reconciliação:
+
+1. Rode sem `--aplicar` e copie o `sha256_bloco` do ato em `falhas`, no manifesto indicado na última linha da saída.
+2. Escreva o arquivo de revisão, com um item por código:
+
+   ```json
+   {"alertas": [{"fonte": "https://...", "codigo": "B8DF4BCF",
+                 "sha256_bloco": "...", "confirmar_alerta_cabecalho": true}]}
+   ```
+
+3. Rode com `--revisao revisao.json --aplicar`. A liberação fica registrada em `municipais/_reparos_colunas.json`.
+
+A liberação não cria norma e deixa de valer se o bloco mudar. É recusada para código sem esse erro ou de norma já publicada, mesmo que a revisão também peça a retirada dela.
 
 ## Como os nomes se organizam
 

@@ -119,7 +119,8 @@ class ResultadoDaClassificacao(unittest.TestCase):
             com_revisao = reconciliar_texto(Path(tmp).resolve(), ato("C1", bloco), revisao, ["C1"])[0]
 
         self.assertEqual([{"codigo": "C1", "erro": "cabeçalho normativo não reconhecido; revisão obrigatória",
-                           "cabecalho": "LEI Nº 8 que trata de assunto citado,"}], sem_revisao["falhas"])
+                           "cabecalho": "LEI Nº 8 que trata de assunto citado,",
+                           "sha256_bloco": hashlib.sha256(bloco.encode()).hexdigest()}], sem_revisao["falhas"])
         self.assertEqual([], com_revisao["falhas"])
 
     def test_cabecalho_pendente_em_qualquer_posicao_do_ato(self):

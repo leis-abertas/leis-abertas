@@ -107,6 +107,15 @@ def municipio_oficial(municipios, uf, candidato, prefixo=False):
     return None
 
 
+# "CÂMARA MUNICIPAL DE VEREADORES DE Y": o que vem depois de "VEREADORES" é que nomeia o município.
+VEREADORES = re.compile(r"^VEREADORES\b(?:\s+D[AEO]S?\b(?:\s+(?:MUNIC[ÍI]PIO|CIDADE)\s+D[AEO]S?\b)?)?\s*", re.I)
+
+
+def camara_sem_nome(entidade):
+    """"CÂMARA [MUNICIPAL] DE VEREADORES" sozinha na linha, casada por ENTIDADE."""
+    return bool(entidade) and entidade.group(1).upper() == "VEREADORES"
+
+
 # Num ato sem epígrafe, o cabeçalho de seção é "ESTADO DE …" seguido da entidade, no começo do ato.
 LINHAS_DO_INICIO = 4
 LINHAS_ENTRE_ESTADO_E_ENTIDADE = 2
@@ -131,7 +140,9 @@ def cabecalhos_de_secao(linhas):
     trecho = []
     for i, linha in enumerate(linhas):
         estados = [a for a in linhas[max(0, i - LINHAS_ENTRE_ESTADO_E_ENTIDADE):i] if e_linha_de_estado(a)]
-        if estados and ENTIDADE.match(linha):
+        # a câmara logo abaixo de outra entidade já foi copiada com ela
+        sob_entidade = camara_sem_nome(ENTIDADE.match(linha)) and i > 0 and ENTIDADE.match(linhas[i - 1])
+        if estados and ENTIDADE.match(linha) and not sob_entidade:
             trecho += estados + linhas[i:i + 2]
     return "\n".join(trecho)
 
@@ -153,8 +164,13 @@ def municipios_do_cabecalho(uf, cabecalho, municipios):
     for e in ENTIDADE.finditer(cabecalho):
         candidato = e.group(1)
         proxima = cabecalho[e.end():].lstrip("\n").split("\n", 1)[0].strip()
-        nome = municipio_oficial(municipios, uf, candidato + " " + proxima) if proxima else None
-        yield nome or municipio_oficial(municipios, uf, candidato, prefixo=True)
+        juntas = VEREADORES.sub("", candidato + " " + proxima)
+        nome = municipio_oficial(municipios, uf, juntas) if proxima else None
+        nome = nome or municipio_oficial(municipios, uf, VEREADORES.sub("", candidato), prefixo=True)
+        linha_anterior = cabecalho[:e.start()].rstrip().rsplit("\n", 1)[-1].strip()
+        # a câmara que não diz o município não desmente a entidade de cima; logo após o estado, sim
+        if nome or not camara_sem_nome(e) or e_linha_de_estado(linha_anterior):
+            yield nome
 
 
 def atos(texto, municipios):

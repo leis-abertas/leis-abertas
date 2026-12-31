@@ -169,7 +169,8 @@
   {
    "codigo": "A010",
    "erro": "cabeçalho normativo não reconhecido; revisão obrigatória",
-   "cabecalho": "LEI Nº 8 que trata de assunto citado no meio do texto,"
+   "cabecalho": "LEI Nº 8 que trata de assunto citado no meio do texto,",
+   "sha256_bloco": "ff78ff8c51f6d3778addbd7b819a6008edf021baf5e79bc2f5cbe0de8d815aed"
   },
   {
    "codigo": "A012",

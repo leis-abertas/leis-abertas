@@ -142,7 +142,6 @@ class Passada(unittest.TestCase):
         boa = "https://exemplo/e"
         self.pdf.unlink()
         registro.registrar(self.municipais, {"fonte": FONTE, "situacao": registro.NAO_LIDA})
-        shutil.copyfile(self.norma, passada.caminho_do_pdf(self.raiz, boa))
         passada.caminho_do_pdf(self.raiz, boa).write_bytes(PDF)
         edicoes = {fonte: passada.Edicao(DATA, {None}) for fonte in (FONTE, boa)}
         with extracao(EDICAO, "antigo"), contextlib.redirect_stdout(io.StringIO()):

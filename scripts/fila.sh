@@ -1,10 +1,9 @@
 #!/bin/sh
 # Encadeia as coletas longas, uma fila por servidor de origem.
 #
-# A razão de existir é o limite de taxa: cada fonte aceita de 1 a 4 requisições por segundo, e esse
-# limite é por servidor, não por processo. Rodar dois baixadores contra o normas.leg.br ao mesmo
-# tempo dobraria a taxa real. Então cada fila é sequencial, e as filas de servidores diferentes
-# correm em paralelo.
+# O ritmo de cada site vem do intervalos.json e vale entre os processos deste computador. Cada fila
+# é sequencial, porque dois baixadores no mesmo servidor só esperariam um pelo outro; as filas de
+# servidores diferentes correm em paralelo.
 #
 # Todos os baixadores são retomáveis: pulam o que já existe. Interromper e rodar de novo é seguro,
 # e é assim que se retoma depois de desligar a máquina.

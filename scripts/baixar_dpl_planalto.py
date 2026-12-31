@@ -128,6 +128,7 @@ def main():
     ap.add_argument("--limite", type=int, default=0)
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas_dpl_planalto.jsonl")
     if a.workers < 1:
         ap.error("workers deve ser positivo")
     rede = Rede()

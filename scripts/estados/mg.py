@@ -16,6 +16,7 @@ from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, executar, gravar, html_para_md  # noqa: E402
+import ritmo  # noqa: E402
 
 UF = "MG"
 CSV_URL = "https://dadosabertos.almg.gov.br/arquivo/legislacao-mineira/download?ano={}"
@@ -183,6 +184,7 @@ def processar(r):
 
 
 if __name__ == "__main__":
+    ritmo.registrar_paradas_em(os.path.join(RAIZ_ESTADUAIS, UF, "_falhas.jsonl"))
     itens = indice()
     itens.sort(key=lambda r: (r["Ano"], r["DataLegislacao"][3:5], r["DataLegislacao"][:2]), reverse=True)
     if len(sys.argv) > 1:

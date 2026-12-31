@@ -408,6 +408,7 @@ def main():
     ap.add_argument("--listar", action="store_true", help="conta o que seria baixado, sem baixar")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
 
     de = dt.date.fromisoformat(a.de)
     ate = min(dt.date.fromisoformat(a.ate), dt.datetime.now(ZoneInfo("America/Recife")).date())

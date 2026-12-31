@@ -339,6 +339,7 @@ def main():
     ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas_planalto.jsonl"))
     if a.pendencias:
         return complementar_pendencias(a.limite, set(a.tipos.split(",")))
     limite = Limitador()

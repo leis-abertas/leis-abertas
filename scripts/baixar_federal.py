@@ -434,6 +434,7 @@ def main():
     ap.add_argument("--amostra", default="", help="lista de normas do Senado (ex.: LEI-10406-2002-01-10,...)")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
     if a.workers <= 0:
         ap.error("workers deve ser positivo")
     try:
@@ -443,7 +444,6 @@ def main():
         ap.error(str(exc))
     if a.auditar_numeros or a.completar_numeros:
         return completar_numeros(a.completar_numeros)
-    ritmo.definir_rps(a.rps)
     LIMITE = Limitador()
 
     try:

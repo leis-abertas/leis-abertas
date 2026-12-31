@@ -36,7 +36,9 @@ def executar_host(host, itens, modo, pasta):
             r = subprocess.run([sys.executable, "-I", str(RAIZ / "scripts/baixar_organicas_sapl.py"),
                                 "--descobrir", host, "--modo", modo], stdout=log, stderr=log)
             if r.returncode == ritmo.CODIGO_PARADA:
-                break  # sem registro: a próxima rodada tenta de novo
+                print(host, "parado pelo ritmo; ver o log", flush=True)
+                resultados.append((item, None))
+                break
             resultados.append((item, {"estado": "execução concluída" if r.returncode == 0 else "execução parcial; revisar falhas",
                                       "exit_code": r.returncode, "url": item["url"]}))
     return resultados
@@ -56,6 +58,7 @@ def executar_paralelo(candidatos, arq, estado, args, pasta):
             break
         grupos[u.hostname].append(item)
         selecionados += 1
+    parados = 0
     # Um trabalho por host mantém aliases do mesmo servidor em sequência.
     with ThreadPoolExecutor(max_workers=args.trabalhadores) as executor:
         futuros = {executor.submit(executar_host, host, itens, args.modo, pasta): itens
@@ -67,8 +70,11 @@ def executar_paralelo(candidatos, arq, estado, args, pasta):
                 resultados = [(item, {"estado": "execução parcial; falha da fila", "erro": str(e),
                                       "exit_code": 1, "url": item["url"]}) for item in futuros[futuro]]
             for item, resultado in resultados:
+                if resultado is None:  # parado: sem registro, a próxima rodada tenta de novo
+                    parados += 1
+                    continue
                 guardar_resultado(arq, estado, item, resultado)
-    return int(any(x.get("exit_code", 0) != 0 or "adaptador" in x["estado"] for x in estado.values()))
+    return int(bool(parados) or any(x.get("exit_code", 0) != 0 or "adaptador" in x["estado"] for x in estado.values()))
 
 
 def main():
@@ -108,7 +114,7 @@ def main():
     estado = json.loads(arq.read_text()) if arq.exists() else {}
     if a.trabalhadores > 1:
         return executar_paralelo(candidatos, arq, estado, a, pasta)
-    rodadas = 0
+    rodadas = parados = 0
     for item in candidatos:
         u = urlsplit(item["url"] if "://" in item["url"] else "https://" + item["url"])
         host = u.hostname
@@ -125,6 +131,8 @@ def main():
                 r = subprocess.run([sys.executable, "-I", str(RAIZ / "scripts/baixar_organicas_sapl.py"),
                                     "--descobrir", host, "--modo", a.modo], stdout=log, stderr=log)
             if r.returncode == ritmo.CODIGO_PARADA:
+                print(host, "parado pelo ritmo; ver o log", flush=True)
+                parados += 1
                 continue  # sem registro: a próxima rodada tenta de novo
             resultado = {"estado": "execução concluída" if r.returncode == 0 else "execução parcial; revisar falhas",
                          "exit_code": r.returncode, "url": item["url"]}
@@ -135,7 +143,7 @@ def main():
         tmp.write_text(json.dumps(estado, ensure_ascii=False))
         tmp.replace(arq)
         print(item["municipio"], resultado["estado"], flush=True)
-    return int(any(x.get("exit_code", 0) != 0 or "adaptador" in x["estado"] for x in estado.values()))
+    return int(bool(parados) or any(x.get("exit_code", 0) != 0 or "adaptador" in x["estado"] for x in estado.values()))
 
 if __name__ == "__main__":
     raise SystemExit(main())

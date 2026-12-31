@@ -222,6 +222,7 @@ def main():
     ap.add_argument("--fonte", choices=("rfb", "oit", "direitos-humanos"), default="rfb")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas.jsonl")
     if a.workers < 1:
         ap.error("workers deve ser positivo")
     rede = Rede()

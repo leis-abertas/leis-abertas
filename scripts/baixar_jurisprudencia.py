@@ -597,6 +597,7 @@ def main():
     ap.add_argument("--somente", choices=["cadernos", "stj-repetitivos", "tcu-sumulas", "stm-sumulas", "tnu-sumulas", "regimentos", "bnp-stf", "bnp-outros"], help="limita a coleta à fonte indicada")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
     limite = Limitador()
     cont = {"ok": 0, "pulado": 0}
 

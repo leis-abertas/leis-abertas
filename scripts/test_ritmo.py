@@ -3,8 +3,10 @@ import calendar
 import contextlib
 import email.message
 import io
+import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -79,6 +81,7 @@ class BaseRitmo(unittest.TestCase):
                      mock.patch.object(ritmo, "ESTADO", os.path.join(pasta.name, "ritmo.json")),
                      mock.patch.object(ritmo, "_carregar", lambda: JSON),
                      mock.patch.object(ritmo, "_avisos", set()),
+                     mock.patch.object(ritmo, "_falhas", None),
                      mock.patch.object(ritmo, "_intervalo_minimo", 0.0),
                      contextlib.redirect_stderr(self.erros)):
             alvo.__enter__()
@@ -125,6 +128,21 @@ class IntervaloTest(BaseRitmo):
         self.assertEqual(self.momentos(url, url), [0, 1])
         self.assertEqual(self.erros.getvalue().count("novo.leg.br"), 1)
 
+    def test_site_recem_adicionado_usa_o_intervalo_proposto(self):
+        sites = {**JSON["sites"], "recente.leg.br": {"grupo": "municipal", "intervalo_proposto_s": 3}}
+        with mock.patch.object(ritmo, "_carregar", lambda: {**JSON, "sites": sites}):
+            self.assertEqual(self.momentos("https://recente.leg.br", "https://recente.leg.br"), [0, 3])
+
+    def test_sapl_fora_da_lista_entra_na_soma_do_interlegis(self):
+        self.assertEqual(self.momentos("https://sapl.x.sp.leg.br", "https://sapl.y.sp.leg.br"), [0, 0.5])
+
+    def test_outro_processo_enxerga_a_vez_reservada(self):
+        codigo = ("import sys; sys.path.insert(0, sys.argv[1]); import ritmo; ritmo.ESTADO = sys.argv[2]; "
+                  "ritmo.esperar('https://sapl.al.pb.leg.br')")
+        subprocess.run([sys.executable, "-I", "-c", codigo, str(AQUI), ritmo.ESTADO], check=True)
+        with ritmo._proximos() as proximos:
+            self.assertIn("sapl.al.pb.leg.br", proximos)
+
     def test_threads_nao_saem_juntas(self):
         url = "https://lento.leg.br"
         with ThreadPoolExecutor(4) as pool:
@@ -160,6 +178,17 @@ class PermissaoTest(BaseRitmo):
     def test_horario_que_atravessa_a_meia_noite(self):
         self.assertFalse(ritmo._fora_do_horario("2200-0600"))  # são 05:00
         self.assertTrue(ritmo._fora_do_horario("2200-0400"))
+
+    def test_parada_fica_registrada_uma_vez_no_falhas(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            falhas = os.path.join(pasta, "XX", "_falhas.jsonl")
+            ritmo.registrar_paradas_em(falhas)
+            for _ in range(3):
+                with self.assertRaises(ritmo.AcessoNaoPermitido) as parada:
+                    ritmo.esperar("https://fechado.gov.br/a")
+            linhas = Path(falhas).read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(linhas), 1)
+        self.assertEqual(json.loads(linhas[0])["erro"], str(parada.exception))
 
     def test_parada_nao_e_engolida_e_cancela_a_fila_do_coletor(self):
         feitos = []
@@ -235,6 +264,7 @@ class TodosOsColetoresTest(unittest.TestCase):
             with self.subTest(nome):
                 self.assertNotRegex(texto, r"Rede\((?:rps=)?[\d.]", "o ritmo vem do intervalos.json")
                 self.assertNotRegex(texto, r"""--rps["',\s]+[\d.]""", "o ritmo vem do intervalos.json")
+                self.assertNotRegex(texto, r"""add_argument\(["']--rps["'][^)]*default=""", "o ritmo vem do intervalos.json")
 
 
 if __name__ == "__main__":

@@ -231,6 +231,7 @@ def executar(uf, itens, processar, workers=4):
     """Roda `processar(item)` em paralelo. processar retorna ("ok"|"pulado"|"sem_texto", extra|None)."""
     os.makedirs(os.path.join(RAIZ_ESTADUAIS, uf), exist_ok=True)
     falhas_path = os.path.join(RAIZ_ESTADUAIS, uf, "_falhas.jsonl")
+    ritmo.registrar_paradas_em(falhas_path)
     cont = collections.Counter({"ok": 0, "pulado": 0, "sem_texto": 0, "erro": 0})
     inicio = time.time()
     with ThreadPoolExecutor(workers) as ex, open(falhas_path, "a", encoding="utf-8") as falhas:

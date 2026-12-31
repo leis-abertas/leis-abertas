@@ -1,7 +1,7 @@
 """Fila de captura TA pública: uma passagem por portal SIGI, sem publicar normas.
 
 Valida a Casa contra o vínculo SIGI antes de buscar corpos; reaproveita snapshots,
-limita a 1 rps por host e registra indisponibilidades sem contornar bloqueios.
+segue o ritmo do intervalos.json e registra indisponibilidades sem contornar bloqueios.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED

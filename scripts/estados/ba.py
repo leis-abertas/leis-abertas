@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
+import ritmo  # noqa: E402
 
 UF = "BA"
 BASE = "https://www.legislabahia.ba.gov.br"
@@ -196,6 +197,7 @@ def processar(it):
 
 
 if __name__ == "__main__":
+    ritmo.registrar_paradas_em(os.path.join(RAIZ_ESTADUAIS, UF, "_falhas.jsonl"))
     itens = indice(refazer="--refazer" in sys.argv)
     print(f"[{UF}] {len(itens)} normas no índice", flush=True)
     limite = [a for a in sys.argv[1:] if a.isdigit()]

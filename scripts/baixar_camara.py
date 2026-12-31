@@ -437,6 +437,7 @@ def main():
     ap.add_argument("--auditar-indices", action="store_true", help="corrige cobertura dos índices em cache sem rede")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas_camara.jsonl")
     if a.completar_urns:
         return completar_urns()
     if a.auditar_indices:

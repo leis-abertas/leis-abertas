@@ -620,6 +620,7 @@ def main():
     ap.add_argument("--ate", default="15/10/2026")
     args = ap.parse_args()
     ritmo.definir_rps(args.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas_sijut.jsonl")
     if args.auditar_vigencia:
         auditar_vigencia()
         return 0

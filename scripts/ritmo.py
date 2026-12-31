@@ -24,14 +24,33 @@ STATUS_COM_ESPERA = (429, 503)
 
 _intervalo_minimo = 0.0
 _avisos = set()
+_falhas = None  # o _falhas.jsonl onde o coletor registra uma parada
 
 
 class AcessoNaoPermitido(SystemExit):
     """Para o coletor. Herda de SystemExit para o `except Exception` das novas tentativas não engolir."""
 
-    def __init__(self, motivo):
+    def __init__(self, motivo, url):
         super().__init__(CODIGO_PARADA)
-        _avisar(f"[parada] {motivo}")
+        self.motivo = motivo
+        if _avisar(f"[parada] {motivo}"):
+            _registrar_parada(motivo, url)
+
+    def __str__(self):
+        return self.motivo
+
+
+def registrar_paradas_em(caminho):
+    """Uma parada é algo que não pôde ser obtido: ganha uma linha no _falhas.jsonl, uma por motivo."""
+    global _falhas
+    _falhas = str(caminho)
+
+
+def _registrar_parada(motivo, url):
+    if _falhas:
+        os.makedirs(os.path.dirname(_falhas), exist_ok=True)
+        with open(_falhas, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"status": "parado", "url": url, "erro": motivo}, ensure_ascii=False) + "\n")
 
 
 def taxa(texto):
@@ -55,9 +74,12 @@ def _carregar():
 
 
 def _avisar(mensagem):
-    if mensagem not in _avisos:
-        _avisos.add(mensagem)
-        print(mensagem, file=sys.stderr, flush=True)
+    """Mostra a mensagem uma vez só; diz se foi agora."""
+    if mensagem in _avisos:
+        return False
+    _avisos.add(mensagem)
+    print(mensagem, file=sys.stderr, flush=True)
+    return True
 
 
 def _endereco(url):
@@ -76,7 +98,11 @@ def _intervalos(host):
     if site is None:
         _avisar(f"[aviso] {host} não está no intervalos.json; usando o intervalo padrão")
         site = {"intervalo_s": dados["intervalo_padrao_s"]}
-    intervalos = {host: max(site["intervalo_s"], _intervalo_minimo)}
+        if host.startswith("sapl.") and host.endswith(".leg.br"):  # na dúvida, conta na soma do Interlegis
+            site["servidor"] = "interlegis"
+    # um site recém-adicionado só tem o intervalo proposto até o coletor de limites rodar
+    intervalo = site.get("intervalo_s", site.get("intervalo_proposto_s", dados["intervalo_padrao_s"]))
+    intervalos = {host: max(intervalo, _intervalo_minimo)}
     servidor = site.get("servidor")
     if servidor:
         intervalos["servidor:" + servidor] = dados["servidores"][servidor]["intervalo_s"]
@@ -116,10 +142,10 @@ def conferir_permissao(url):
     caminho = (partes.path or "/") + (f"?{partes.query}" if partes.query else "")
     if _proibido(site, caminho):
         raise AcessoNaoPermitido(f"{host} proíbe robôs em {partes.path or '/'}. Com autorização do órgão, "
-                                 "preencha o campo `autorizacao` do site no intervalos.json.")
+                                 "preencha o campo `autorizacao` do site no intervalos.json.", url)
     horario = site.get("horario_utc")
     if horario and _fora_do_horario(horario):
-        raise AcessoNaoPermitido(f"{host} só aceita robôs entre {horario} (UTC)")
+        raise AcessoNaoPermitido(f"{host} só aceita robôs entre {horario} (UTC)", url)
 
 
 @contextlib.contextmanager
@@ -170,6 +196,7 @@ def _segundos_de_retry_after(valor):
 def adiar(url, segundos):
     """Empurra a próxima requisição ao site, sem nunca encurtar uma espera já marcada."""
     host = _endereco(url)
+    _avisar(f"[aviso] {host} pediu para esperar {segundos:.0f} s (Retry-After)")
     with _proximos() as proximos:
         proximos[host] = max(proximos.get(host, 0), time.time() + segundos)
 

@@ -47,7 +47,7 @@ mkdir -p scripts/bin && swiftc -O scripts/ocr.swift -o scripts/bin/ocr
 - **`scripts/comum.py` concentra o que os coletores dividem:** `Rede` e `Limitador` (rede com limite de taxa), `CANONICO` (vocabulário de `tipo` e nomes de pasta), `documento_para_md` (escolhe entre HTML, PDF, imagem e OCR), `gravar` (cabeçalho e escrita atômica) e `executar` (paralelismo e registro em `_falhas.jsonl`). `normalizar.py` reaplica o mesmo `CANONICO` ao acervo já gravado.
 - **Coletores:** `baixar_*.py` para as fontes federais e municipais; `estados/<uf>.py` para os estados, com `sapl.py` e `spl_agape.py` atendendo várias UFs. A docstring de cada um documenta a API ou o caminho usado. Todos são retomáveis e pulam o que já existe.
 - **Diários das associações de municípios:** `baixar_municipal.py` usa `extrair_diario_municipal.py` para reconstruir o texto do PDF por coordenadas, separa os atos pelo "Código Identificador" e grava uma norma por arquivo. Um layout ambíguo deve falhar, e não gerar texto errado.
-- **O limite de taxa é por servidor, não por processo.** Não rode dois coletores contra o mesmo servidor; `fila.sh` existe para encadeá-los.
+- **O limite de taxa é por servidor, não por processo.** Rodar dois coletores contra o mesmo servidor não aumenta o ritmo, eles só esperam um pelo outro; `fila.sh` existe para encadeá-los.
 - **`scripts/limites_de_requisicao/intervalos.json`** é o único lugar do ritmo de cada site. `scripts/ritmo.py` o aplica a toda requisição do `urllib`: um coletor importa `comum` ou `ritmo`, usa `ritmo.criar_opener` no lugar de `build_opener` e não fixa taxa no código.
 
 Scripts com data, versão (`_v2`) ou `privado` no nome pertencem a um lote já publicado e servem para verificá-lo de novo. Não os use como base para uma coleta nova.

@@ -105,6 +105,7 @@ def main():
     ap.add_argument("--revalidar", action="store_true", help="confere também MDs já extraídos desta coletânea")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(RAIZ / "_falhas_rsf_coletaneas.jsonl")
     if a.limite_tomos < 0:
         ap.error("limite inválido")
     rede = Rede()

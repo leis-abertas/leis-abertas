@@ -628,6 +628,7 @@ def main():
     ap.add_argument("--ate", type=dt.date.fromisoformat, help="fim do calendário histórico (AAAA-MM-DD)")
     a = ap.parse_args()
     ritmo.definir_rps(a.rps)
+    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
     if a.ate and not a.de:
         ap.error("--ate exige --de")
     if a.de and (a.ate or dt.date.today()) < a.de:

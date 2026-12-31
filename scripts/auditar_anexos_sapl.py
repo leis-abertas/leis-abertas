@@ -1,6 +1,6 @@
 """Consulta a relação oficial completa de anexos SAPL e sinaliza conteúdo omitido.
 
-Cache imutável por URL, serialização por host com as travas dos coletores,1rps.
+Cache imutável por URL, serialização por host com as travas dos coletores.
 Nenhum erro/bloqueio significa ausência de anexo. Não altera documentos/lotes.
 """
 import argparse

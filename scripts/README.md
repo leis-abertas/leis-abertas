@@ -20,6 +20,8 @@ da raiz do repositório.
 | [`vocabulario.py`](vocabulario.py) | Os tipos de norma canônicos, usados pelos coletores e pelo classificador |
 | [`atualizar_impressoes_municipais.py`](atualizar_impressoes_municipais.py) | Atualiza as impressões das normas municipais cujo conteúdo não mudou; só grava com `--aplicar` |
 | [`reconciliar_diarios_municipais.py`](reconciliar_diarios_municipais.py) | Gera de novo as normas de uma edição; só substitui norma publicada diferente com `--confirmar-substituicao CODIGO` |
+| [`passada_edicoes_municipais.py`](passada_edicoes_municipais.py) | Relê as edições publicadas e preenche o registro; só altera norma com `--atualizar-impressoes` |
+| [`registro_edicoes.py`](registro_edicoes.py) | O `municipais/_edicoes.jsonl`: uma linha por edição, com a situação e os atos com erro |
 | [`comparar_normas_municipais.py`](comparar_normas_municipais.py) | Compara a norma publicada com a gerada de novo; usado pelos dois acima |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
 | [`internet_archive_client.py`](internet_archive_client.py) | Envia originais ao Internet Archive e confere a cópia; chaves no `.env` |

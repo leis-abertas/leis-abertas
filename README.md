@@ -147,6 +147,7 @@ Vista do repositório do código, com os links criados:
 | `estaduais/UF/<tipo>/` | `legislacao-<uf>`, pasta `estaduais/` | Constituição estadual, emendas, leis e decretos-lei |
 | `municipais/UF/<municipio>/` | `legislacao-<uf>`, pasta `municipais/` | legislação municipal (o DF não tem) |
 | `municipais/_falhas.jsonl` | `leis-abertas` | falhas da coleta municipal |
+| `municipais/_edicoes.jsonl` | `leis-abertas` | registro por edição de diário municipal |
 | `fonte/` | `leis-abertas` | fontes oficiais da Constituição |
 | `scripts/` | `leis-abertas` | o código que baixa, converte e audita |
 | `scripts/plano.py` | `leis-abertas` | o escopo: todo tipo de norma que deve estar no acervo |

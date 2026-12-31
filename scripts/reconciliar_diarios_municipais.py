@@ -322,6 +322,12 @@ def relatar_substituicoes(substituicoes):
         print(s["detalhe"])
 
 
+def relatar_recusa(falhas):
+    print("reconciliação não aplicada; nada foi gravado:")
+    for f in falhas:
+        print(f"- {f.get('codigo') or f.get('arquivo')}: {f['erro']}")
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pdf",type=Path,required=True)
@@ -340,6 +346,8 @@ def main():
     d,p=preparar(a.pdf,a.fonte,a.data,a.raiz,a.saida,a.aplicar,a.confirmar_nao_normativo,a.revisao,a.confirmar_citacao,
                  a.confirmar_substituicao)
     relatar_substituicoes(d["substituicoes"])
+    if a.aplicar and d["falhas"]:
+        relatar_recusa(d["falhas"])
     print(json.dumps({"estado":d["estado"],"anteriores":len(d["anteriores"]),"novos":d["novos"],"falhas":len(d["falhas"]),"manifesto":str(p)},ensure_ascii=False))
     return int(bool(d["falhas"]))
 

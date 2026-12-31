@@ -17,7 +17,9 @@ DUAS = base.EDICAO + "LEI Nº 2, DE 2 DE MARÇO DE 2025\nArt. 1º Outra.\nCódig
 CONFIRMA = ("--aplicar", "--confirmar-substituicao", "AAA111")
 
 
-class Substituicao(base.Atualizacao.__bases__[0]):
+class Edicao(unittest.TestCase):
+    """Publica uma edição numa pasta temporária e roda a reconciliação sobre ela; sem testes."""
+
 
     def setUp(self):
         base.Atualizacao.setUp(self)
@@ -60,6 +62,8 @@ class Substituicao(base.Atualizacao.__bases__[0]):
         self.assertEqual(antes, self.arquivos())
         return saida
 
+
+class Substituicao(Edicao):
     def test_corrigida_a_mao_sem_confirmacao_nao_grava(self):
         self.editar("Art. 1º Texto.", "Art. 1º Texto — corrigido.")
         for extras in (("--aplicar",), ()):
@@ -107,20 +111,18 @@ class Substituicao(base.Atualizacao.__bases__[0]):
 
     def test_confirmacao_desnecessaria_falha(self):
         for codigo in ("AAA111", "ZZZ999"):
-            self.assert_recusada("--aplicar", "--confirmar-substituicao", codigo)
+            saida = self.assert_recusada("--aplicar", "--confirmar-substituicao", codigo)
+            self.assertIn("nada foi gravado", saida)
+            self.assertIn(f"- {codigo}: confirmação de substituição sem diferença", saida)
 
 
-class VariasNormas(Substituicao):
+class VariasNormas(Edicao):
     texto = DUAS
 
     def test_confirmar_so_uma_nao_grava_nenhuma(self):
         for norma in self.normas.values():
             norma.write_text(norma.read_text().replace("Art. 1º", "Art. 1°"))
         self.assert_recusada(*CONFIRMA)
-
-
-for nome in [n for n in vars(Substituicao) if n.startswith("test_")]:
-    setattr(VariasNormas, nome, None)
 
 
 if __name__ == "__main__":

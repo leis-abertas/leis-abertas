@@ -13,6 +13,8 @@ da raiz do repositório.
 | [`clones_de_teste.py`](clones_de_teste.py) | Monta repositórios temporários para os testes |
 | [`coletor.py`](coletor.py) | Classe base dos coletores: confere os links antes de coletar |
 | [`plano.py`](plano.py) | Define o escopo: cada tipo de norma, sua pasta, meta e fonte |
+| [`pastas.py`](pastas.py) | A regra das pastas divididas por mês, classe ou faixa |
+| [`dividir_pastas.py`](dividir_pastas.py) | Move para essas pastas o que estiver fora do lugar |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
 | [`internet_archive_client.py`](internet_archive_client.py) | Envia originais ao Internet Archive e confere a cópia; chaves no `.env` |
 | [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |
@@ -35,6 +37,7 @@ O começo do nome indica a função:
 | `converter_` | Gera o Markdown de um documento específico |
 | `auditar_`, `verificar_`, `conferir_` | Conferem documentos ou lotes |
 | `selecionar_`, `preparar_`, `materializar_`, `empacotar_` | Etapas da montagem de um lote |
+| `dividir_` | Redistribui arquivos entre pastas |
 | `corrigir_`, `recuperar_`, `preservar_` | Corrigem ou recuperam textos |
 | `test_` | Testes automatizados |
 

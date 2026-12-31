@@ -121,6 +121,11 @@ class OutrosScripts(unittest.TestCase):
         for rel, ano, campos, esperado in casos:
             self.assertEqual(corrigir_datas_invalidas.caminho_corrigido(rel, ano, campos), esperado)
 
+    def test_ano_da_pasta_com_subpasta(self):
+        for caminho, ano in (("reguladores/rfb/2025/05/a.md", "2025"), ("federal/leis/1990/a.md", "1990"),
+                             ("estaduais/SC/decretos/sem-ano/0000-0999/a.md", "sem-ano")):
+            self.assertEqual(pastas.ano_da_pasta(caminho), ano)
+
     def test_reconverter_acha_o_decreto_na_faixa(self):
         casos = [("SC", "decretos/sem-ano", "dec-3142-sem-ano-id9", "decretos/sem-ano/3000-3999"),
                  ("SC", "decretos/sem-ano", "dec-sn-sem-ano-id9", "decretos/sem-ano/sem-numero"),

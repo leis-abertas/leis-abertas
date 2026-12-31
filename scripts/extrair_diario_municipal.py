@@ -16,11 +16,14 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 
+TOLERANCIA_DA_BASE = 1.5
+
+
 def linhas_palavras(palavras):
     linhas = []
     # agrupa pela base (yMax): o travessão tem o topo cerca de 2 pt acima do das outras palavras
     for w in sorted(palavras, key=lambda w: (w[3], w[0])):
-        if linhas and abs(linhas[-1][0] - w[3]) < 1.5:
+        if linhas and abs(linhas[-1][0] - w[3]) < TOLERANCIA_DA_BASE:
             linhas[-1][1].append(w)
         else:
             linhas.append([w[3], [w]])
@@ -299,7 +302,41 @@ def layout_vetorial(pdf):
     return saida
 
 
-def texto_da_pagina(pagina, layout):
+# o cabeçalho do diário fica a 8–12 pt do alto, e o corpo começa a partir de 33 pt
+ALTURA_DO_CABECALHO = 25
+ALTURA_DO_RODAPE = 40
+URL_DO_RODAPE = "www.diariomunicipal.com.br/"
+
+
+def texto_da_linha(linha):
+    return " ".join(w[4] for w in linha)
+
+
+def e_cabecalho(linha):
+    texto = texto_da_linha(linha)
+    return (min(w[1] for w in linha) < ALTURA_DO_CABECALHO
+            and ("Diário Oficial" in texto or bool(re.match(r"^ANO [IVX]+", texto))))
+
+
+def linhas_do_rodape(linhas, altura, numero):
+    """A URL do diário e o número da página, que só são rodapé quando dividem a mesma base.
+
+    Sozinhos, um endereço ou um número no pé da página podem ser da norma.
+    """
+    no_pe = [l for l in linhas if min(w[1] for w in l) > altura - ALTURA_DO_RODAPE]
+    pares = [(url, pagina)
+             for url in no_pe if texto_da_linha(url).startswith(URL_DO_RODAPE)
+             for pagina in no_pe if texto_da_linha(pagina) == str(numero)
+             if abs(max(w[3] for w in url) - max(w[3] for w in pagina)) < TOLERANCIA_DA_BASE]
+    return [linha for par in pares for linha in par]
+
+
+def linhas_do_corpo(linhas, altura, numero):
+    rodape = linhas_do_rodape(linhas, altura, numero)
+    return [l for l in linhas if not e_cabecalho(l) and l not in rodape]
+
+
+def texto_da_pagina(pagina, layout, numero):
     largura, altura = float(pagina.attrib["width"]), float(pagina.attrib["height"])
     if abs(largura-layout["largura"]) > .5 or abs(altura-layout["altura"]) > .5:
         raise RuntimeError("dimensões bbox e vetoriais divergentes; coordenadas não comparáveis")
@@ -310,15 +347,9 @@ def texto_da_pagina(pagina, layout):
         palavras = [(float(w.attrib["xMin"]), float(w.attrib["yMin"]),
                      float(w.attrib["xMax"]), float(w.attrib["yMax"]), "".join(w.itertext()))
                     for w in linha.iter(ns + "word")]
-        if not palavras:
-            continue
-        texto = " ".join(w[4] for w in palavras)
-        y = min(w[1] for w in palavras)
-        if y < 60 and ("Diário Oficial" in texto or re.match(r"^ANO [IVX]+", texto)):
-            continue
-        if y > altura - 40 and ("diariomunicipal.com.br" in texto or re.fullmatch(r"\d+", texto)):
-            continue
-        linhas.append(palavras)
+        if palavras:
+            linhas.append(palavras)
+    linhas = linhas_do_corpo(linhas, altura, numero)
     palavras = [w for l in linhas for w in l]
     zonas = layout["reguas_colunas"]
     def gap_central(linha):
@@ -384,7 +415,7 @@ def texto_colunas(pdf, paginas=None, metadados=None):
                 numero += 1
                 if paginas is None or numero in paginas:
                     try:
-                        texto, dados = texto_da_pagina(elemento,layout[numero-1])
+                        texto, dados = texto_da_pagina(elemento,layout[numero-1],numero)
                     except RuntimeError as e:
                         raise RuntimeError(f"página {numero}: {e}") from e
                     textos.append(texto)

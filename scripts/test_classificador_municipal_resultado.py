@@ -49,9 +49,9 @@ def reconciliar_texto(pasta, texto, revisao=None, citacoes=()):
 
 
 def coletar(pasta, texto):
-    """Uma edição pelo coletor, sem rede; devolve os arquivos gravados e a falha registrada."""
+    """Uma edição pelo coletor, sem rede; devolve os arquivos gravados e as falhas registradas."""
     pdf = pasta / "_fonte/assoc/2025-06-01.pdf"
-    pdf.parent.mkdir(parents=True)
+    pdf.parent.mkdir(parents=True, exist_ok=True)
     pdf.write_bytes(b"%PDF")
 
     edicao = ("https://exemplo/d", dt.date(2025, 6, 1), "")
@@ -61,11 +61,13 @@ def coletar(pasta, texto):
                   verificar_edicao_reconciliada=lambda link: None)
     with mock.patch.multiple(municipal, **falsos), mock.patch.object(sys, "argv", ["x"]), \
             mock.patch.object(municipal.ritmo, "registrar_paradas_em"), \
-            contextlib.redirect_stdout(io.StringIO()):
+            contextlib.redirect_stdout(io.StringIO()) as saida:
         try:
             municipal.main()
         except SystemExit:
             pass
+    # edição com ato em falha é parcial: o fila_municipal.py não pode dar o período por completo
+    assert ("FIM PARCIAL" in saida.getvalue()) == ((pasta / "_falhas.jsonl").stat().st_size > 0), saida.getvalue()
     registros = [json.loads(linha) for linha in (pasta / "_falhas.jsonl").read_text().splitlines()]
     return sorted(md.name for md in pasta.glob("PR/**/*.md")), [r.get("erro") for r in registros]
 
@@ -126,7 +128,7 @@ class ResultadoDaClassificacao(unittest.TestCase):
                 self.assertEqual("LEI Nº 8 citada,", cabecalho_normativo_pendente(antes + "LEI Nº 8 citada,"))
         self.assertEqual("", cabecalho_normativo_pendente("\nArt. 1º Texto.\n"))
 
-    def test_coletor_para_no_primeiro_erro_e_mantem_o_ja_gravado(self):
+    def test_coletor_registra_o_ato_com_erro_e_grava_os_demais(self):
         casos = {
             "Art. 1º Texto.\nLEI Nº 8 citada,\n":
                 "cabeçalho normativo não reconhecido, código D2: LEI Nº 8 citada,",
@@ -138,12 +140,25 @@ class ResultadoDaClassificacao(unittest.TestCase):
                 "ano da norma não determinado na epígrafe; exige revisão da assinatura",
         }
         for bloco, erro in casos.items():
-            texto = ato("D1", PREFEITURA + LEI.format(n=1)) + ato("D2", bloco) + ato("D3", LEI.format(n=3))
+            texto = ato("D1", PREFEITURA + LEI.format(n=1)) + ato("D2", bloco) + ato("D3", PREFEITURA + LEI.format(n=3))
             with self.subTest(erro=erro), tempfile.TemporaryDirectory() as tmp:
                 gravados, erros = coletar(Path(tmp).resolve(), texto)
 
-                self.assertEqual(["lei-ordinaria-1-2025-d1.md"], gravados)
+                self.assertEqual(["lei-ordinaria-1-2025-d1.md", "lei-ordinaria-3-2025-d3.md"], gravados)
                 self.assertEqual([erro], erros)
+
+    def test_segunda_coleta_nao_repete_a_falha(self):
+        texto = (ato("D1", PREFEITURA + LEI.format(n=1)) + ato("D2", "\nLEI Nº 8 citada,\n")
+                 + ato("D3", LEI.format(n=3)))
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta = Path(tmp).resolve()
+            primeira = coletar(pasta, texto)
+            segunda = coletar(pasta, texto)
+            registro = json.loads((pasta / "_falhas.jsonl").read_text())
+
+        self.assertEqual(primeira, segunda)
+        self.assertEqual({"assoc": "assoc", "fonte": "https://exemplo/d", "codigo": "D2",
+                          "erro": "cabeçalho normativo não reconhecido, código D2: LEI Nº 8 citada,"}, registro)
 
     def test_coletor_recusa_norma_sem_cabecalho_municipal(self):
         with tempfile.TemporaryDirectory() as tmp:

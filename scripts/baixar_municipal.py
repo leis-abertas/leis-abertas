@@ -417,15 +417,34 @@ def verificar_edicao_reconciliada(link):
             raise RuntimeError("edição possui versão anterior não reconciliada: " + caminho)
 
 
-def exigir_norma_classificada(ato):
-    """Interrompe a edição no ato com erro. O link da UF é exigido antes dos erros que dependem dela."""
+def motivo_da_falha(ato):
+    """"" quando o ato pode ser gravado. O link da UF é exigido antes dos erros que dependem dela."""
     if ato.erro == PENDENTE:
-        raise RuntimeError(f"cabeçalho normativo não reconhecido, código {ato.codigo}: {ato.cabecalho}")
+        return f"cabeçalho normativo não reconhecido, código {ato.codigo}: {ato.cabecalho}"
     if ato.erro == SEM_MUNICIPIO:
-        raise RuntimeError(f"{SEM_MUNICIPIO}, código {ato.codigo}")
+        return f"{SEM_MUNICIPIO}, código {ato.codigo}"
     exigir_link_municipal(ato.uf)
-    if ato.erro:
-        raise RuntimeError(ato.erro)
+    return ato.erro
+
+
+def chave_da_falha(registro):
+    return registro.get("fonte"), registro.get("codigo"), registro.get("erro")
+
+
+def falhas_de_atos_registradas(caminho):
+    """As chaves das falhas de atos já no _falhas.jsonl, para uma nova execução não as repetir."""
+    if not os.path.exists(caminho):
+        return set()
+    with open(caminho, encoding="utf-8") as f:
+        return {chave_da_falha(json.loads(linha)) for linha in f if '"codigo"' in linha}
+
+
+def registrar_falha_do_ato(falhas, registradas, registro):
+    if chave_da_falha(registro) in registradas:
+        return
+    registradas.add(chave_da_falha(registro))
+    falhas.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    falhas.flush()
 
 
 def exigir_link_municipal(uf):
@@ -469,6 +488,7 @@ class ColetorMunicipal(Coletor):
         falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
         copia_original.registrar_falhas_em(falhas_path)
         total = {"ok": 0, "pulado": 0, "sem_norma": 0, "referencias_parciais": 0, "sem_edicao": 0, "erro": 0}
+        registradas = falhas_de_atos_registradas(falhas_path)
         with open(falhas_path, "a", encoding="utf-8") as falhas:
             for slug, url in lista:
                 try:
@@ -492,7 +512,7 @@ class ColetorMunicipal(Coletor):
                                     f.write(dados)
                                 os.replace(pdf + ".tmp", pdf)
 
-                            n_ok = n_pulado = n_sem = n_ref = 0
+                            n_ok = n_pulado = n_sem = n_ref = n_falha = 0
                             texto = texto_do_pdf(pdf)
                             verificar_edicao_reconciliada(link)
                             for ato in classificar(texto, municipios_ibge(), data_edicao):
@@ -503,7 +523,12 @@ class ColetorMunicipal(Coletor):
                                 if not ato.norma and not ato.erro:
                                     n_sem += 1
                                     continue
-                                exigir_norma_classificada(ato)
+                                motivo = motivo_da_falha(ato)
+                                if motivo:
+                                    registrar_falha_do_ato(falhas, registradas, {
+                                        "assoc": slug, "fonte": link, "codigo": ato.codigo, "erro": motivo})
+                                    n_falha += 1
+                                    continue
                                 if gravar(ato, data_edicao, link):
                                     n_ok += 1
                                 else:
@@ -512,8 +537,10 @@ class ColetorMunicipal(Coletor):
                             total["pulado"] += n_pulado
                             total["sem_norma"] += n_sem
                             total["referencias_parciais"] += n_ref
+                            total["erro"] += bool(n_falha)  # edição com ato em falha é parcial
                             print(f"{slug} {data_edicao}: {n_ok} normas novas, {n_pulado} já tinha, "
-                                  f"{n_sem} atos fora do recorte, {n_ref} referências parciais", flush=True)
+                                  f"{n_sem} atos fora do recorte, {n_ref} referências parciais, {n_falha} atos em falha",
+                                  flush=True)
                         except Exception as e:
                             total["erro"] += 1
                             falhas.write(json.dumps({"assoc": slug, "fonte": link, "erro": str(e)}, ensure_ascii=False) + "\n")

@@ -29,8 +29,11 @@ class PularSeFaltar(unittest.TestCase):
                      ModuleNotFoundError(name="modulo_do_projeto"),
                      ModuleNotFoundError(name="lxml.submodulo_que_sumiu"),
                      ValueError("outro")):
-            with self.subTest(erro=erro), self.assertRaises(type(erro)):
-                levantar(erro)
+            # assertRaises(Exception) captura também o SkipTest, que senão só marcaria o teste como pulado.
+            with self.subTest(erro=erro):
+                with self.assertRaises(Exception) as capturado:
+                    levantar(erro)
+                self.assertIs(capturado.exception, erro)
 
     def test_dependencias_conferem_com_o_pyproject(self):
         dados = tomllib.loads((RAIZ / "pyproject.toml").read_text(encoding="utf-8"))

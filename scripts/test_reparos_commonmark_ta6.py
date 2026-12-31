@@ -3,14 +3,16 @@ from pathlib import Path
 import unittest
 import json
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from preparar_reparos_commonmark_ta6 import CASES, ROOT, preparar, reparar, sha
-from auditar_municipal import metadados
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from preparar_reparos_commonmark_ta6 import CASES, ROOT, preparar, reparar, sha
+    from auditar_municipal import metadados
 
 
 class ReparosPrivados(unittest.TestCase):
     def test_seis_casos_reais_replay_integral_e_canonico_intacto(self):
         for case in CASES:
-            with self.subTest(destino=case[1]):
+            with self.subTest(destino=case[1]), pular_se_faltar():
                 before = (ROOT/case[1]).read_bytes()
                 archived = json.loads((ROOT/'municipais/_lotes/20261021-reparos-commonmark-ta6/promocoes.json').read_text())
                 evidence = next(r for r in archived if r['destino'] == case[1])

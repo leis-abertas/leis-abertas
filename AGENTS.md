@@ -58,7 +58,7 @@ python3 -I scripts/progresso.py --conferir
 mkdir -p scripts/bin && swiftc -O scripts/ocr.swift -o scripts/bin/ocr
 ```
 
-- **A suíte completa já falha na `main`.** Há testes que dependem de arquivos ausentes num clone novo e outros que falham por motivos próprios. Compare com o resultado de antes da sua mudança.
+- **A suíte passa em um clone só deste repositório.** O teste que precisa de um arquivo do acervo ou de uma dependência não instalada é pulado, com o nome na mensagem. Use `pular_se_faltar`, de `scripts/pular.py`.
 - `normalizar.py`, `corrigir_ocr.py` e `corrigir_datas_invalidas.py` só simulam, a menos que recebam `--aplicar`. **`reconverter.py` e `relatorio.py` gravam direto.**
 - `PROGRESSO.md` e `progresso.svg` são gravados por `python3 -I scripts/progresso.py`, que exige todos os links.
 

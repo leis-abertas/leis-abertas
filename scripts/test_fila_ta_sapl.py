@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 from fila_textos_articulados_sapl import candidatos, validar_casa
 
 
@@ -25,6 +26,7 @@ class FilaTA(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ambígua'):
             validar_casa(dict(results=[]), self.item)
 
+    @pular_se_faltar()
     def test_ibge_oficial_e_casa_compativeis(self):
         self.assertEqual(validar_casa(dict(results=[dict(municipio='Erechim', uf='RS')]), self.item)['municipio'], 'Erechim')
         with self.assertRaisesRegex(ValueError, 'IBGE divergente'):

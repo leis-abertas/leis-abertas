@@ -10,10 +10,12 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 sys.path.insert(0,'/tmp/constituicao-markdown-qa-20261020')
-from markdown_it import MarkdownIt
-import baixar_rfb as rfb
-import sijut_paragrafos_literais_proposta as p
+with pular_se_faltar():
+    from markdown_it import MarkdownIt
+    import baixar_rfb as rfb
+    import sijut_paragrafos_literais_proposta as p
 BASE=Path(__file__).resolve().parent.parent/'municipais/_lotes/20261021-sijut-paragrafos-proposta'
 
 class Paragraphs(HTMLParser):
@@ -29,6 +31,7 @@ class Paragraphs(HTMLParser):
 
 class TestProposta(unittest.TestCase):
     @classmethod
+    @pular_se_faltar()
     def setUpClass(cls):
         cls.rows=json.loads((BASE/'casos.json').read_text());cls.docs=[json.loads(gzip.decompress(Path(r['cache']).read_bytes())) for r in cls.rows]
         spec=importlib.util.spec_from_file_location('auditor_privado',BASE/'auditar_cache_rfb.candidato.py');cls.audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(cls.audit);cls.audit.RAIZ=Path(__file__).resolve().parent.parent
@@ -58,6 +61,8 @@ class TestProposta(unittest.TestCase):
             with self.assertRaises(ValueError):p.extrair_literal(d)
         d=copy.deepcopy(self.docs[0]);d['outrosSegmentos'][0]['ordemSegmentoAto']=1
         with self.assertRaises(ValueError):p.extrair_literal(d)
+
+class TestModo(unittest.TestCase):
     def test_modo_explicito_sem_relaxar_padrao(self):
         class Fake:
             def extrair(self,doc,offline):return 'legado'

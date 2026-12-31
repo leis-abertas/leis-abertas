@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 import unittest
 from unittest.mock import patch
 
@@ -90,12 +91,11 @@ class IdentidadeDecretoTest(unittest.TestCase):
                 self.assertEqual("ok", coletor.processar(d)[0])
             self.assertIn("DECRETO N. 20.289", Path(info["md"]).read_text())
 
+    @pular_se_faltar()
     def test_caches_reais_e_manifesto_quando_disponiveis(self):
         manifesto = RAIZ / "federal/_lote_dec1945_20261020.json"
         caches = [RAIZ / f"federal/_fonte/decretos/1945/dec-{n}-{data}.html.gz"
                   for n, data, *_ in CASOS_REAIS]
-        if not manifesto.exists() or not all(p.exists() for p in caches):
-            self.skipTest("capturas locais de auditoria não distribuídas no acervo Git")
         retidos = json.loads(manifesto.read_text())["retidos"]
         for caso, cache in zip(CASOS_REAIS, caches):
             numero, data, epigrafe, _, _ = caso

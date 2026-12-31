@@ -6,6 +6,7 @@ import unittest
 
 from converter_constituicao import ConstituicaoParser, FONTE, META, RAIZ, documento
 from html2md import convert
+from pular import pular_se_faltar
 
 
 def paragrafos(source):
@@ -85,11 +86,14 @@ class ConstituicaoTest(unittest.TestCase):
 
     def test_snapshot_integro_e_saida_reproduzivel(self):
         self.assertEqual(self.meta["sha256"], hashlib.sha256(self.raw).hexdigest())
-        self.assertEqual(self.md, (RAIZ / "constituicao.md").read_text(encoding="utf-8"))
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             documento(self.raw + b' ', self.meta)
         for evidence in self.meta["fontes_complementares"]:
             self.assertEqual(evidence["sha256"], hashlib.sha256((RAIZ / evidence["arquivo"]).read_bytes()).hexdigest())
+
+    @pular_se_faltar()
+    def test_constituicao_publicada_reproduz_o_snapshot(self):
+        self.assertEqual(self.md, (RAIZ / "constituicao.md").read_text(encoding="utf-8"))
 
     def test_nao_reintroduz_redacoes_antigas_e_preserva_revogacoes(self):
         self.assertNotIn("~~", self.md)

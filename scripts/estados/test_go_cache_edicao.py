@@ -1,5 +1,10 @@
+import sys
 import unittest
-from auditar_go_cache_edicao import Sinais, SP, POT
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from auditar_go_cache_edicao import Sinais, SP, POT
 
 class EdicaoGO(unittest.TestCase):
     def test_status_conservador(self):

@@ -21,6 +21,7 @@ class VigenciaColetores(unittest.TestCase):
         'DECLARADA INCONSTITUCIONAL': None,
         'TORNADA SEM EFEITO': None,
         'Suspenso': None,
+        'Revogada Parcialmente': None,
         '': None,
     }
 

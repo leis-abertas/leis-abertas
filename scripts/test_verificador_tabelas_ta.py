@@ -1,8 +1,10 @@
 import hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from conferir_tabelas_nativas_ta import conferir
-from verificar_entrega_ta_sem_promocoes_v2 import verificar
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from conferir_tabelas_nativas_ta import conferir
+    from verificar_entrega_ta_sem_promocoes_v2 import verificar
 
 class TestVerificadorTabelas(unittest.TestCase):
  def fixture(self,root,span='2',proof=True):

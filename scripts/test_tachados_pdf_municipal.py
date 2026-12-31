@@ -2,7 +2,9 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from auditar_tachados_pdf_municipal import analisar_pagina
+from pular import pular_se_faltar
+with pular_se_faltar():
+    from auditar_tachados_pdf_municipal import analisar_pagina
 
 
 class Pagina:

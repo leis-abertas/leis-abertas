@@ -13,8 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'scripts/bin/qa-20261027/python'), str(ROOT / 'scripts')]
 from preparar_cache_indice_ta_coerente_20261027 import carregar, preparar
 import baixar_textos_articulados_indice_coerente_20261027 as coletor
-import materializar_textos_articulados_sapl_v5 as v5
-import materializar_textos_articulados_sapl_v6 as v6
+from pular import pular_se_faltar
+with pular_se_faltar():
+    import materializar_textos_articulados_sapl_v5 as v5
+    import materializar_textos_articulados_sapl_v6 as v6
 
 
 class ContinuacaoTA(unittest.TestCase):

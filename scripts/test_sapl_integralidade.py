@@ -1,6 +1,7 @@
 """Emendas sem artigo inicial devem conservar promulgação e vigência explícitas."""
 from pathlib import Path
 import unittest
+from pular import pular_se_faltar
 import hashlib
 import json
 import tempfile
@@ -34,10 +35,9 @@ class IntegralidadeSAPLTest(unittest.TestCase):
         self.assertFalse(corpo_integral_reconhecivel(base.replace('PROMULGA', 'propõe'), emenda=True))
         self.assertFalse(corpo_integral_reconhecivel(base.replace('vigor', 'observação'), emenda=True))
 
+    @pular_se_faltar()
     def test_emenda_63_portovelho_cache_real_quando_disponivel(self):
         p = Path(__file__).resolve().parent.parent / 'municipais/_fonte/organicas-sapl/sapl.portovelho.ro.leg.br/13492.bin'
-        if not p.exists():
-            self.skipTest('captura oficial local não distribuída no Git')
         corpo, motivo = documento_para_md(p.read_bytes(), 'https://sapl.portovelho.ro.leg.br/media/emenda.pdf')
         self.assertIsNone(motivo)
         self.assertIn('PROMULGA', corpo)

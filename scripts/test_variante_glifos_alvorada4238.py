@@ -1,10 +1,12 @@
 import hashlib,json,re,sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from pular import pular_se_faltar
 from preparar_variante_glifos_alvorada4238 import preparar
 from preparar_reparo_alvorada4238_v2 import preparar as anterior,conferir_replay
 class TestGlifos(unittest.TestCase):
  @classmethod
+ @pular_se_faltar()
  def setUpClass(cls):cls.candidate,cls.native,cls.proof=preparar()
  def test_so_dois_sinais_e_hash(self):
   old,_,_=anterior();normalize=lambda t:re.sub(r'(?m)^sha256_texto:.*$','sha256_texto: HASH',t)

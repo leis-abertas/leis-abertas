@@ -1,5 +1,6 @@
 """Texto articulado: versões desativadas e tachados não aparecem como atuais."""
 import unittest
+from pular import pular_se_faltar
 from pathlib import Path
 from converter_organica_fortaleza import converter
 
@@ -20,9 +21,9 @@ class TextoArticuladoTest(unittest.TestCase):
         self.assertIn('Nota editorial',m)
         self.assertTrue(p.ativos[0]['tachado_interno_omitido'])
 
+    @pular_se_faltar()
     def test_fortaleza_real_quando_cache_disponivel(self):
         p=Path(__file__).resolve().parent.parent/'municipais/_fonte/capitais/fortaleza/lei-organica-2006-sapl44.html'
-        if not p.exists():self.skipTest('captura oficial não distribuída')
         m,parsed=converter(p.read_text())
         self.assertNotIn('de quinhentos habitantes por unidade',m)
         self.assertIn('trezentos e vinte e cinco habitantes por unidade',m)

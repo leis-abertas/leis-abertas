@@ -71,6 +71,7 @@ def main():
         inventario=json.loads(a.inventario.read_text())
         fingerprints={p:sha(REPO/"scripts"/p) for p in
                       ("baixar_municipal.py","extrair_diario_municipal.py","reconciliar_diarios_municipais.py",
+                       "comparar_normas_municipais.py",
                        *(arquivo.name for arquivo in ARQUIVOS))}
         versao="".join(fingerprints.values())
         tarefas=[]

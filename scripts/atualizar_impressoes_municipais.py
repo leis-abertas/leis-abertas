@@ -6,7 +6,6 @@ alterada (o cache da extração é gravado ao lado do PDF). O sha256_texto_pdf v
 inteira: se o extrator mudar o texto de um só ato, nenhuma norma da edição é atualizada.
 """
 import argparse
-import difflib
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -15,9 +14,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reconciliar_diarios_municipais as reconciliar  # noqa: E402
 from auditar_municipal import metadados  # noqa: E402
-
-IMPRESSOES = (b"sha256_classificador", b"sha256_extrator")
-IGNORADOS = IMPRESSOES + (b"baixado_em",)
+from comparar_normas_municipais import (  # noqa: E402
+    IMPRESSOES, campos_do_cabecalho, linhas_diferentes, mascarar)
 
 A_ATUALIZAR = "a atualizar"
 JA_ATUAL = "já atual"
@@ -37,25 +35,6 @@ class Norma:
     nova: bytes = b""
 
 
-def campos_do_cabecalho(linhas):
-    """{índice da linha: campo} dos campos ignorados, só dentro do cabeçalho YAML."""
-    campos = {}
-    for indice, linha in enumerate(linhas[1:], 1):
-        if linha.rstrip() == b"---":
-            break
-        campo = linha.split(b":", 1)[0]
-        if campo in IGNORADOS:
-            campos[indice] = campo
-    return campos
-
-
-def mascarar(conteudo):
-    linhas = conteudo.splitlines(keepends=True)
-    for indice, campo in campos_do_cabecalho(linhas).items():
-        linhas[indice] = campo + b": *\n"
-    return b"".join(linhas)
-
-
 def trocar_impressoes(publicada, gerada):
     """A publicada com as linhas das impressões da gerada; o resto fica byte a byte."""
     linhas_geradas = gerada.splitlines(keepends=True)
@@ -67,17 +46,12 @@ def trocar_impressoes(publicada, gerada):
     return b"".join(linhas)
 
 
-def linhas_diferentes(publicada, gerada):
-    textos = [mascarar(c).decode("utf-8", "replace").splitlines() for c in (publicada, gerada)]
-    diferencas = "\n".join(difflib.unified_diff(*textos, "publicada", "gerada", n=0, lineterm=""))
-    return diferencas or "a diferença está só nas quebras de linha"
-
-
 def comparar(arquivo, publicada, destino, gerada):
     if destino != arquivo:
         return Norma(OUTRO_CAMINHO, arquivo, "gerada em " + destino)
-    if mascarar(publicada) != mascarar(gerada):
-        return Norma(DIFERE, arquivo, linhas_diferentes(publicada, gerada))
+    mascaradas = mascarar(publicada), mascarar(gerada)
+    if mascaradas[0] != mascaradas[1]:
+        return Norma(DIFERE, arquivo, linhas_diferentes(*mascaradas))
     nova = trocar_impressoes(publicada, gerada)
     return Norma(JA_ATUAL if nova == publicada else A_ATUALIZAR, arquivo, anterior=publicada, nova=nova)
 

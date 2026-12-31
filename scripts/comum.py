@@ -17,6 +17,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import copia_original
+import mapa_glifos
 import ritmo  # noqa: F401 — toda requisição passa a respeitar o intervalos.json
 from html2md import HEADINGS, LABEL, convert
 from vocabulario import _ACENTOS, CANONICO, normalizar_chave  # noqa: F401 — reexportados
@@ -214,7 +215,9 @@ def extrair_texto(bruto, url="", content_type=""):
         with tempfile.TemporaryDirectory() as tmp:
             pdf = os.path.join(tmp, "a.pdf")
             open(pdf, "wb").write(bruto)
-            r = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", pdf, "-"], capture_output=True, timeout=300)
+            with mapa_glifos.pdf_corrigido(pdf) as legivel:
+                r = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", str(legivel), "-"],
+                                   capture_output=True, timeout=300)
             texto = r.stdout.decode("utf-8", "replace")
         return None, texto
     if ext in (".doc", ".docx", ".odt", ".rtf") or bruto[:2] == b"PK" or bruto[:5] == b"{\\rtf" or bruto.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):

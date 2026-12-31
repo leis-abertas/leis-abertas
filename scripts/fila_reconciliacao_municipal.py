@@ -11,6 +11,7 @@ import datetime as dt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from classificador_municipal import ARQUIVOS, CLASSIFICADOR_SHA  # noqa: E402
+from extrair_diario_municipal import SHA_EXTRATOR  # noqa: E402
 
 REPO=Path(__file__).resolve().parent.parent
 
@@ -71,7 +72,7 @@ def main():
         inventario=json.loads(a.inventario.read_text())
         fingerprints={p:sha(REPO/"scripts"/p) for p in
                       ("baixar_municipal.py","extrair_diario_municipal.py","reconciliar_diarios_municipais.py",
-                       "comparar_normas_municipais.py",
+                       "comparar_normas_municipais.py","mapa_glifos.py",
                        *(arquivo.name for arquivo in ARQUIVOS))}
         versao="".join(fingerprints.values())
         tarefas=[]
@@ -102,7 +103,7 @@ def main():
                 try:registro=futuro.result()
                 except Exception as erro:registro={"estado":"falha de preparação","erro":str(erro)}
                 registro["sha256_classificador"]=CLASSIFICADOR_SHA
-                registro["sha256_extrator"]=fingerprints["extrair_diario_municipal.py"]
+                registro["sha256_extrator"]=SHA_EXTRATOR
                 registro["sha256_reconciliador"]=fingerprints["reconciliar_diarios_municipais.py"]
                 registro["sha256_pipeline"]=hashlib.sha256(versao.encode()).hexdigest()
                 dados[chave]=registro

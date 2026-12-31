@@ -15,6 +15,9 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mapa_glifos  # noqa: E402
+
 
 TOLERANCIA_DA_BASE = 1.5
 
@@ -47,7 +50,8 @@ def linhas_palavras(palavras):
 
 
 VERSAO = "geometria-colunas-v2"
-SHA_EXTRATOR = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+# o mapa de glifos muda o texto extraído, e por isso entra na impressão
+SHA_EXTRATOR = hashlib.sha256(Path(__file__).read_bytes() + Path(mapa_glifos.__file__).read_bytes()).hexdigest()
 
 
 # Provas locais vinculadas aos bytes do PDF; qualquer alteração invalida o cache.
@@ -462,8 +466,9 @@ def texto_colunas(pdf, paginas=None, metadados=None):
     layout = json.loads(bruto)
     with tempfile.TemporaryDirectory() as pasta:
         xml = Path(pasta) / "texto.html"
-        subprocess.run(["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(pdf), str(xml)],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        with mapa_glifos.pdf_corrigido(pdf) as legivel:
+            subprocess.run(["pdftotext", "-bbox-layout", "-enc", "UTF-8", str(legivel), str(xml)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         textos = []
         numero = 0
         for _, elemento in ET.iterparse(xml, events=("end",)):

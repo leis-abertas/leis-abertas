@@ -6,7 +6,7 @@ import tempfile
 
 SCRIPTS = Path(__file__).resolve().parent
 COPIADOS = ('auditar.py', 'pastas.py', 'auditar_municipal.py', 'comum.py', 'vocabulario.py', 'html2md.py', 'ritmo.py',
-            'repositorios.py', 'ligar_repositorios.py', 'copia_original.py', 'internet_archive_client.py')
+            'repositorios.py', 'ligar_repositorios.py', 'copia_original.py', 'internet_archive_client.py', 'mapa_glifos.py')
 
 
 def git(pasta, *args):

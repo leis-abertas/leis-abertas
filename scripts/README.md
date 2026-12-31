@@ -41,6 +41,7 @@ esses sufixos.
 
 - `estados/`: coletores dos estados e do DF, com seus testes, manifestos e snapshots de lotes.
 - `dados/`: manifestos, hashes, listas e resultados que os scripts leem ou registram.
+- [`limites_de_requisicao/`](limites_de_requisicao/README.md): intervalo que cada site pede entre requisições.
 
 ## Testes
 

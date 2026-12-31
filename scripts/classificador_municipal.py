@@ -9,6 +9,7 @@ import hashlib
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import NamedTuple
 
 import vocabulario
 from vocabulario import CANONICO, normalizar_chave
@@ -20,6 +21,7 @@ PENDENTE = "cabeçalho normativo não reconhecido; revisão obrigatória"
 SEM_MUNICIPIO = "norma sem cabeçalho municipal confirmado"
 FORA_DO_CADASTRO = "município sem correspondência exata no cadastro IBGE da UF"
 SEM_ANO = "ano da norma não determinado na epígrafe; exige revisão da assinatura"
+DATA_DIVERGE = "data do texto diverge da epígrafe; exige revisão"
 
 UFS = {
     "acre": "AC", "alagoas": "AL", "amapa": "AP", "amazonas": "AM", "bahia": "BA", "ceara": "CE",
@@ -57,6 +59,15 @@ DATA_EXTENSO = re.compile(r"(\d{1,2})\s+DE\s+([A-ZÀ-Ÿa-zà-ÿ]+)\s+DE\s+(\d{4}
 DATA_BARRA = re.compile(r"\b(\d{1,4})\s*/\s*(\d{4})\b")
 MESES = {m: i + 1 for i, m in enumerate(
     "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split())}
+# "DECRETO N 210-2026": o ano grudado no número, no fim da epígrafe
+ANO_NO_SUFIXO = re.compile(r"\bN[.ºo°\s]{0,4}\d[\d.]*-((?:19|20)\d{2})\.?$", re.I)
+SO_A_DATA = re.compile(r"\d{1,2}\s+DE\s+[A-ZÀ-Ÿa-zà-ÿ]+\s+DE\s+\d{4}[.,]?", re.I)
+# "Decreto n° 210/2026 de 15/10/2026": o título repetido abaixo da epígrafe
+TITULO_REPETIDO = re.compile(r"(?:LEI|DECRETO|RESOLU[ÇC][ÃA]O)[A-ZÀ-Ÿa-zà-ÿ\s]*?\bN[.ºo°\s]{0,4}(\d[\d.]*)/(\d{4})"
+                             r"(?:\s+DE\s+\d{1,2}/\d{1,2}/(\d{4}))?\.?", re.I)
+# Onde acaba o topo do ato, em que o título pode se repetir
+LINHAS_DO_TOPO = 8
+FIM_DO_TOPO = re.compile(r"^(?:Art\.|(?:CONSIDERANDO|RESOLVE|DECRETA|O\s+PREFEITO)\b)", re.I)
 
 
 def chaves_municipio(nome):
@@ -224,9 +235,9 @@ def epigrafe(bloco):
                 if padrao.match(linha):
                     numero = NUMERO.search(linha)
                     if numero and not DATA_EXTENSO.search(linha):
-                        for proximo in range(indice + 1, min(indice + 9, len(linhas))):
+                        for proximo in range(indice + 1, min(indice + 1 + LINHAS_DO_TOPO, len(linhas))):
                             repetida = linha_epigrafe(linhas, proximo)
-                            if re.match(r"^(?:Art\.|CONSIDERANDO|RESOLVE|DECRETA|O PREFEITO)\b", repetida, re.I):
+                            if FIM_DO_TOPO.match(repetida):
                                 break
                             outro = NUMERO.search(repetida)
                             if (padrao.match(repetida) and outro
@@ -353,13 +364,18 @@ def numero_da_epigrafe(titulo):
     return numero.group(1).replace(".", "") if numero else ""
 
 
-def data_da_assinatura(corpo, data_edicao):
-    """A última data de assinatura na segunda metade do ato que não passa da publicação."""
-    data = ""
+def assinaturas(corpo):
+    """As datas por extenso em posição de assinatura, na segunda metade do ato."""
     for assinatura in DATA_EXTENSO.finditer(corpo):
         prefixo = corpo[max(0, assinatura.start() - 80):assinatura.start()]
-        if assinatura.start() < len(corpo) / 2 or not re.search(r"(?:\bEm|,)\s*$", prefixo, re.I):
-            continue
+        if assinatura.start() >= len(corpo) / 2 and re.search(r"(?:\bEm|,)\s*$", prefixo, re.I):
+            yield assinatura
+
+
+def data_da_assinatura(corpo, data_edicao):
+    """A última data de assinatura que não passa da publicação."""
+    data = ""
+    for assinatura in assinaturas(corpo):
         candidata = data_da_epigrafe(assinatura.group(0), data_edicao.year)
         try:
             if candidata and dt.date.fromisoformat(candidata) <= data_edicao:
@@ -393,6 +409,81 @@ def ano_do_ato(titulo, data, data_na_fonte):
     return ano_citado.group(1) if ano_citado else data_na_fonte[:4]
 
 
+def ultima_assinatura(corpo):
+    """A última assinatura, mesmo posterior à publicação: serve para acusar divergência."""
+    return next(reversed(list(assinaturas(corpo))), None)
+
+
+def epigrafe_com_data(titulo, corpo):
+    """A epígrafe sem data nem /ano, completada pela linha de baixo quando ela é só uma data."""
+    if DATA_EXTENSO.search(titulo) or ano_do_ato(titulo, "", ""):
+        return titulo
+    abaixo = next((linha.strip() for linha in corpo.split("\n")[1:] if linha.strip()), "")
+    return f"{titulo} {abaixo}" if SO_A_DATA.fullmatch(abaixo) else titulo
+
+
+def anos_do_titulo_repetido(numero, corpo):
+    linhas = [linha.strip() for linha in corpo.split("\n")[1:] if linha.strip()]
+    for linha in linhas[:LINHAS_DO_TOPO]:
+        if FIM_DO_TOPO.match(linha):
+            return
+        repetido = TITULO_REPETIDO.fullmatch(linha)
+        if repetido and repetido.group(1).replace(".", "") == numero:
+            yield from filter(None, repetido.groups()[1:])
+
+
+def anos_do_texto(titulo, corpo, data):
+    """Os anos que o ato afirma fora do sufixo da epígrafe."""
+    anos = set(anos_do_titulo_repetido(numero_da_epigrafe(titulo), corpo))
+    assinada = ultima_assinatura(corpo)
+    if assinada:
+        anos.add(assinada.group(3))
+    if data:
+        anos.add(data[:4])
+    return anos
+
+
+def data_ilegivel_pela_assinatura(epigrafe_datada, corpo, data_edicao):
+    """(data, erro) da epígrafe com mês ilegível ("FEVEIRO"): vale a assinatura de mesmo dia e ano."""
+    lida = DATA_EXTENSO.search(epigrafe_datada)
+    assinada = ultima_assinatura(corpo)
+    if not lida or normalizar_chave(lida.group(2)) in MESES or not assinada:
+        return "", ""
+    if (int(lida.group(1)), lida.group(3)) != (int(assinada.group(1)), assinada.group(3)):
+        return "", DATA_DIVERGE
+    data = data_da_epigrafe(assinada.group(0), data_edicao.year)
+    if not data:
+        return "", ""
+    try:
+        posterior = dt.date.fromisoformat(data) > data_edicao
+    except ValueError:
+        posterior = True
+    return ("", DATA_DIVERGE) if posterior else (data, "")
+
+
+class Datacao(NamedTuple):
+    data: str
+    data_na_fonte: str
+    observacao_data: str
+    ano: str
+    erro: str
+
+
+def datar(titulo, corpo, data_edicao):
+    epigrafe_datada = epigrafe_com_data(titulo, corpo)
+    data, data_na_fonte, observacao = data_do_ato(epigrafe_datada, corpo, data_edicao)
+    erro = ""
+    if not data and not data_na_fonte:
+        data, erro = data_ilegivel_pela_assinatura(epigrafe_datada, corpo, data_edicao)
+    ano = ano_do_ato(titulo, data, data_na_fonte)
+    sufixo = ANO_NO_SUFIXO.search(titulo)
+    if sufixo and not DATA_EXTENSO.search(titulo) and int(sufixo.group(1)) <= data_edicao.year:
+        ano = sufixo.group(1)
+        if anos_do_texto(titulo, corpo, data or data_na_fonte) - {ano}:
+            erro = DATA_DIVERGE
+    return Datacao(data, data_na_fonte, observacao, ano, erro or ("" if ano else SEM_ANO))
+
+
 def decidir(uf, municipio, bloco, codigo, municipios, data_edicao):
     """A ordem das decisões: referência parcial, sem norma, erro, norma."""
     titulo, tipo, inicio = epigrafe(bloco)
@@ -409,13 +500,13 @@ def decidir(uf, municipio, bloco, codigo, municipios, data_edicao):
     if not oficial:
         return replace(ato, erro=FORA_DO_CADASTRO)
     corpo = bloco[inicio:]
-    data, data_na_fonte, observacao = data_do_ato(titulo, corpo, data_edicao)
-    ano = ano_do_ato(titulo, data, data_na_fonte)
-    if not ano:
-        return replace(ato, erro=SEM_ANO)
+    datacao = datar(titulo, corpo, data_edicao)
+    if datacao.erro:
+        return replace(ato, erro=datacao.erro)
     pasta, tipo_nome = CANONICO[tipo]
-    return replace(ato, norma=Norma(oficial, pasta, tipo_nome, ato.numero, data, ano, data_na_fonte,
-                                    observacao, re.sub(r"\n{3,}", "\n\n", corpo.strip())))
+    return replace(ato, norma=Norma(oficial, pasta, tipo_nome, ato.numero, datacao.data, datacao.ano,
+                                    datacao.data_na_fonte, datacao.observacao_data,
+                                    re.sub(r"\n{3,}", "\n\n", corpo.strip())))
 
 
 def classificar(texto, municipios, data_edicao):

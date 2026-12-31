@@ -25,7 +25,7 @@ from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 from datas import TIPO_EPIGRAFE, data_do_texto
-from spl_listagem import ler_listagem, total_de_normas  # noqa: E402
+from spl_listagem import corrigir_ordinal, ler_listagem, total_de_normas  # noqa: E402
 
 CONFIG = {
     "ES": {
@@ -189,7 +189,7 @@ def processar(it):
         ("tipo", nome),
         ("numero", it.get("Numero") or ""),
         ("data", data),
-        ("ementa", " ".join((it.get("Ementa") or "").split())),
+        ("ementa", corrigir_ordinal(" ".join((it.get("Ementa") or "").split()))),
         ("situacao", situacao),
         ("revogada", revogada_pela_situacao(situacao)),
         ("versao_texto", "HTML do sistema de legislação da Assembleia (compilado quando disponível)"),

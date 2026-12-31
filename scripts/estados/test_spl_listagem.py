@@ -6,7 +6,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spl_agape  # noqa: E402
-from spl_listagem import ler_listagem  # noqa: E402
+from spl_listagem import corrigir_ordinal, ler_listagem  # noqa: E402
 
 
 def item(cod, numero, ementa, situacao="Revogada"):
@@ -48,6 +48,33 @@ class LerListagem(unittest.TestCase):
         for ruim in ("<html>erro</html>", pagina('<div class="kt-widget5__item">sem link</div>')):
             with self.subTest(ruim[:40]), self.assertRaises(ValueError):
                 ler_listagem(ruim)
+
+
+class CorrigirOrdinal(unittest.TestCase):
+    def test_grau_e_anel_depois_de_n_viram_indicador_ordinal(self):
+        for antes, depois in (("Lei n° 7.000", "Lei nº 7.000"), ("Lei n˚ 7.000", "Lei nº 7.000"),
+                              ("N° 1", "Nº 1"), ("(n.° 2)", "(n.º 2)"), ("Lei nº 3", "Lei nº 3")):
+            with self.subTest(antes):
+                self.assertEqual(corrigir_ordinal(antes), depois)
+
+    def test_temperatura_angulo_e_n_no_fim_de_palavra_ficam(self):
+        for texto in ("a 30° C", "ângulo de 45˚", "Edson° Silva"):
+            with self.subTest(texto):
+                self.assertEqual(corrigir_ordinal(texto), texto)
+
+
+class Processar(unittest.TestCase):
+    def test_so_a_ementa_gravada_tem_o_ordinal_corrigido(self):
+        corpo = "<p>Revoga dispositivo da Lei n° 7.000, que dispõe sobre o imposto estadual.</p>"
+        it = {"tipo": "3", "Numero": "1", "Ano": "2019", "cod": "9", "Ementa": "Altera a Lei n˚ 7.000."}
+        with mock.patch.object(spl_agape, "ja_gravada", return_value=False), \
+                mock.patch.object(spl_agape, "localizar_texto",
+                                  return_value=("u", corpo.encode(), "text/html; charset=utf-8")), \
+                mock.patch.object(spl_agape, "gravar") as gravar:
+            self.assertEqual(spl_agape.processar(it), ("ok", None))
+        _, _, _, meta, md = gravar.call_args.args
+        self.assertEqual(dict(meta)["ementa"], "Altera a Lei nº 7.000.")
+        self.assertIn("n° 7.000", md)
 
 
 class Listar(unittest.TestCase):

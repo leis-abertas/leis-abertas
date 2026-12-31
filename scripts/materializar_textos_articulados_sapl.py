@@ -15,6 +15,7 @@ from auditar_textos_articulados_sapl import conferir
 from auditar_epigrafes_literais_sapl import numero, normal
 from auditar_municipal import metadados
 from comum import normalizar_chave, slugify, yaml_str
+from repositorios import exigir_links
 import datetime as dt
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -39,7 +40,6 @@ def main():
     ap.add_argument('--referencia', type=dt.date.fromisoformat, default=dt.date.today())
     a = ap.parse_args()
     a.saida = a.saida.resolve()
-    a.saida.mkdir(exist_ok=False)
     gate_manifest = json.loads((a.gates / 'manifesto.json').read_text())
     for proof in gate_manifest['fontes']:
         if sha((ROOT / proof['arquivo']).read_bytes()) != proof['sha256']:
@@ -47,6 +47,8 @@ def main():
     candidates = [r for r in map(json.loads, (a.gates / 'resultados.jsonl').read_text().splitlines()) if r['aprovado_nestes_gates']]
     ibge_path = ROOT / 'municipais/_indice/ibge-municipios.json'
     ibge = {str(r['id']): r for r in json.loads(ibge_path.read_text())}
+    exigir_links(*{f"municipais/{ibge[c['codigo_ibge']]['regiao-imediata']['regiao-intermediaria']['UF']['sigla']}" for c in candidates})
+    a.saida.mkdir(exist_ok=False)
     hosts = sorted({r['host'] for r in candidates})
     ta_index = {}
     houses = {}

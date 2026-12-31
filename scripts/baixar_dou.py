@@ -40,6 +40,7 @@ from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coletor import Coletor  # noqa: E402
 from comum import CANONICO, Limitador, normalizar_chave, slugify, yaml_str  # noqa: E402
 import ritmo
 from datas import data_do_texto  # noqa: E402
@@ -398,84 +399,96 @@ def dias(de, ate):
         d += dt.timedelta(days=1)
 
 
+class ColetorDOU(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--de", required=True, help="AAAA-MM-DD")
+        ap.add_argument("--ate", required=True, help="AAAA-MM-DD")
+        ap.add_argument("--orgaos", default="", help="só estes (ex.: anvisa,contran); vazio = todos")
+        ap.add_argument("--workers", type=int, default=4)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--listar", action="store_true", help="conta o que seria baixado, sem baixar")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["reguladores"]
+
+    def coletar(self, a):
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
+
+        de = dt.date.fromisoformat(a.de)
+        ate = min(dt.date.fromisoformat(a.ate), dt.datetime.now(ZoneInfo("America/Recife")).date())
+        if de > ate or a.workers < 1:
+            ap.error("intervalo de datas inválido; workers deve ser positivo")
+        alvo = {s.strip() for s in a.orgaos.split(",") if s.strip()}
+        limite = Limitador()
+        os.makedirs(RAIZ, exist_ok=True)
+        falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
+        cont = {"ok": 0, "pulado": 0, "sem_texto": 0, "ignorado": 0, "erro": 0}
+        por_orgao = {}
+
+        with open(falhas_path, "a", encoding="utf-8") as falhas:
+            for data in dias(de, ate):
+                try:
+                    lista = atos_do_dia(data, limite)
+                except AcessoHTTPRecusado as e:
+                    falhas.write(json.dumps({"status": "acesso_recusado", "data": data.isoformat(),
+                                             "erro": str(e)}, ensure_ascii=False) + "\n")
+                    print(str(e), flush=True)
+                    return 77
+                except Exception as e:
+                    print(f"{data} erro no índice do dia: {str(e)[:120]}", flush=True)
+                    cont["erro"] += 1
+                    falhas.write(json.dumps({"status": "indice", "data": data.isoformat(),
+                                             "url": DIA.format(data.strftime("%d-%m-%Y")),
+                                             "erro": str(e)[:300]}, ensure_ascii=False) + "\n")
+                    falhas.flush()
+                    continue
+                if a.listar:
+                    for ato in lista:
+                        if tipo_de(ato):
+                            o = orgao_de(ato.get("hierarchyList"))
+                            if not alvo or o in alvo:
+                                por_orgao[o] = por_orgao.get(o, 0) + 1
+                                cont["ok"] += 1
+                    print(f"{data} {len(lista)} atos, {cont['ok']} normativos acumulados", flush=True)
+                    continue
+                acesso_recusado = False
+                with ThreadPoolExecutor(a.workers) as ex:
+                    futs = {ex.submit(processar, ato, data, limite, alvo): ato for ato in lista}
+                    for fut in as_completed(futs):
+                        ato = futs[fut]
+                        try:
+                            st, extra = fut.result()
+                        except AcessoHTTPRecusado as e:
+                            acesso_recusado = True
+                            st, extra = "erro", {"urlTitle": ato.get("urlTitle"), "erro": str(e),
+                                                 "acesso_recusado": True}
+                        except Exception as e:
+                            st, extra = "erro", {"urlTitle": ato.get("urlTitle"), "erro": str(e)[:300]}
+                        cont[st] += 1
+                        if extra:
+                            extra["status"] = st
+                            extra["data"] = data.isoformat()
+                            falhas.write(json.dumps(extra, ensure_ascii=False) + "\n")
+                            falhas.flush()
+                print(f"{data} {cont}", flush=True)
+                if acesso_recusado:
+                    print("DOU interrompido após recusa de acesso da fonte", flush=True)
+                    return 77
+
+        if a.listar:
+            for o, n in sorted(por_orgao.items(), key=lambda x: -x[1]):
+                print(f"  {n:6} {o}")
+        print("FIM", cont, flush=True)
+        return 1 if cont["erro"] or cont["sem_texto"] else 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--de", required=True, help="AAAA-MM-DD")
-    ap.add_argument("--ate", required=True, help="AAAA-MM-DD")
-    ap.add_argument("--orgaos", default="", help="só estes (ex.: anvisa,contran); vazio = todos")
-    ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--listar", action="store_true", help="conta o que seria baixado, sem baixar")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(os.path.join(RAIZ, "_falhas.jsonl"))
-
-    de = dt.date.fromisoformat(a.de)
-    ate = min(dt.date.fromisoformat(a.ate), dt.datetime.now(ZoneInfo("America/Recife")).date())
-    if de > ate or a.workers < 1:
-        ap.error("intervalo de datas inválido; workers deve ser positivo")
-    alvo = {s.strip() for s in a.orgaos.split(",") if s.strip()}
-    limite = Limitador()
-    os.makedirs(RAIZ, exist_ok=True)
-    falhas_path = os.path.join(RAIZ, "_falhas.jsonl")
-    cont = {"ok": 0, "pulado": 0, "sem_texto": 0, "ignorado": 0, "erro": 0}
-    por_orgao = {}
-
-    with open(falhas_path, "a", encoding="utf-8") as falhas:
-        for data in dias(de, ate):
-            try:
-                lista = atos_do_dia(data, limite)
-            except AcessoHTTPRecusado as e:
-                falhas.write(json.dumps({"status": "acesso_recusado", "data": data.isoformat(),
-                                         "erro": str(e)}, ensure_ascii=False) + "\n")
-                print(str(e), flush=True)
-                return 77
-            except Exception as e:
-                print(f"{data} erro no índice do dia: {str(e)[:120]}", flush=True)
-                cont["erro"] += 1
-                falhas.write(json.dumps({"status": "indice", "data": data.isoformat(),
-                                         "url": DIA.format(data.strftime("%d-%m-%Y")),
-                                         "erro": str(e)[:300]}, ensure_ascii=False) + "\n")
-                falhas.flush()
-                continue
-            if a.listar:
-                for ato in lista:
-                    if tipo_de(ato):
-                        o = orgao_de(ato.get("hierarchyList"))
-                        if not alvo or o in alvo:
-                            por_orgao[o] = por_orgao.get(o, 0) + 1
-                            cont["ok"] += 1
-                print(f"{data} {len(lista)} atos, {cont['ok']} normativos acumulados", flush=True)
-                continue
-            acesso_recusado = False
-            with ThreadPoolExecutor(a.workers) as ex:
-                futs = {ex.submit(processar, ato, data, limite, alvo): ato for ato in lista}
-                for fut in as_completed(futs):
-                    ato = futs[fut]
-                    try:
-                        st, extra = fut.result()
-                    except AcessoHTTPRecusado as e:
-                        acesso_recusado = True
-                        st, extra = "erro", {"urlTitle": ato.get("urlTitle"), "erro": str(e),
-                                             "acesso_recusado": True}
-                    except Exception as e:
-                        st, extra = "erro", {"urlTitle": ato.get("urlTitle"), "erro": str(e)[:300]}
-                    cont[st] += 1
-                    if extra:
-                        extra["status"] = st
-                        extra["data"] = data.isoformat()
-                        falhas.write(json.dumps(extra, ensure_ascii=False) + "\n")
-                        falhas.flush()
-            print(f"{data} {cont}", flush=True)
-            if acesso_recusado:
-                print("DOU interrompido após recusa de acesso da fonte", flush=True)
-                return 77
-
-    if a.listar:
-        for o, n in sorted(por_orgao.items(), key=lambda x: -x[1]):
-            print(f"  {n:6} {o}")
-    print("FIM", cont, flush=True)
-    return 1 if cont["erro"] or cont["sem_texto"] else 0
+    return ColetorDOU().rodar()
 
 
 if __name__ == "__main__":

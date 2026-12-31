@@ -12,6 +12,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from baixar_camara import equivalencias, gravar_json
 from comum import Rede, decodificar, yaml_str
 import ritmo
@@ -121,37 +122,49 @@ def processar(rede, d):
     return "ok"
 
 
+class ColetorDPLPlanalto(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--workers", type=int, default=2)
+        ap.add_argument("--limite", type=int, default=0)
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["federal"]
+
+    def coletar(self, a):
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(RAIZ / "_falhas_dpl_planalto.jsonl")
+        if a.workers < 1:
+            ap.error("workers deve ser positivo")
+        rede = Rede()
+        docs = indice(rede)
+        gravar_json(RAIZ / "_indice" / "planalto-dpl" / "indice.json", {"fonte": INDICE, "documentos": docs})
+        if a.limite:
+            docs = docs[:a.limite]
+        cont = {"ok": 0, "pulado": 0, "erro": 0}
+        with ThreadPoolExecutor(a.workers) as ex, (RAIZ / "_falhas_dpl_planalto.jsonl").open("a", encoding="utf-8") as falhas:
+            futs = {ex.submit(processar, rede, d): d for d in docs}
+            for n, fut in enumerate(as_completed(futs), 1):
+                try:
+                    cont[fut.result()] += 1
+                except Exception as e:
+                    cont["erro"] += 1
+                    falhas.write(json.dumps({**futs[fut], "erro": str(e)}, ensure_ascii=False) + "\n")
+                    falhas.flush()
+                    if "HTTP 403" in str(e):
+                        for pendente in futs:
+                            pendente.cancel()
+                        raise
+                print(f"DPL Planalto {n}/{len(docs)} {cont}", flush=True)
+        return 1 if cont["erro"] else 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--limite", type=int, default=0)
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(RAIZ / "_falhas_dpl_planalto.jsonl")
-    if a.workers < 1:
-        ap.error("workers deve ser positivo")
-    rede = Rede()
-    docs = indice(rede)
-    gravar_json(RAIZ / "_indice" / "planalto-dpl" / "indice.json", {"fonte": INDICE, "documentos": docs})
-    if a.limite:
-        docs = docs[:a.limite]
-    cont = {"ok": 0, "pulado": 0, "erro": 0}
-    with ThreadPoolExecutor(a.workers) as ex, (RAIZ / "_falhas_dpl_planalto.jsonl").open("a", encoding="utf-8") as falhas:
-        futs = {ex.submit(processar, rede, d): d for d in docs}
-        for n, fut in enumerate(as_completed(futs), 1):
-            try:
-                cont[fut.result()] += 1
-            except Exception as e:
-                cont["erro"] += 1
-                falhas.write(json.dumps({**futs[fut], "erro": str(e)}, ensure_ascii=False) + "\n")
-                falhas.flush()
-                if "HTTP 403" in str(e):
-                    for pendente in futs:
-                        pendente.cancel()
-                    raise
-            print(f"DPL Planalto {n}/{len(docs)} {cont}", flush=True)
-    return 1 if cont["erro"] else 0
+    return ColetorDPLPlanalto().rodar()
 
 
 if __name__ == "__main__":

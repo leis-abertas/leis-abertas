@@ -2,7 +2,7 @@
 
 Milhares de blobs são escritos num pack via fast-import, sem comandos de commit,
 branch ou reset. update-index recebe somente os caminhos conferidos. O commit
-normal e o hook de progresso continuam obrigatórios e ficam com o coordenador.
+normal continua obrigatório e fica com o coordenador.
 Por padrão apenas valida; --aplicar grava objetos/index. Filtros de checkout ou
 arquivos executáveis/simbólicos exigem git add convencional, nunca são ignorados.
 """

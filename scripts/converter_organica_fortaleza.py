@@ -12,6 +12,7 @@ import re
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from html2md import convert
 from comum import yaml_str
 
@@ -85,35 +86,43 @@ def converter(html):
     return md,p
 
 
+class ColetorOrganicaFortaleza(Coletor):
+    def destinos(self, argumentos):
+        return ["municipais/CE"]
+
+    def coletar(self, argumentos):
+        pasta=RAIZ/'municipais/_fonte/capitais/fortaleza'
+        source=pasta/'lei-organica-2006-sapl44.html';html=source.read_text()
+        if 'Vigência a partir de <b>30 de Junho de 2025</b>' not in html:raise ValueError('corte de vigência mudou')
+        norma=json.loads((pasta/'norma-5257.json').read_text())
+        casa=json.loads((pasta/'casa.json').read_text())['results'][0]
+        if (norma['numero'],norma['data'],casa['municipio'],casa['uf'])!=('1','2006-12-15','Fortaleza','CE'):raise ValueError('identidade oficial divergente')
+        ibge=next(x for x in json.loads((RAIZ/'municipais/_indice/ibge-municipios.json').read_text()) if str(x['id'])=='2304400')
+        if ibge['nome']!='Fortaleza' or ibge['regiao-imediata']['regiao-intermediaria']['UF']['sigla']!='CE':raise ValueError('identidade IBGE divergente')
+        corpo,p=converter(html)
+        if not p.historicos or '(Revogado)' not in corpo:raise ValueError('estados histórico/revogado não reconhecidos')
+        titulo='Lei Orgânica nº 1, de 15 de dezembro de 2006 — Município de Fortaleza'
+        meta={'titulo':titulo,'tipo':'Lei Orgânica','numero':'1','data':'2006-12-15','municipio':'Fortaleza','uf':'CE','codigo_ibge':'2304400',
+              'versao_texto':'compilação marcada no SAPL como atual, vigência a partir de 30/06/2025 dada pela Emenda25/2025; dispositivos desativados excluídos, marcadores de revogação preservados; não certifica atualização jurídica além do snapshot',
+              'fonte':'https://sapl.fortaleza.ce.leg.br/norma/5257','fonte_texto':'https://sapl.fortaleza.ce.leg.br/ta/44/text',
+              'sha256_fonte':sha(source.read_bytes()),'sha256_texto':sha(corpo.encode()),'baixado_em':dt.date.today().isoformat()}
+        destino=RAIZ/'municipais/CE/fortaleza/lei-organica/2006/lei-organica-1-2006.md'
+        if destino.exists():raise ValueError('documento já existe; não substituir sem revisão')
+        if list(destino.parent.parent.glob('**/*.md')):raise ValueError('categoria já tem documento; revisar duplicata')
+        saida='\n'.join(['---']+[k+': '+yaml_str(v) for k,v in meta.items()]+['revogada: null','---','','# '+titulo,'',corpo,''])
+        destino.parent.mkdir(parents=True,exist_ok=True)
+        with destino.open('x') as f:f.write(saida)
+        manifesto={'path':str(destino.relative_to(RAIZ)),'sha256':sha(saida.encode()),'sha256_fonte':meta['sha256_fonte'],'tokens_ativos_conferidos':len(tokens(corpo)),
+                   'criterio':'Mesma seleção do controle oficial Texto Vigente COM Links: .dptt.desativado oculto, .dptt.revogado mantido; confronto integral de tokens da seleção ativa.',
+                   'evidencias':[{'path':str(x.relative_to(RAIZ)),'sha256':sha(x.read_bytes())} for x in sorted(pasta.iterdir()) if x.is_file()],
+                   'ativos':[{'id':x['id'],'sha256_html':sha(x['html'].encode()),'tachado_interno_omitido':x['tachado_interno_omitido']} for x in p.ativos],
+                   'historicos_retidos_apenas_no_html_fonte':[{'id':x['id'],'sha256_html':sha(x['html'].encode())} for x in p.historicos]}
+        with (pasta/'lei-organica-1-2006.manifesto.json').open('x') as f:json.dump(manifesto,f,ensure_ascii=False,indent=2)
+        print(json.dumps({'path':manifesto['path'],'ativos':len(p.ativos),'historicos':len(p.historicos),'tokens':len(tokens(corpo))},ensure_ascii=False))
+
+
 def main():
-    pasta=RAIZ/'municipais/_fonte/capitais/fortaleza'
-    source=pasta/'lei-organica-2006-sapl44.html';html=source.read_text()
-    if 'Vigência a partir de <b>30 de Junho de 2025</b>' not in html:raise ValueError('corte de vigência mudou')
-    norma=json.loads((pasta/'norma-5257.json').read_text())
-    casa=json.loads((pasta/'casa.json').read_text())['results'][0]
-    if (norma['numero'],norma['data'],casa['municipio'],casa['uf'])!=('1','2006-12-15','Fortaleza','CE'):raise ValueError('identidade oficial divergente')
-    ibge=next(x for x in json.loads((RAIZ/'municipais/_indice/ibge-municipios.json').read_text()) if str(x['id'])=='2304400')
-    if ibge['nome']!='Fortaleza' or ibge['regiao-imediata']['regiao-intermediaria']['UF']['sigla']!='CE':raise ValueError('identidade IBGE divergente')
-    corpo,p=converter(html)
-    if not p.historicos or '(Revogado)' not in corpo:raise ValueError('estados histórico/revogado não reconhecidos')
-    titulo='Lei Orgânica nº 1, de 15 de dezembro de 2006 — Município de Fortaleza'
-    meta={'titulo':titulo,'tipo':'Lei Orgânica','numero':'1','data':'2006-12-15','municipio':'Fortaleza','uf':'CE','codigo_ibge':'2304400',
-          'versao_texto':'compilação marcada no SAPL como atual, vigência a partir de 30/06/2025 dada pela Emenda25/2025; dispositivos desativados excluídos, marcadores de revogação preservados; não certifica atualização jurídica além do snapshot',
-          'fonte':'https://sapl.fortaleza.ce.leg.br/norma/5257','fonte_texto':'https://sapl.fortaleza.ce.leg.br/ta/44/text',
-          'sha256_fonte':sha(source.read_bytes()),'sha256_texto':sha(corpo.encode()),'baixado_em':dt.date.today().isoformat()}
-    destino=RAIZ/'municipais/CE/fortaleza/lei-organica/2006/lei-organica-1-2006.md'
-    if destino.exists():raise ValueError('documento já existe; não substituir sem revisão')
-    if list(destino.parent.parent.glob('**/*.md')):raise ValueError('categoria já tem documento; revisar duplicata')
-    saida='\n'.join(['---']+[k+': '+yaml_str(v) for k,v in meta.items()]+['revogada: null','---','','# '+titulo,'',corpo,''])
-    destino.parent.mkdir(parents=True,exist_ok=True)
-    with destino.open('x') as f:f.write(saida)
-    manifesto={'path':str(destino.relative_to(RAIZ)),'sha256':sha(saida.encode()),'sha256_fonte':meta['sha256_fonte'],'tokens_ativos_conferidos':len(tokens(corpo)),
-               'criterio':'Mesma seleção do controle oficial Texto Vigente COM Links: .dptt.desativado oculto, .dptt.revogado mantido; confronto integral de tokens da seleção ativa.',
-               'evidencias':[{'path':str(x.relative_to(RAIZ)),'sha256':sha(x.read_bytes())} for x in sorted(pasta.iterdir()) if x.is_file()],
-               'ativos':[{'id':x['id'],'sha256_html':sha(x['html'].encode()),'tachado_interno_omitido':x['tachado_interno_omitido']} for x in p.ativos],
-               'historicos_retidos_apenas_no_html_fonte':[{'id':x['id'],'sha256_html':sha(x['html'].encode())} for x in p.historicos]}
-    with (pasta/'lei-organica-1-2006.manifesto.json').open('x') as f:json.dump(manifesto,f,ensure_ascii=False,indent=2)
-    print(json.dumps({'path':manifesto['path'],'ativos':len(p.ativos),'historicos':len(p.historicos),'tokens':len(tokens(corpo))},ensure_ascii=False))
+    return ColetorOrganicaFortaleza().rodar()
 
 
 if __name__=='__main__':main()

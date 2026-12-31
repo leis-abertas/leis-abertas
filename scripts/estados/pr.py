@@ -17,6 +17,7 @@ import urllib.request
 import urllib.error
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 
@@ -160,11 +161,19 @@ def processar(it):
     return "ok", None
 
 
+class ColetorPR(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        itens = indice(refazer="--refazer" in sys.argv)
+        itens.sort(key=lambda i: (i.get("ano") or "", int(i["codAto"])), reverse=True)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        limite = [a for a in sys.argv[1:] if a.isdigit()]
+        if limite:
+            itens = itens[: int(limite[0])]
+        executar(UF, itens, processar, workers=3)
+
+
 if __name__ == "__main__":
-    itens = indice(refazer="--refazer" in sys.argv)
-    itens.sort(key=lambda i: (i.get("ano") or "", int(i["codAto"])), reverse=True)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    limite = [a for a in sys.argv[1:] if a.isdigit()]
-    if limite:
-        itens = itens[: int(limite[0])]
-    executar(UF, itens, processar, workers=3)
+    sys.exit(ColetorPR().rodar())

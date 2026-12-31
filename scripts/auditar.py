@@ -1,4 +1,5 @@
-"""Audita formato e proveniência dos Markdown; --staged lê exatamente o lote do Git.
+"""Audita formato e proveniência dos Markdown; --staged lê exatamente o lote dos
+repositórios de legislação ligados.
 
     python3 -I scripts/auditar.py estaduais/MS
     python3 -I scripts/auditar.py --staged
@@ -12,7 +13,6 @@ import datetime as dt
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -72,36 +72,22 @@ def validar(texto, caminho, hoje):
     return erros, avisos
 
 
+def eh_norma(nome):
+    """Caminho, relativo à raiz, de um documento do acervo."""
+    p = Path(nome)
+    return (p.suffix == ".md" and p.name != "README.md" and p.parts[0] in BASES
+            and not any(c.startswith(("_", ".")) for c in p.parts))
+
+
 def documentos(alvos, staged):
     if staged:
-        nomes = subprocess.check_output(["git", "diff", "--cached",
-                                         "--diff-filter=ACMR", "--name-only", "-z"], cwd=RAIZ)
-        processo = subprocess.Popen(["git", "cat-file", "--batch"], cwd=RAIZ,
-                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-        try:
-            for nome in nomes.decode().split("\0"):
-                if (not nome.endswith(".md") or Path(nome).name == "README.md"
-                        or nome.split("/")[0] not in BASES
-                        or any(p.startswith(("_", ".")) for p in Path(nome).parts)):
-                    continue
-                processo.stdin.write((":" + nome + "\n").encode())
-                processo.stdin.flush()
-                cab = processo.stdout.readline().split()
-                if len(cab) != 3 or cab[1] != b"blob":
-                    raise RuntimeError(f"objeto Git indisponível: {nome}")
-                bruto = processo.stdout.read(int(cab[2]))
-                if processo.stdout.read(1) != b"\n":
-                    raise RuntimeError("resposta cat-file incompleta")
-                yield nome, bruto.decode("utf-8")
-        finally:
-            processo.stdin.close()
-            processo.stdout.close()
-            if processo.wait() != 0:
-                raise RuntimeError("git cat-file falhou")
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from repositorios import ler_indice
+        yield from ler_indice(RAIZ, True, eh_norma)
     else:
         import os
         for alvo in alvos or BASES:
-            for raiz, dirs, arquivos in os.walk(RAIZ / alvo):
+            for raiz, dirs, arquivos in os.walk(RAIZ / alvo, followlinks=True):
                 dirs[:] = [d for d in dirs if not d.startswith(("_", "."))]
                 for nome in arquivos:
                     if nome.endswith(".md") and nome != "README.md":

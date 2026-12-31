@@ -7,6 +7,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, executar, gravar, html_para_md
 
 URL = "https://www2.al.ce.gov.br/legislativo/decleg/decleg.htm"
@@ -72,9 +73,17 @@ def processar(it):
     return "ok", None
 
 
+class ColetorCELegislativo(Coletor):
+    def destinos(self, argumentos):
+        return ["estaduais/CE"]
+
+    def coletar(self, argumentos):
+        itens = indice()
+        print(f"[CE] {len(itens)} decretos legislativos no índice", flush=True)
+        if len(sys.argv) > 1:
+            itens = itens[:int(sys.argv[1])]
+        executar("CE", itens, processar, workers=2)
+
+
 if __name__ == "__main__":
-    itens = indice()
-    print(f"[CE] {len(itens)} decretos legislativos no índice", flush=True)
-    if len(sys.argv) > 1:
-        itens = itens[:int(sys.argv[1])]
-    executar("CE", itens, processar, workers=2)
+    sys.exit(ColetorCELegislativo().rodar())

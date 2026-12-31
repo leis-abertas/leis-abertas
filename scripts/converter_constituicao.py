@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from html2md import LABEL, Parser, heading_level, looks_like_name, render_runs
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -112,17 +113,27 @@ def documento(html_bytes, meta):
     return "# Constituição da República Federativa do Brasil de 1988\n\n" + note + "\n" + converter(source)
 
 
+class ColetorConstituicao(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--check", action="store_true", help="confere reprodução sem escrever")
+        return ap.parse_args()
+
+    def destinos(self, args):
+        return ["constituicao.md"]
+
+    def coletar(self, args):
+        result = documento(FONTE.read_bytes(), json.loads(META.read_text(encoding="utf-8")))
+        if args.check:
+            if DESTINO.read_text(encoding="utf-8") != result:
+                raise SystemExit("constituicao.md diverge do snapshot e conversor")
+            print("constituicao.md reproduzido integralmente do snapshot registrado")
+        else:
+            DESTINO.write_text(result, encoding="utf-8")
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--check", action="store_true", help="confere reprodução sem escrever")
-    args = ap.parse_args()
-    result = documento(FONTE.read_bytes(), json.loads(META.read_text(encoding="utf-8")))
-    if args.check:
-        if DESTINO.read_text(encoding="utf-8") != result:
-            raise SystemExit("constituicao.md diverge do snapshot e conversor")
-        print("constituicao.md reproduzido integralmente do snapshot registrado")
-    else:
-        DESTINO.write_text(result, encoding="utf-8")
+    return ColetorConstituicao().rodar()
 
 
 if __name__ == "__main__":

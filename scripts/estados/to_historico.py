@@ -7,6 +7,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, documento_para_md, executar, gravar
 
 B = "https://www.al.to.leg.br"
@@ -82,9 +83,17 @@ def processar(it):
     return "ok", None
 
 
+class ColetorTOHistorico(Coletor):
+    def destinos(self, argumentos):
+        return ["estaduais/TO"]
+
+    def coletar(self, argumentos):
+        anos = [int(a) for a in sys.argv[1:]] or range(1989, 2020)
+        for ano in anos:
+            itens = indice(ano)
+            print(f"[TO] {ano}: {len(itens)} leis no índice", flush=True)
+            executar("TO", itens, processar, workers=2)
+
+
 if __name__ == "__main__":
-    anos = [int(a) for a in sys.argv[1:]] or range(1989, 2020)
-    for ano in anos:
-        itens = indice(ano)
-        print(f"[TO] {ano}: {len(itens)} leis no índice", flush=True)
-        executar("TO", itens, processar, workers=2)
+    sys.exit(ColetorTOHistorico().rodar())

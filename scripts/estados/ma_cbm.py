@@ -8,6 +8,7 @@ import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, decodificar, documento_para_md, executar, gravar
 from datas import data_do_texto
 
@@ -55,5 +56,13 @@ def processar(it):
     return "ok", None
 
 
+class ColetorMACBM(Coletor):
+    def destinos(self, argumentos):
+        return ["estaduais/MA"]
+
+    def coletar(self, argumentos):
+        executar("MA", indice(), processar, workers=2)
+
+
 if __name__ == "__main__":
-    executar("MA", indice(), processar, workers=2)
+    sys.exit(ColetorMACBM().rodar())

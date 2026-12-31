@@ -2,7 +2,7 @@
 
 A Constituição Federal e normas federais, estaduais, distritais e municipais, convertidas de
 fontes oficiais para Markdown, com cabeçalho estruturado e link para a origem de cada texto.
-As contagens do acervo publicado são atualizadas a cada commit em **[PROGRESSO.md](PROGRESSO.md)**.
+As contagens do acervo publicado estão em **[PROGRESSO.md](PROGRESSO.md)**.
 
 Este repositório tem **o código, o plano e as issues**. As normas ficam em repositórios próprios da
 organização [`leis-abertas`](https://github.com/leis-abertas):
@@ -12,10 +12,30 @@ organização [`leis-abertas`](https://github.com/leis-abertas):
 | [`legislacao-federal`](https://github.com/leis-abertas/legislacao-federal) | Constituição, leis e decretos federais, órgãos reguladores, jurisprudência e tratados |
 | [`legislacao-<uf>`](https://github.com/leis-abertas?q=legislacao), como [`legislacao-sp`](https://github.com/leis-abertas/legislacao-sp) | Normas estaduais e municipais de cada UF |
 
-> [!IMPORTANT]
-> **Migração em andamento.** Os scripts ainda esperam todas as normas em um repositório só e precisam
-> ser adaptados à nova divisão. Até lá, não os use para coletar, medir ou auditar a partir daqui.
-> `PROGRESSO.md`, `COBERTURA.md` e `estatisticas.html` são a situação do acervo antes da divisão.
+## Como clonar
+
+Os clones ficam **lado a lado, na mesma pasta**. Para trabalhar com uma UF, bastam o código e o
+repositório dela:
+
+```sh
+git clone https://github.com/leis-abertas/leis-abertas
+git clone https://github.com/leis-abertas/legislacao-ac
+cd leis-abertas
+python3 -I scripts/ligar_repositorios.py
+```
+
+Para o acervo completo, antes de ligar, clone também os outros 27 repositórios, a partir da mesma pasta:
+
+```sh
+git clone https://github.com/leis-abertas/legislacao-federal
+for uf in al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to; do
+  git clone "https://github.com/leis-abertas/legislacao-$uf"
+done
+```
+
+`ligar_repositorios.py` cria, na raiz do repositório do código, links simbólicos (macOS e Linux) para
+os clones que existirem, e é por eles que os scripts leem e gravam as normas. Rode de novo depois de
+clonar outro repositório. Sem o link do destino, o coletor para antes de gravar e diz qual repositório clonar.
 
 O projeto nasceu do [`ctresb/leis`](https://github.com/ctresb/leis), criado por João Davi, que guarda
 o histórico original: as 323.849 normas da base entraram ali **uma por commit**, assinadas por quem
@@ -65,38 +85,31 @@ As contagens por estado, com o que ficou de fora e por quê, estão em
 **[COBERTURA.md](COBERTURA.md)**. Para ver em gráficos — normas por estado, por década, por tema,
 as palavras mais frequentes nas ementas e quem mais assinou — abra
 **[estatisticas.html](estatisticas.html)** no navegador. É um arquivo único, sem servidor nem
-dependência externa, gerado por `scripts/estatisticas.py`.
+dependência externa, gerado por `scripts/estatisticas.py`. Os signatários são os da base inicial.
 
 ---
 
 ## Estrutura
 
-Esta é a estrutura do acervo completo. Nos repositórios de cada UF, as pastas não têm o nível `UF/`.
+Vista do repositório do código, com os links criados:
 
-```
-constituicao.md                      Constituição Federal de 1988 (texto compilado, Planalto; edição/data no cabeçalho)
-federal/
-  leis-ordinarias/AAAA/*.md          Leis federais, de 1822 a hoje
-  leis-complementares/AAAA/*.md
-  leis-delegadas/  decretos-lei/
-estaduais/UF/
-  constituicao/                      Constituição estadual
-  emendas-constitucionais/
-  leis-ordinarias/  leis-complementares/  leis-delegadas/  decretos-lei/
-reguladores/<orgao>/<tipo>/          atos infralegais federais (CONTRAN, ANVISA, RFB, CMN…)
-jurisprudencia/<tribunal>/           súmulas, temas vinculantes e controle concentrado
-tratados/                            tratados internacionais internalizados
-municipais/UF/<municipio>/           legislação municipal
-scripts/                             o código que baixa, converte e audita
-scripts/plano.py                     o escopo: todo tipo de norma que deve estar aqui
-COBERTURA.md                         números por esfera e tipo, e as lacunas
-PROGRESSO.md                         o plano medido contra o acervo, item a item
-progresso.svg                        a imagem de progresso do topo deste README
-estatisticas.html                    página com gráficos sobre o acervo
-```
+| Caminho | Repositório | Conteúdo |
+| --- | --- | --- |
+| `constituicao.md` | `legislacao-federal` | Constituição Federal de 1988 (texto compilado, Planalto; edição/data no cabeçalho) |
+| `federal/<tipo>/AAAA/*.md` | `legislacao-federal` | leis e decretos federais, de 1822 a hoje |
+| `reguladores/<orgao>/<tipo>/` | `legislacao-federal` | atos infralegais federais (CONTRAN, ANVISA, RFB, CMN…) |
+| `jurisprudencia/<tribunal>/` | `legislacao-federal` | súmulas, temas vinculantes e controle concentrado |
+| `tratados/` | `legislacao-federal` | tratados internacionais internalizados |
+| `estaduais/UF/<tipo>/` | `legislacao-<uf>`, pasta `estaduais/` | Constituição estadual, emendas, leis e decretos-lei |
+| `municipais/UF/<municipio>/` | `legislacao-<uf>`, pasta `municipais/` | legislação municipal (o DF não tem) |
+| `municipais/_falhas.jsonl` | `leis-abertas` | falhas da coleta municipal |
+| `fonte/` | `leis-abertas` | fontes oficiais da Constituição |
+| `scripts/` | `leis-abertas` | o código que baixa, converte e audita |
+| `scripts/plano.py` | `leis-abertas` | o escopo: todo tipo de norma que deve estar no acervo |
+| `COBERTURA.md`, `PROGRESSO.md`, `progresso.svg`, `estatisticas.html` | `leis-abertas` | relatórios gerados |
 
-Neste repositório, [`scripts`](scripts/README.md) e [`fonte`](fonte/README.md) (fontes da Constituição)
-têm um README que explica seu conteúdo e sua organização. Cada repositório de legislação tem o seu.
+Neste repositório, [`scripts`](scripts/README.md) e [`fonte`](fonte/README.md) têm um README que explica
+seu conteúdo e sua organização. Cada repositório de legislação tem o seu.
 
 Os nomes de pasta são os mesmos em todas as esferas. Algumas unidades têm pastas a mais, porque a
 fonte distingue instrumentos que as outras não têm: `leis-promulgadas` (AM, PB, SC),
@@ -347,6 +360,8 @@ em `scripts/bin/tessdata/por.traineddata`. SHA-256 esperado:
 `711de9dbb8052067bd42f16b9119967f30bada80d57e2ef24f65d09f531adb04`.
 O Markdown identifica o motor utilizado; os originais permanecem no cache.
 
+Todos os comandos rodam na raiz do repositório do código, depois de criados os links.
+
 ```sh
 # baixar — todos os scripts são retomáveis: pulam o que já existe
 python3 -I scripts/baixar_federal.py
@@ -361,7 +376,9 @@ python3 -I scripts/normalizar.py                # pastas, tipos e cabeçalhos ca
 python3 -I scripts/corrigir_ocr.py              # ordinais do OCR
 python3 -I scripts/corrigir_datas_invalidas.py  # datas que não existem no calendário
 python3 -I scripts/relatorio.py                 # atualiza COBERTURA.md
-python3 -I scripts/progresso.py                 # atualiza PROGRESSO.md e progresso.svg
+python3 -I scripts/progresso.py                 # atualiza PROGRESSO.md e progresso.svg (exige os 58 links)
+python3 -I scripts/progresso.py --conferir      # só mede o que estiver ligado
+python3 -I scripts/auditar.py estaduais/AC      # audita uma pasta
 python3 -I scripts/estatisticas.py              # atualiza estatisticas.html
 
 # remontar o histórico do git
@@ -374,7 +391,8 @@ Os quatro scripts de manutenção são **idempotentes** e rodam em simulação p
 ### Auditorias da base inicial
 
 Os resultados abaixo são da base inicial. Os lotes posteriores exigem validação própria;
-`scripts/auditar.py --staged` verifica os arquivos exatamente como entrarão no próximo commit.
+`scripts/auditar.py --staged` verifica os arquivos exatamente como entrarão no próximo commit dos
+repositórios de legislação ligados (faça o `git add` neles).
 
 | Verificação | Resultado |
 | --- | --- |

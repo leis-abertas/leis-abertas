@@ -2,24 +2,15 @@
 import json
 from pathlib import Path, PurePosixPath
 import re
-import subprocess
 
 REGISTRO = 'scripts/dados/pendencias-integralidade-publicadas.json'
 
 
-def carregar(raiz, git_index=False):
-    if git_index:
-        existe = subprocess.run(['git', 'ls-files', '--error-unmatch', '--', REGISTRO],
-                                cwd=raiz, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        if existe.returncode == 1:
-            return {}
-        existe.check_returncode()
-        raw = subprocess.check_output(['git', 'show', ':' + REGISTRO], cwd=raiz)
-    else:
-        path = Path(raiz) / REGISTRO
-        if not path.exists():
-            return {}
-        raw = path.read_bytes()
+def carregar(raiz):
+    path = Path(raiz) / REGISTRO
+    if not path.exists():
+        return {}
+    raw = path.read_bytes()
     dados = json.loads(raw)
     if not isinstance(dados.get('pendentes'), list):
         raise ValueError('registro de integralidade sem lista de pendentes')

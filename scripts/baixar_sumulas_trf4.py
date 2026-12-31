@@ -9,6 +9,7 @@ import re
 import sys
 from urllib.parse import urljoin
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from comum import Rede, yaml_str
 import ritmo
 
@@ -47,59 +48,69 @@ def analisar(bruto):
     return itens
 
 
+class ColetorSumulasTrf4(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--refazer", action="store_true")
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["jurisprudencia"]
+
+    def coletar(self, a):
+        ritmo.definir_rps(a.rps)
+        cache = RAIZ / "_fonte/trf4/sumulas.html"
+        try:
+            if not cache.exists():
+                st, b, _ = Rede().get(URL, tentativas=1)
+                if st != 200:
+                    raise RuntimeError(f"HTTP {st}")
+                analisar(b)
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                cache.with_suffix(".tmp").write_bytes(b)
+                cache.with_suffix(".tmp").replace(cache)
+            bruto = cache.read_bytes()
+            itens = analisar(bruto)
+            escrever(RAIZ / "_indice/trf4/sumulas.json", json.dumps({"fonte": URL,
+                "sha256": hashlib.sha256(bruto).hexdigest(), "total": len(itens),
+                "processado_em": dt.date.today().isoformat(), "sumulas": itens}, ensure_ascii=False))
+            ok = pulado = 0
+            for n in itens:
+                p = RAIZ / "trf4/sumulas" / f"sumula-{n['numero']}.md"
+                if p.exists() and not a.refazer:
+                    pulado += 1
+                    continue
+                titulo = f"Súmula nº {n['numero']} do TRF4"
+                meta = {"titulo": titulo, "tribunal": "TRF4", "tipo": "Súmula", "numero": n["numero"],
+                        "data": "", "versao_texto": "catálogo oficial do TRF4",
+                        "fonte": URL, "baixado_em": dt.date.today().isoformat()}
+                publicacao = re.search(r"\b(\d{2})[/-](\d{2})[/-](\d{4})\b", n["linhas"][1])
+                if publicacao:
+                    dia, mes, ano = publicacao.groups()
+                    meta["data_publicacao"] = dt.date(int(ano), int(mes), int(dia)).isoformat()
+                corpo = "\n\n".join(n["linhas"])
+                if n["precedentes"]:
+                    corpo += "\n\n## Precedentes\n\n" + "\n".join(f"- [{label}]({url})" for url, label in n["precedentes"])
+                cab = ["---"] + [f"{k}: {yaml_str(v)}" for k,v in meta.items()]
+                if n["cancelada"]:
+                    cab.append("revogada: true")
+                escrever(p, "\n".join(cab + ["---", "", f"# {titulo}", "", corpo, ""]))
+                ok += 1
+            print(json.dumps({"novos": ok, "existentes": pulado, "total_catalogo": len(itens),
+                              "canceladas": sum(n["cancelada"] for n in itens)}, ensure_ascii=False))
+        except Exception as e:
+            pasta = RAIZ / "_indice/trf4"
+            pasta.mkdir(parents=True, exist_ok=True)
+            with (pasta / "falhas.jsonl").open("a") as f:
+                f.write(json.dumps({"fonte": URL, "erro": str(e), "quando": dt.datetime.now().isoformat()}) + "\n")
+            print("FIM PARCIAL:", e)
+            return 1
+        return 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--refazer", action="store_true")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    cache = RAIZ / "_fonte/trf4/sumulas.html"
-    try:
-        if not cache.exists():
-            st, b, _ = Rede().get(URL, tentativas=1)
-            if st != 200:
-                raise RuntimeError(f"HTTP {st}")
-            analisar(b)
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.with_suffix(".tmp").write_bytes(b)
-            cache.with_suffix(".tmp").replace(cache)
-        bruto = cache.read_bytes()
-        itens = analisar(bruto)
-        escrever(RAIZ / "_indice/trf4/sumulas.json", json.dumps({"fonte": URL,
-            "sha256": hashlib.sha256(bruto).hexdigest(), "total": len(itens),
-            "processado_em": dt.date.today().isoformat(), "sumulas": itens}, ensure_ascii=False))
-        ok = pulado = 0
-        for n in itens:
-            p = RAIZ / "trf4/sumulas" / f"sumula-{n['numero']}.md"
-            if p.exists() and not a.refazer:
-                pulado += 1
-                continue
-            titulo = f"Súmula nº {n['numero']} do TRF4"
-            meta = {"titulo": titulo, "tribunal": "TRF4", "tipo": "Súmula", "numero": n["numero"],
-                    "data": "", "versao_texto": "catálogo oficial do TRF4",
-                    "fonte": URL, "baixado_em": dt.date.today().isoformat()}
-            publicacao = re.search(r"\b(\d{2})[/-](\d{2})[/-](\d{4})\b", n["linhas"][1])
-            if publicacao:
-                dia, mes, ano = publicacao.groups()
-                meta["data_publicacao"] = dt.date(int(ano), int(mes), int(dia)).isoformat()
-            corpo = "\n\n".join(n["linhas"])
-            if n["precedentes"]:
-                corpo += "\n\n## Precedentes\n\n" + "\n".join(f"- [{label}]({url})" for url, label in n["precedentes"])
-            cab = ["---"] + [f"{k}: {yaml_str(v)}" for k,v in meta.items()]
-            if n["cancelada"]:
-                cab.append("revogada: true")
-            escrever(p, "\n".join(cab + ["---", "", f"# {titulo}", "", corpo, ""]))
-            ok += 1
-        print(json.dumps({"novos": ok, "existentes": pulado, "total_catalogo": len(itens),
-                          "canceladas": sum(n["cancelada"] for n in itens)}, ensure_ascii=False))
-    except Exception as e:
-        pasta = RAIZ / "_indice/trf4"
-        pasta.mkdir(parents=True, exist_ok=True)
-        with (pasta / "falhas.jsonl").open("a") as f:
-            f.write(json.dumps({"fonte": URL, "erro": str(e), "quando": dt.datetime.now().isoformat()}) + "\n")
-        print("FIM PARCIAL:", e)
-        return 1
-    return 0
+    return ColetorSumulasTrf4().rodar()
 
 if __name__ == "__main__":
     raise SystemExit(main())

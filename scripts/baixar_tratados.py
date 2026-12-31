@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from comum import AVISO_OCR, Rede, decodificar, ocr_pdf, texto_pdf_para_md, yaml_str
 import ritmo
 from html2md import convert
@@ -214,40 +215,52 @@ def atualizar_metadados(destino, d):
         tmp.replace(destino)
 
 
+class ColetorTratados(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--workers", type=int, default=2)
+        ap.add_argument("--limite", type=int, default=0)
+        ap.add_argument("--fonte", choices=("rfb", "oit", "direitos-humanos"), default="rfb")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["tratados"]
+
+    def coletar(self, a):
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(RAIZ / "_falhas.jsonl")
+        if a.workers < 1:
+            ap.error("workers deve ser positivo")
+        rede = Rede()
+        docs = {"rfb": indice_rfb, "oit": indice_oit, "direitos-humanos": indice_dh}[a.fonte](rede)
+        indice = RAIZ / "_indice"
+        indice.mkdir(parents=True, exist_ok=True)
+        (indice / (a.fonte + ".json")).write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
+        if a.limite:
+            docs = docs[:a.limite]
+        cont = {"ok": 0, "pulado": 0, "erro": 0}
+        with ThreadPoolExecutor(a.workers) as ex, (RAIZ / "_falhas.jsonl").open("a", encoding="utf-8") as falhas:
+            futs = {ex.submit(processar, rede, d): d for d in docs}
+            for n, fut in enumerate(as_completed(futs), 1):
+                try:
+                    cont[fut.result()] += 1
+                except Exception as e:
+                    cont["erro"] += 1
+                    falhas.write(json.dumps({**futs[fut], "fonte": a.fonte, "erro": str(e)}, ensure_ascii=False) + "\n")
+                    falhas.flush()
+                    if "HTTP 403" in str(e):
+                        for pendente in futs:
+                            pendente.cancel()
+                        raise
+                print(f"Tratados {n}/{len(docs)} {cont}", flush=True)
+        return 1 if cont["erro"] else 0
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--limite", type=int, default=0)
-    ap.add_argument("--fonte", choices=("rfb", "oit", "direitos-humanos"), default="rfb")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(RAIZ / "_falhas.jsonl")
-    if a.workers < 1:
-        ap.error("workers deve ser positivo")
-    rede = Rede()
-    docs = {"rfb": indice_rfb, "oit": indice_oit, "direitos-humanos": indice_dh}[a.fonte](rede)
-    indice = RAIZ / "_indice"
-    indice.mkdir(parents=True, exist_ok=True)
-    (indice / (a.fonte + ".json")).write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
-    if a.limite:
-        docs = docs[:a.limite]
-    cont = {"ok": 0, "pulado": 0, "erro": 0}
-    with ThreadPoolExecutor(a.workers) as ex, (RAIZ / "_falhas.jsonl").open("a", encoding="utf-8") as falhas:
-        futs = {ex.submit(processar, rede, d): d for d in docs}
-        for n, fut in enumerate(as_completed(futs), 1):
-            try:
-                cont[fut.result()] += 1
-            except Exception as e:
-                cont["erro"] += 1
-                falhas.write(json.dumps({**futs[fut], "fonte": a.fonte, "erro": str(e)}, ensure_ascii=False) + "\n")
-                falhas.flush()
-                if "HTTP 403" in str(e):
-                    for pendente in futs:
-                        pendente.cancel()
-                    raise
-            print(f"Tratados {n}/{len(docs)} {cont}", flush=True)
-    return 1 if cont["erro"] else 0
+    return ColetorTratados().rodar()
 
 
 if __name__ == "__main__":

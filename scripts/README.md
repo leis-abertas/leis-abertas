@@ -8,11 +8,15 @@ da raiz do repositório.
 
 | Script | Para que serve |
 | --- | --- |
+| [`ligar_repositorios.py`](ligar_repositorios.py) | Cria os links para os repositórios de legislação clonados ao lado |
+| [`repositorios.py`](repositorios.py) | A tabela desses links e a leitura do *index* de cada clone |
+| [`clones_de_teste.py`](clones_de_teste.py) | Monta repositórios temporários para os testes |
+| [`coletor.py`](coletor.py) | Classe base dos coletores: confere os links antes de coletar |
 | [`plano.py`](plano.py) | Define o escopo: cada tipo de norma, sua pasta, meta e fonte |
 | [`comum.py`](comum.py) | Funções compartilhadas: rede com limite de taxa, conversão e gravação |
 | [`html2md.py`](html2md.py) | Converte o HTML das normas em Markdown |
 | [`ocr.swift`](ocr.swift) | OCR de PDFs escaneados, com o framework Vision do macOS |
-| [`auditar.py`](auditar.py) | Confere o formato e a origem dos arquivos; `--staged` examina o próximo commit |
+| [`auditar.py`](auditar.py) | Confere o formato e a origem dos arquivos; `--staged` examina o próximo commit dos repositórios de legislação |
 | [`normalizar.py`](normalizar.py) | Padroniza pastas, tipos e cabeçalhos |
 | [`progresso.py`](progresso.py) | Gera `PROGRESSO.md` e `progresso.svg` |
 | [`relatorio.py`](relatorio.py) | Gera `COBERTURA.md` |

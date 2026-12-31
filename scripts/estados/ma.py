@@ -12,6 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, documento_para_md, executar, gravar  # noqa: E402
 
 UF = "MA"
@@ -113,9 +114,17 @@ def processar(item):
     return "ok", None
 
 
+class ColetorMA(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        itens = [(p, n) for p, (_, _, maximo) in TIPOS.items() for n in range(maximo, 0, -1)]
+        if len(sys.argv) > 1:
+            itens = [tuple(x.split("_")) for x in sys.argv[1].split(",")]
+            itens = [(p, int(n)) for p, n in itens]
+        executar(UF, itens, processar, workers=3)
+
+
 if __name__ == "__main__":
-    itens = [(p, n) for p, (_, _, maximo) in TIPOS.items() for n in range(maximo, 0, -1)]
-    if len(sys.argv) > 1:
-        itens = [tuple(x.split("_")) for x in sys.argv[1].split(",")]
-        itens = [(p, int(n)) for p, n in itens]
-    executar(UF, itens, processar, workers=3)
+    sys.exit(ColetorMA().rodar())

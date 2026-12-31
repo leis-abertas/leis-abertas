@@ -3,9 +3,11 @@ import collections
 import json
 import os
 import re
+import sys
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-UFS = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from repositorios import UFS  # noqa: E402
 
 
 def contar(base):

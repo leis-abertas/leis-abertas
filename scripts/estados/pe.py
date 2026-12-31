@@ -19,6 +19,9 @@ import urllib.request
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
+# -I não inclui a pasta do script, onde estão os módulos vizinhos
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 from pe_identidade import identidade_do_texto, numero_indice
@@ -298,11 +301,19 @@ def processar(it):
     return "ok", None
 
 
+class ColetorPE(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        itens = indice(refazer="--refazer" in sys.argv)
+        itens.sort(key=lambda i: (i.get("ano") or "", int(i["id"])), reverse=True)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        limite = [a for a in sys.argv[1:] if a.isdigit()]
+        if limite:
+            itens = itens[: int(limite[0])]
+        executar(UF, itens, processar, workers=1)
+
+
 if __name__ == "__main__":
-    itens = indice(refazer="--refazer" in sys.argv)
-    itens.sort(key=lambda i: (i.get("ano") or "", int(i["id"])), reverse=True)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    limite = [a for a in sys.argv[1:] if a.isdigit()]
-    if limite:
-        itens = itens[: int(limite[0])]
-    executar(UF, itens, processar, workers=1)
+    sys.exit(ColetorPE().rodar())

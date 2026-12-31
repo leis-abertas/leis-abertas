@@ -174,7 +174,7 @@ def main(aplicar):
     renomear_pastas(aplicar, cont)
     print("\ncabeçalhos:")
     tipos = collections.Counter()
-    for dp, dn, fn in os.walk(RAIZ):
+    for dp, dn, fn in os.walk(RAIZ, followlinks=True):
         dn[:] = [x for x in dn if not x.startswith(("_", ".")) and x not in ("scripts", "fonte")]
         for f in fn:
             if not f.endswith(".md") or f in ("README.md", "COBERTURA.md"):

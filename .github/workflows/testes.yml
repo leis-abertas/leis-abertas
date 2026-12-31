@@ -1,0 +1,47 @@
+name: testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - run: uv sync --locked --group test
+      - name: Testes
+        # Um processo por arquivo. Os arquivos abaixo já falhavam antes deste workflow (arquivos que
+        # não estão no repositório e outros motivos próprios): tire daqui o que for consertado.
+        run: |
+          ja_falhavam="
+            test_confaz_indice2026_privado_20261027 test_confaz_piloto_privado_20261027
+            test_confaz_piloto_privado_v2_20261027 test_confaz_promover110_privado_20261027
+            test_congelar_agregado_ta_qa_20261027 test_diagnosticar_css_glifos_ta_20261027
+            test_dou_css_tabelas_privado_20261027 test_estrutura_organica_curitiba test_fila_ta_sapl
+            test_guard_bibliografico_20261028 test_materializador_ta_v7_privado_20261027
+            test_notas_fortaleza test_observacoes_bibliograficas_ta_privado_20261028
+            test_organica_aracaju test_perfil_ta_tachados_preservados_20261027
+            test_promover_observacoes_bibliograficas_ta_20261028
+            test_promover_reparos_escapes_ta_seis_20261027 test_promover_reparos_ta47_20261028
+            test_reparo_alvorada4238_v2 test_reparos_commonmark_ta6 test_reparos_escapes_ta_20261027
+            test_replay_bibliografico_cadeia_20261028 test_representacao_html_dou_v2_proposta
+            test_representacao_html_dou_v2 test_rollback_bibliografico_concorrencia_20261028
+            test_sijut_paragrafos_literais_proposta test_tabelas_nativas_ta_reais
+            test_variante_glifos_alvorada4238 test_vigencia test_vigencia_coletores
+          "
+          falhou=0
+          for arquivo in scripts/test_*.py scripts/estados/test_*.py; do
+            nome=$(basename "$arquivo" .py)
+            if echo $ja_falhavam | grep -qw "$nome"; then continue; fi
+            echo "::group::$arquivo"
+            uv run --no-sync python -I -B -m unittest discover -s "$(dirname "$arquivo")" -p "$nome.py" || falhou=1
+            echo "::endgroup::"
+          done
+          exit $falhou

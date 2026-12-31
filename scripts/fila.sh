@@ -45,6 +45,9 @@ dou)
         echo "fila DOU interrompida: fonte recusou acesso; não iniciar outro ano" >&2
         exit 77
       fi
+      if [ "$CODIGO" -eq 78 ]; then
+        exit 78  # falta o link: o coletor já disse o que clonar
+      fi
       FALHOU=1
       echo "DOU $ANO incompleto; consultar reguladores/_falhas.jsonl e retomar o ano" >&2
     fi

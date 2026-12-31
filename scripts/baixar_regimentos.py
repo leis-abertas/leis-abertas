@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from baixar_camara import corpo_norma, obter
 from comum import Rede, texto_pdf_para_md, yaml_str
 from html2md import convert
@@ -24,45 +25,53 @@ DOCUMENTOS = [
 ]
 
 
+class ColetorRegimentos(Coletor):
+    def destinos(self, argumentos):
+        return ["federal"]
+
+    def coletar(self, argumentos):
+        rede = Rede()
+        cache = RAIZ / "_fonte" / "regimentos"
+        cache.mkdir(parents=True, exist_ok=True)
+        for slug, titulo, numero, data, url, atualizado, artigo_final in DOCUMENTOS:
+            destino = RAIZ / "regimentos" / f"regimento-{slug}.md"
+            if destino.exists():
+                print("pulado", destino.name, flush=True)
+                continue
+            if slug == "camara":
+                corpo = convert(corpo_norma(obter(rede, url)))
+            else:
+                pdf = cache / f"regimento-{slug}.pdf"
+                if not pdf.exists():
+                    st, bruto, _ = rede.get(url, timeout=60)
+                    if st != 200 or not bruto.startswith(b"%PDF"):
+                        raise ValueError(f"fonte não devolveu PDF válido: HTTP {st}: {url}")
+                    tmp = pdf.with_suffix(".tmp")
+                    tmp.write_bytes(bruto)
+                    tmp.replace(pdf)
+                r = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
+                                   capture_output=True, check=True, timeout=60)
+                corpo = texto_pdf_para_md(r.stdout.decode("utf-8"))
+            if len(corpo) < 50000 or not re.search(re.escape(artigo_final).replace(r"\ ", r"\s+"), corpo):
+                raise ValueError(f"extração incompleta: {slug}")
+            valores = {"titulo": titulo, "tipo": "Regimento Interno", "numero": numero, "data": data,
+                       "ementa": titulo, "revogada": False, "versao_texto": "compilada (edição da fonte)",
+                       "fonte": url, "baixado_em": dt.date.today().isoformat()}
+            if atualizado:
+                valores["atualizado_ate"] = atualizado
+            linhas = ["---"]
+            for k, v in valores.items():
+                linhas.append(f"{k}: {str(v).lower() if isinstance(v, bool) else v if k in ('data', 'baixado_em') else yaml_str(v)}")
+            linhas += ["---", "", "# " + titulo, "", corpo]
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            tmp = destino.with_suffix(".tmp")
+            tmp.write_text("\n".join(linhas), encoding="utf-8")
+            tmp.replace(destino)
+            print("ok", destino.name, len(corpo), "caracteres", flush=True)
+
+
 def main():
-    rede = Rede()
-    cache = RAIZ / "_fonte" / "regimentos"
-    cache.mkdir(parents=True, exist_ok=True)
-    for slug, titulo, numero, data, url, atualizado, artigo_final in DOCUMENTOS:
-        destino = RAIZ / "regimentos" / f"regimento-{slug}.md"
-        if destino.exists():
-            print("pulado", destino.name, flush=True)
-            continue
-        if slug == "camara":
-            corpo = convert(corpo_norma(obter(rede, url)))
-        else:
-            pdf = cache / f"regimento-{slug}.pdf"
-            if not pdf.exists():
-                st, bruto, _ = rede.get(url, timeout=60)
-                if st != 200 or not bruto.startswith(b"%PDF"):
-                    raise ValueError(f"fonte não devolveu PDF válido: HTTP {st}: {url}")
-                tmp = pdf.with_suffix(".tmp")
-                tmp.write_bytes(bruto)
-                tmp.replace(pdf)
-            r = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"],
-                               capture_output=True, check=True, timeout=60)
-            corpo = texto_pdf_para_md(r.stdout.decode("utf-8"))
-        if len(corpo) < 50000 or not re.search(re.escape(artigo_final).replace(r"\ ", r"\s+"), corpo):
-            raise ValueError(f"extração incompleta: {slug}")
-        valores = {"titulo": titulo, "tipo": "Regimento Interno", "numero": numero, "data": data,
-                   "ementa": titulo, "revogada": False, "versao_texto": "compilada (edição da fonte)",
-                   "fonte": url, "baixado_em": dt.date.today().isoformat()}
-        if atualizado:
-            valores["atualizado_ate"] = atualizado
-        linhas = ["---"]
-        for k, v in valores.items():
-            linhas.append(f"{k}: {str(v).lower() if isinstance(v, bool) else v if k in ('data', 'baixado_em') else yaml_str(v)}")
-        linhas += ["---", "", "# " + titulo, "", corpo]
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        tmp = destino.with_suffix(".tmp")
-        tmp.write_text("\n".join(linhas), encoding="utf-8")
-        tmp.replace(destino)
-        print("ok", destino.name, len(corpo), "caracteres", flush=True)
+    return ColetorRegimentos().rodar()
 
 
 if __name__ == "__main__":

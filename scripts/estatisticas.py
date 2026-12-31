@@ -9,11 +9,12 @@ Abrir o arquivo no navegador basta (um `fetch` de JSON local seria bloqueado por
 import collections
 import json
 import os
+from pathlib import Path
 import re
-import subprocess
 import unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SIGNATARIOS = Path(__file__).resolve().parent / "dados" / "signatarios-base.json"
 SAIDA = os.path.join(RAIZ, "estatisticas.html")
 
 UF_NOME = {
@@ -107,7 +108,7 @@ def coletar():
     ocr = total = com_ementa = 0
     tamanho = 0
 
-    for dp, dn, fn in os.walk(RAIZ):
+    for dp, dn, fn in os.walk(RAIZ, followlinks=True):
         dn[:] = [d for d in dn if not d.startswith(("_", ".")) and d not in ("scripts", "fonte")]
         for f in fn:
             if not f.endswith(".md") or f in ("README.md", "COBERTURA.md"):
@@ -151,22 +152,18 @@ def coletar():
                 com_ementa=com_ementa, tamanho=tamanho)
 
 
-def signatarios_do_git():
-    """Top signatários pelo histórico, separando pessoas de autorias institucionais."""
-    try:
-        saida = subprocess.run(["git", "-C", RAIZ, "log", "--format=%an"],
-                               capture_output=True, text=True, check=True).stdout
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return [], 0
-    c = collections.Counter(saida.splitlines())
-    inst = re.compile(r"^(Estado d|Distrito Federal|República Federativa|Joao Davi)")
-    pessoas = [(n, v) for n, v in c.most_common() if not inst.match(n)]
-    return pessoas[:15], len(c)
+def signatarios_publicados():
+    """(top signatários, total de autores) da base inicial.
+
+    Saíam do histórico do Git, um commit por norma, que este repositório não tem.
+    """
+    dados = json.loads(SIGNATARIOS.read_text(encoding="utf-8"))
+    return dados["pessoas"], dados["autores"]
 
 
 def main():
     d = coletar()
-    pessoas, autores = signatarios_do_git()
+    pessoas, autores = signatarios_publicados()
 
     anos = sorted(a for a in d["por_ano"] if 1820 <= a <= 2026)
     serie_ano = [[a, d["por_ano"][a]] for a in anos]
@@ -279,7 +276,7 @@ PAGINA = r"""<!doctype html>
 <header>
   <h1>Legislação brasileira em números</h1>
   <p class="sub">O que há no acervo: <span id="resumo"></span>. Tudo calculado a partir dos próprios
-  arquivos, por <code>scripts/estatisticas.py</code>.</p>
+  arquivos, por <code>scripts/estatisticas.py</code>, exceto os signatários, que são da base inicial.</p>
 </header>
 
 <div class="numeros" id="cartoes"></div>
@@ -312,7 +309,7 @@ contagem exata.</div>
 </div>
 <p class="nota">O signatário sai do bloco de assinatura do próprio texto. Em cerca de 48% dos
 arquivos a assinatura não está na camada de texto do PDF, ou o OCR a perdeu; esses ficam com
-autoria institucional e não entram neste ranking.</p>
+autoria institucional e não entram neste ranking. O ranking cobre só a base inicial do acervo.</p>
 
 <h2>Palavras mais frequentes nas ementas</h2>
 <div class="cartao nuvem" id="nuvem"></div>
@@ -337,7 +334,7 @@ document.getElementById('f-total').textContent = fmt(D.total);
 const cartoes = [
   [fmt(D.total), 'normas em Markdown'],
   [fmt(D.ufs.length - 1) + ' + 1', 'estados e a União'],
-  [fmt(D.autores), 'autores no histórico'],
+  [fmt(D.autores), 'autores na base inicial'],
   [(D.caracteres / 1e9).toFixed(2) + ' bi', 'caracteres de texto'],
   [fmt(D.ocr), 'vindas de OCR'],
 ];

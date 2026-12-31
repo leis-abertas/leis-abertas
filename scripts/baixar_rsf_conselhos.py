@@ -9,6 +9,7 @@ import re
 import sys
 import urllib.parse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 from baixar_federal import carregar_indice, montar, numero_oficial
 from baixar_rsf_coletaneas import MESES
 from comum import Rede, yaml_str
@@ -40,40 +41,52 @@ def extrair(html):
     return blocos
 
 
+class ColetorRSFConselhos(Coletor):
+    def ler_argumentos(self):
+        ap=argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("urls",nargs="+")
+        ap.add_argument("--rps",type=ritmo.taxa,help="só deixa a coleta mais lenta que o intervalos.json")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["federal"]
+
+    def coletar(self, a):
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        rede=Rede()
+        primario={(numero_oficial(d),montar(d)["data"]):(d,montar(d)) for d in carregar_indice({"RSF"})}
+        for url in a.urls:
+            if urllib.parse.urlparse(url).hostname != "www25.senado.leg.br" or "/conselho/" not in url:
+                ap.error("URL deve ser página institucional de conselho do Senado")
+            cache=CACHE/(hashlib.sha256(url.encode()).hexdigest()+".html.gz")
+            if cache.exists():
+                bruto=gzip.decompress(cache.read_bytes())
+            else:
+                status,bruto,_=rede.get(url,timeout=45,tentativas=1)
+                if status!=200:
+                    raise RuntimeError(f"HTTP {status}: {url}")
+                CACHE.mkdir(parents=True,exist_ok=True)
+                cache.write_bytes(gzip.compress(bruto))
+            for numero,data,corpo in extrair(bruto.decode("utf-8")):
+                if (numero,data) not in primario:
+                    continue
+                d,info=primario[numero,data]
+                path=Path(info["md"])
+                if path.exists():
+                    continue
+                meta={"titulo":d["normaNome"],"tipo":info["nome"],"numero":numero,"data":data,"ementa":d.get("ementa",""),"urn":info["urn"],"revogada":None,"versao_texto":"reprodução na página institucional oficial do Senado","fonte":url,"id_senado":d["id"],"sha256_html_fonte":hashlib.sha256(bruto).hexdigest(),"sha256_texto":hashlib.sha256(corpo.encode()).hexdigest(),"baixado_em":dt.date.today().isoformat()}
+                cab="---\n"+"".join(k+": "+("null" if v is None else yaml_str(str(v)))+"\n" for k,v in meta.items())+"---\n"
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_text(cab+"\n# "+d["normaNome"]+"\n\n"+corpo+"\n")
+                with (RAIZ/"_recuperacoes_rsf_conselhos.jsonl").open("a") as f:
+                    f.write(json.dumps({"urn":info["urn"],"fonte":url,"sha256_texto":meta["sha256_texto"],"md":str(path)},ensure_ascii=False)+"\n")
+                print("ok",info["slug"],len(corpo),flush=True)
+
+
 def main():
-    ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("urls",nargs="+")
-    ap.add_argument("--rps",type=ritmo.taxa,help="só deixa a coleta mais lenta que o intervalos.json")
-    a=ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    rede=Rede()
-    primario={(numero_oficial(d),montar(d)["data"]):(d,montar(d)) for d in carregar_indice({"RSF"})}
-    for url in a.urls:
-        if urllib.parse.urlparse(url).hostname != "www25.senado.leg.br" or "/conselho/" not in url:
-            ap.error("URL deve ser página institucional de conselho do Senado")
-        cache=CACHE/(hashlib.sha256(url.encode()).hexdigest()+".html.gz")
-        if cache.exists():
-            bruto=gzip.decompress(cache.read_bytes())
-        else:
-            status,bruto,_=rede.get(url,timeout=45,tentativas=1)
-            if status!=200:
-                raise RuntimeError(f"HTTP {status}: {url}")
-            CACHE.mkdir(parents=True,exist_ok=True)
-            cache.write_bytes(gzip.compress(bruto))
-        for numero,data,corpo in extrair(bruto.decode("utf-8")):
-            if (numero,data) not in primario:
-                continue
-            d,info=primario[numero,data]
-            path=Path(info["md"])
-            if path.exists():
-                continue
-            meta={"titulo":d["normaNome"],"tipo":info["nome"],"numero":numero,"data":data,"ementa":d.get("ementa",""),"urn":info["urn"],"revogada":None,"versao_texto":"reprodução na página institucional oficial do Senado","fonte":url,"id_senado":d["id"],"sha256_html_fonte":hashlib.sha256(bruto).hexdigest(),"sha256_texto":hashlib.sha256(corpo.encode()).hexdigest(),"baixado_em":dt.date.today().isoformat()}
-            cab="---\n"+"".join(k+": "+("null" if v is None else yaml_str(str(v)))+"\n" for k,v in meta.items())+"---\n"
-            path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_text(cab+"\n# "+d["normaNome"]+"\n\n"+corpo+"\n")
-            with (RAIZ/"_recuperacoes_rsf_conselhos.jsonl").open("a") as f:
-                f.write(json.dumps({"urn":info["urn"],"fonte":url,"sha256_texto":meta["sha256_texto"],"md":str(path)},ensure_ascii=False)+"\n")
-            print("ok",info["slug"],len(corpo),flush=True)
+    return ColetorRSFConselhos().rodar()
 
 
 if __name__=="__main__":

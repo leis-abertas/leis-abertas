@@ -20,6 +20,7 @@ DOU = {}
 METAS = {}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coletor import Coletor  # noqa: E402
 
 from comum import AVISO_OCR, AVISO_OCR_IMAGEM, OCR_BIN, Rede, yaml_str, texto_pdf_para_md
 import ritmo
@@ -609,60 +610,70 @@ def indexar(rede, ate):
     return estado
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--limite", type=int, default=0)
-    ap.add_argument("--auditar-equivalencias", action="store_true")
-    ap.add_argument("--auditar-vigencia", action="store_true")
-    ap.add_argument("--usar-indice", action="store_true", help="retoma corpos de índice completo já validado, sem HTTP de indexação")
-    ap.add_argument("--somente-indice", action="store_true")
-    ap.add_argument("--ate", default="15/10/2026")
-    args = ap.parse_args()
-    ritmo.definir_rps(args.rps)
-    ritmo.registrar_paradas_em(RAIZ / "_falhas_sijut.jsonl")
-    if args.auditar_vigencia:
-        auditar_vigencia()
-        return 0
-    if args.auditar_equivalencias:
-        return auditar_equivalencias()
-    rede = Rede()
-    try:
-        if args.usar_indice:
-            estado = json.loads((RAIZ / "_indice" / "sijut" / "indice.json").read_text())
-            if (not estado.get("completo") or estado["filtros"]["dataFim"] != args.ate or estado["tipos_incluidos"] != TIPOS
-                    or len({d["idAto"] for d in estado["documentos"]}) != estado["total_fonte"]):
-                raise ValueError("índice não está completo ou não corresponde ao recorte solicitado")
-        else:
-            estado = indexar(rede, args.ate)
-    except Exception as exc:
-        RAIZ.mkdir(parents=True, exist_ok=True)
-        with (RAIZ / "_falhas_sijut.jsonl").open("a") as f:
-            f.write(json.dumps({"fonte": "rfb-sijut-indice", "erro": str(exc)}, ensure_ascii=False) + "\n")
-        print("erro índice:", exc, flush=True)
-        return 1
-    if args.somente_indice:
-        print("FIM ÍNDICE", estado["documentos_unicos"], "/", estado["total_fonte"], "completo", estado["completo"], flush=True)
-        return int(not estado["completo"])
-    equivalentes()
-    contagem, erros = {"ok": 0, "skip": 0, "equivalente": 0, "pendente_estrutura": 0}, 0
-    docs = sorted(estado["documentos"], key=lambda d: (dt.datetime.strptime(d["dataPublicacao"], "%d/%m/%Y").date(), int(d["idAto"])), reverse=True)
-    for item in docs:
+class ColetorRFB(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--limite", type=int, default=0)
+        ap.add_argument("--auditar-equivalencias", action="store_true")
+        ap.add_argument("--auditar-vigencia", action="store_true")
+        ap.add_argument("--usar-indice", action="store_true", help="retoma corpos de índice completo já validado, sem HTTP de indexação")
+        ap.add_argument("--somente-indice", action="store_true")
+        ap.add_argument("--ate", default="15/10/2026")
+        return ap.parse_args()
+
+    def destinos(self, args):
+        return ["reguladores"]
+
+    def coletar(self, args):
+        ritmo.definir_rps(args.rps)
+        ritmo.registrar_paradas_em(RAIZ / "_falhas_sijut.jsonl")
+        if args.auditar_vigencia:
+            auditar_vigencia()
+            return 0
+        if args.auditar_equivalencias:
+            return auditar_equivalencias()
+        rede = Rede()
         try:
-            resultado = processar(rede, item)
-            contagem[resultado] += 1
-            print(resultado, item["idAto"], contagem, flush=True)
+            if args.usar_indice:
+                estado = json.loads((RAIZ / "_indice" / "sijut" / "indice.json").read_text())
+                if (not estado.get("completo") or estado["filtros"]["dataFim"] != args.ate or estado["tipos_incluidos"] != TIPOS
+                        or len({d["idAto"] for d in estado["documentos"]}) != estado["total_fonte"]):
+                    raise ValueError("índice não está completo ou não corresponde ao recorte solicitado")
+            else:
+                estado = indexar(rede, args.ate)
         except Exception as exc:
-            erros += 1
+            RAIZ.mkdir(parents=True, exist_ok=True)
             with (RAIZ / "_falhas_sijut.jsonl").open("a") as f:
-                f.write(json.dumps({"fonte": "rfb-sijut", "idAto": item["idAto"], "erro": str(exc)}, ensure_ascii=False) + "\n")
-            print("erro", item["idAto"], str(exc), flush=True)
-            if acesso_recusado(exc):
-                return 1
-        if args.limite and sum(contagem.values()) + erros >= args.limite:
-            break
-    print("FIM", contagem, "erros", erros, "índice completo", estado["completo"], flush=True)
-    return int(bool(erros) or not estado["completo"])
+                f.write(json.dumps({"fonte": "rfb-sijut-indice", "erro": str(exc)}, ensure_ascii=False) + "\n")
+            print("erro índice:", exc, flush=True)
+            return 1
+        if args.somente_indice:
+            print("FIM ÍNDICE", estado["documentos_unicos"], "/", estado["total_fonte"], "completo", estado["completo"], flush=True)
+            return int(not estado["completo"])
+        equivalentes()
+        contagem, erros = {"ok": 0, "skip": 0, "equivalente": 0, "pendente_estrutura": 0}, 0
+        docs = sorted(estado["documentos"], key=lambda d: (dt.datetime.strptime(d["dataPublicacao"], "%d/%m/%Y").date(), int(d["idAto"])), reverse=True)
+        for item in docs:
+            try:
+                resultado = processar(rede, item)
+                contagem[resultado] += 1
+                print(resultado, item["idAto"], contagem, flush=True)
+            except Exception as exc:
+                erros += 1
+                with (RAIZ / "_falhas_sijut.jsonl").open("a") as f:
+                    f.write(json.dumps({"fonte": "rfb-sijut", "idAto": item["idAto"], "erro": str(exc)}, ensure_ascii=False) + "\n")
+                print("erro", item["idAto"], str(exc), flush=True)
+                if acesso_recusado(exc):
+                    return 1
+            if args.limite and sum(contagem.values()) + erros >= args.limite:
+                break
+        print("FIM", contagem, "erros", erros, "índice completo", estado["completo"], flush=True)
+        return int(bool(erros) or not estado["completo"])
+
+
+def main():
+    return ColetorRFB().rodar()
 
 
 if __name__ == "__main__":

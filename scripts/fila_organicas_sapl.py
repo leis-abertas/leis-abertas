@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 import ritmo  # noqa: E402
+from repositorios import CODIGO_SEM_LINK  # noqa: E402
 
 def guardar_resultado(arq, estado, item, resultado):
     resultado.update({"codigo_ibge": item["codigo_ibge"], "verificado_em": dt.datetime.now().isoformat()})
@@ -35,8 +36,8 @@ def executar_host(host, itens, modo, pasta):
             log.flush()
             r = subprocess.run([sys.executable, "-I", str(RAIZ / "scripts/baixar_organicas_sapl.py"),
                                 "--descobrir", host, "--modo", modo], stdout=log, stderr=log)
-            if r.returncode == ritmo.CODIGO_PARADA:
-                print(host, "parado pelo ritmo; ver o log", flush=True)
+            if r.returncode in (ritmo.CODIGO_PARADA, CODIGO_SEM_LINK):
+                print(host, "parado pelo ritmo ou por falta de link; ver o log", flush=True)
                 resultados.append((item, None))
                 break
             resultados.append((item, {"estado": "execução concluída" if r.returncode == 0 else "execução parcial; revisar falhas",
@@ -130,8 +131,8 @@ def main():
                 log.flush()
                 r = subprocess.run([sys.executable, "-I", str(RAIZ / "scripts/baixar_organicas_sapl.py"),
                                     "--descobrir", host, "--modo", a.modo], stdout=log, stderr=log)
-            if r.returncode == ritmo.CODIGO_PARADA:
-                print(host, "parado pelo ritmo; ver o log", flush=True)
+            if r.returncode in (ritmo.CODIGO_PARADA, CODIGO_SEM_LINK):
+                print(host, "parado pelo ritmo ou por falta de link; ver o log", flush=True)
                 parados += 1
                 continue  # sem registro: a próxima rodada tenta de novo
             resultado = {"estado": "execução concluída" if r.returncode == 0 else "execução parcial; revisar falhas",

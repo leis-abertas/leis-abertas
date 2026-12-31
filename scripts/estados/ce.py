@@ -9,6 +9,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 
 UF = "CE"
@@ -88,8 +89,16 @@ def processar(id_):
     return "ok", None
 
 
+class ColetorCE(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        ids = list(range(ID_MAX, 0, -1))
+        if len(sys.argv) > 1:
+            ids = [int(x) for x in sys.argv[1].split(",")]
+        executar(UF, ids, processar, workers=3)
+
+
 if __name__ == "__main__":
-    ids = list(range(ID_MAX, 0, -1))
-    if len(sys.argv) > 1:
-        ids = [int(x) for x in sys.argv[1].split(",")]
-    executar(UF, ids, processar, workers=3)
+    sys.exit(ColetorCE().rodar())

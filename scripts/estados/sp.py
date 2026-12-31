@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, Rede, caminhos, documento_para_md, executar, gravar  # noqa: E402
 
 UF = "SP"
@@ -101,11 +102,19 @@ def processar(n):
     return "ok", None
 
 
+class ColetorSP(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        itens = indice(refazer="--refazer" in sys.argv)
+        itens.sort(key=lambda n: n["Data"], reverse=True)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        limite = [a for a in sys.argv[1:] if a.isdigit()]
+        if limite:
+            itens = itens[: int(limite[0])]
+        executar(UF, itens, processar)
+
+
 if __name__ == "__main__":
-    itens = indice(refazer="--refazer" in sys.argv)
-    itens.sort(key=lambda n: n["Data"], reverse=True)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    limite = [a for a in sys.argv[1:] if a.isdigit()]
-    if limite:
-        itens = itens[: int(limite[0])]
-    executar(UF, itens, processar)
+    sys.exit(ColetorSP().rodar())

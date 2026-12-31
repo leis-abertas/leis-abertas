@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coletor import Coletor  # noqa: E402
 from comum import Rede, decodificar, yaml_str, texto_pdf_para_md
 import ritmo
 from html2md import convert
@@ -423,80 +424,92 @@ def completar_urns():
     return int(bool(conflitos))
 
 
+class ColetorCamara(Coletor):
+    def ler_argumentos(self):
+        ap = argparse.ArgumentParser(description=__doc__)
+        ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
+        ap.add_argument("--workers", type=int, default=4)
+        ap.add_argument("--completar-urns", action="store_true")
+        ap.add_argument("--pendencias", action="store_true")
+        ap.add_argument("--limite", type=int, default=0, help="limita apenas a fila de pendências")
+        ap.add_argument("--reparar-falhas", action="store_true")
+        ap.add_argument("--pagina-inicial", type=int, default=1)
+        ap.add_argument("--paginas", type=int, default=0, help="limita páginas para amostra")
+        ap.add_argument("--tipo", choices=TIPOS, default="camara")
+        ap.add_argument("--auditar-indices", action="store_true", help="corrige cobertura dos índices em cache sem rede")
+        self.ap = ap
+        return ap.parse_args()
+
+    def destinos(self, a):
+        return ["federal"]
+
+    def coletar(self, a):
+        ap = self.ap
+        ritmo.definir_rps(a.rps)
+        ritmo.registrar_paradas_em(RAIZ / "_falhas_camara.jsonl")
+        if a.completar_urns:
+            return completar_urns()
+        if a.auditar_indices:
+            for path in (RAIZ / "_indice").glob("camara*/indice.json"):
+                j = json.loads(path.read_text(encoding="utf-8"))
+                if not {"total_fonte", "documentos", "paginas_coletadas"}.issubset(j):
+                    continue
+                resumo = resumo_indice(j["total_fonte"], j["documentos"], j["paginas_coletadas"], j.get("totais_observados"))
+                gravar_json(path, resumo)
+                print(path.parent.name, resumo["documentos_unicos"], "/", resumo["total_fonte"], resumo["estado"], flush=True)
+            return
+        if a.workers < 1:
+            ap.error("workers deve ser positivo")
+        rede = Rede()
+        if a.reparar_falhas:
+            return reparar_falhas(rede, a.tipo)
+        if a.pendencias:
+            return coletar_pendencias(rede, a.tipo, a.limite)
+        cont = {"ok": 0, "pulado": 0, "erro": 0}
+        docs, vistos, n, paginas, totais = [], set(), 1, 1, set()
+        indice = INDICE if a.tipo == "camara" else INDICE.with_name("camara-" + a.tipo)
+        indice.mkdir(parents=True, exist_ok=True)
+        if a.pagina_inicial > 1:
+            anterior = json.loads((indice / "indice.json").read_text())
+            if anterior["paginas_coletadas"] < a.pagina_inicial - 1:
+                ap.error("índice anterior não cobre as páginas omitidas")
+            docs = anterior["documentos"]
+            vistos = {id_camara(d) or d["url"] for d in docs}
+            n = a.pagina_inicial
+            paginas = math.ceil(anterior["total_fonte"] / 20)
+            totais = set(anterior.get("totais_observados", [anterior["total_fonte"]]))
+        with ThreadPoolExecutor(a.workers) as ex, (RAIZ / "_falhas_camara.jsonl").open("a", encoding="utf-8") as falhas:
+            while n <= paginas:
+                total, lote = pagina(rede, n, a.tipo)
+                totais.add(total)
+                paginas = math.ceil(total / 20)
+                if a.paginas:
+                    paginas = min(paginas, a.paginas)
+                for d in lote:
+                    ident = id_camara(d) or d["url"]
+                    if ident not in vistos:
+                        vistos.add(ident)
+                        docs.append(d)
+                gravar_json(indice / f"pagina-{n:04}.json", {"total_fonte": total, "documentos": lote})
+                gravar_json(indice / "indice.json", resumo_indice(total, docs, n, totais))
+                futs = {ex.submit(processar, rede, d, a.tipo): d for d in lote}
+                for fut in as_completed(futs):
+                    try:
+                        cont[fut.result()] += 1
+                    except Exception as e:
+                        cont["erro"] += 1
+                        falhas.write(json.dumps({**futs[fut], "fonte": a.tipo, "erro": str(e)}, ensure_ascii=False) + "\n")
+                        falhas.flush()
+                        if "HTTP 403" in str(e) or "bloqueio da fonte" in str(e):
+                            raise
+                print(f"{a.tipo} página {n}/{paginas}, índice {len(docs)}/{total}: {cont}", flush=True)
+                n += 1
+        print("FIM", cont, flush=True)
+        return int(bool(cont["erro"]))
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rps", type=ritmo.taxa, help="só deixa a coleta mais lenta que o intervalos.json")
-    ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--completar-urns", action="store_true")
-    ap.add_argument("--pendencias", action="store_true")
-    ap.add_argument("--limite", type=int, default=0, help="limita apenas a fila de pendências")
-    ap.add_argument("--reparar-falhas", action="store_true")
-    ap.add_argument("--pagina-inicial", type=int, default=1)
-    ap.add_argument("--paginas", type=int, default=0, help="limita páginas para amostra")
-    ap.add_argument("--tipo", choices=TIPOS, default="camara")
-    ap.add_argument("--auditar-indices", action="store_true", help="corrige cobertura dos índices em cache sem rede")
-    a = ap.parse_args()
-    ritmo.definir_rps(a.rps)
-    ritmo.registrar_paradas_em(RAIZ / "_falhas_camara.jsonl")
-    if a.completar_urns:
-        return completar_urns()
-    if a.auditar_indices:
-        for path in (RAIZ / "_indice").glob("camara*/indice.json"):
-            j = json.loads(path.read_text(encoding="utf-8"))
-            if not {"total_fonte", "documentos", "paginas_coletadas"}.issubset(j):
-                continue
-            resumo = resumo_indice(j["total_fonte"], j["documentos"], j["paginas_coletadas"], j.get("totais_observados"))
-            gravar_json(path, resumo)
-            print(path.parent.name, resumo["documentos_unicos"], "/", resumo["total_fonte"], resumo["estado"], flush=True)
-        return
-    if a.workers < 1:
-        ap.error("workers deve ser positivo")
-    rede = Rede()
-    if a.reparar_falhas:
-        return reparar_falhas(rede, a.tipo)
-    if a.pendencias:
-        return coletar_pendencias(rede, a.tipo, a.limite)
-    cont = {"ok": 0, "pulado": 0, "erro": 0}
-    docs, vistos, n, paginas, totais = [], set(), 1, 1, set()
-    indice = INDICE if a.tipo == "camara" else INDICE.with_name("camara-" + a.tipo)
-    indice.mkdir(parents=True, exist_ok=True)
-    if a.pagina_inicial > 1:
-        anterior = json.loads((indice / "indice.json").read_text())
-        if anterior["paginas_coletadas"] < a.pagina_inicial - 1:
-            ap.error("índice anterior não cobre as páginas omitidas")
-        docs = anterior["documentos"]
-        vistos = {id_camara(d) or d["url"] for d in docs}
-        n = a.pagina_inicial
-        paginas = math.ceil(anterior["total_fonte"] / 20)
-        totais = set(anterior.get("totais_observados", [anterior["total_fonte"]]))
-    with ThreadPoolExecutor(a.workers) as ex, (RAIZ / "_falhas_camara.jsonl").open("a", encoding="utf-8") as falhas:
-        while n <= paginas:
-            total, lote = pagina(rede, n, a.tipo)
-            totais.add(total)
-            paginas = math.ceil(total / 20)
-            if a.paginas:
-                paginas = min(paginas, a.paginas)
-            for d in lote:
-                ident = id_camara(d) or d["url"]
-                if ident not in vistos:
-                    vistos.add(ident)
-                    docs.append(d)
-            gravar_json(indice / f"pagina-{n:04}.json", {"total_fonte": total, "documentos": lote})
-            gravar_json(indice / "indice.json", resumo_indice(total, docs, n, totais))
-            futs = {ex.submit(processar, rede, d, a.tipo): d for d in lote}
-            for fut in as_completed(futs):
-                try:
-                    cont[fut.result()] += 1
-                except Exception as e:
-                    cont["erro"] += 1
-                    falhas.write(json.dumps({**futs[fut], "fonte": a.tipo, "erro": str(e)}, ensure_ascii=False) + "\n")
-                    falhas.flush()
-                    if "HTTP 403" in str(e) or "bloqueio da fonte" in str(e):
-                        raise
-            print(f"{a.tipo} página {n}/{paginas}, índice {len(docs)}/{total}: {cont}", flush=True)
-            n += 1
-    print("FIM", cont, flush=True)
-    return int(bool(cont["erro"]))
+    return ColetorCamara().rodar()
 
 
 if __name__ == "__main__":

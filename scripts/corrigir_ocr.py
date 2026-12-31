@@ -72,8 +72,8 @@ def main(aplicar):
     cont = collections.Counter()
     por_uf = collections.Counter()
     exemplos = []
-    for dp, dn, fn in os.walk(RAIZ):
-        dn[:] = [d for d in dn if not d.startswith("_")]
+    for dp, dn, fn in os.walk(RAIZ, followlinks=True):
+        dn[:] = [d for d in dn if not d.startswith(("_", "."))]
         for f in sorted(fn):
             if not f.endswith(".md"):
                 continue

@@ -17,6 +17,9 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from coletor import Coletor  # noqa: E402
+# -I não inclui a pasta do script, onde estão os módulos vizinhos
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comum import (  # noqa: E402
     RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, documento_para_md, executar, gravar, html_para_md,
 )
@@ -280,12 +283,20 @@ def constituicao():
     print(f"[{UF}] constituição salva", flush=True)
 
 
+class ColetorRS(Coletor):
+    def destinos(self, argumentos):
+        return [f"estaduais/{UF}"]
+
+    def coletar(self, argumentos):
+        constituicao()
+        itens = indice(refazer="--refazer" in sys.argv)
+        itens.sort(key=lambda i: "".join(reversed(i["data"].split("/"))), reverse=True)
+        print(f"[{UF}] {len(itens)} normas no índice", flush=True)
+        limite = [a for a in sys.argv[1:] if a.isdigit()]
+        if limite:
+            itens = itens[: int(limite[0])]
+        executar(UF, itens, processar, workers=3)
+
+
 if __name__ == "__main__":
-    constituicao()
-    itens = indice(refazer="--refazer" in sys.argv)
-    itens.sort(key=lambda i: "".join(reversed(i["data"].split("/"))), reverse=True)
-    print(f"[{UF}] {len(itens)} normas no índice", flush=True)
-    limite = [a for a in sys.argv[1:] if a.isdigit()]
-    if limite:
-        itens = itens[: int(limite[0])]
-    executar(UF, itens, processar, workers=3)
+    sys.exit(ColetorRS().rodar())

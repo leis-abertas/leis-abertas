@@ -25,6 +25,7 @@ from coletor import Coletor  # noqa: E402
 from comum import RAIZ_ESTADUAIS, UA, Rede, caminhos, decodificar, executar, gravar, html_para_md  # noqa: E402
 import ritmo  # noqa: E402
 from datas import TIPO_EPIGRAFE, data_do_texto
+from ementa_cortada import completar, foi_cortada  # noqa: E402
 from spl_listagem import corrigir_ordinal, ler_listagem, total_de_normas  # noqa: E402
 
 CONFIG = {
@@ -157,6 +158,15 @@ def revogada_pela_situacao(situacao):
     return {"revogada": True, "revogado": True, "vigente": False, "em vigor": False}.get(situacao.strip().lower())
 
 
+def ementa_da_norma(do_indice, corpo):
+    """(ementa a gravar, se ficou cortada por não estar no texto)."""
+    ementa = corrigir_ordinal(" ".join(do_indice.split()))
+    if not foi_cortada(do_indice):
+        return ementa, False
+    inteira = completar(ementa, corpo)
+    return (inteira, False) if inteira else (ementa, True)
+
+
 def processar(it):
     pasta, nome, prefixos = CFG["tipos"][it["tipo"]]
     numero = re.sub(r"\D", "", it.get("Numero") or "")
@@ -171,6 +181,7 @@ def processar(it):
     corpo = html_para_md(decodificar(bruto, ctype))
     if len(re.sub(r"\W", "", corpo)) < 40:
         return "sem_texto", {"cod": it["cod"], "url": url, "motivo": "texto vazio"}
+    ementa, ficou_cortada = ementa_da_norma(it.get("Ementa") or "", corpo)
     situacao = it.get("Situação") or ""
     d = re.match(r"(\d{2})/(\d{2})/(\d{4})", it.get("Data") or "")
     data_indice = f"{d[3]}-{d[2]}-{d[1]}" if d else ""
@@ -189,7 +200,7 @@ def processar(it):
         ("tipo", nome),
         ("numero", it.get("Numero") or ""),
         ("data", data),
-        ("ementa", corrigir_ordinal(" ".join((it.get("Ementa") or "").split()))),
+        ("ementa", ementa),
         ("situacao", situacao),
         ("revogada", revogada_pela_situacao(situacao)),
         ("versao_texto", "HTML do sistema de legislação da Assembleia (compilado quando disponível)"),
@@ -199,7 +210,8 @@ def processar(it):
     if data_indice and data != data_indice:
         meta.append(("data_na_fonte", data_indice))
     gravar(md, fonte, bruto, meta, f"# {titulo}\n\n{corpo}")
-    return "ok", None
+    falha = {"cod": it["cod"], "url": f"{B}/norma.aspx?id={it['cod']}", "motivo": "ementa cortada pela fonte"} if ficou_cortada else None
+    return "ok", falha
 
 
 class ColetorSPLAgape(Coletor):

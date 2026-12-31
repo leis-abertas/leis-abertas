@@ -1,0 +1,22 @@
+[project]
+name = "leis-abertas"
+version = "0"
+requires-python = ">=3.14"
+# coleta
+dependencies = ["pypdf==6.10.0"]
+
+# versões fixas: as dos lotes municipais e do TO; os do AC usam outras (ver o requirements.txt de cada um)
+[dependency-groups]
+auditoria = [
+    "cssselect2==0.8.0",
+    "fonttools==4.60.1",
+    "html5lib==1.1",
+    "lxml==6.1.1",
+    "markdown-it-py==4.0.0",
+    "pdfminer.six",
+    "pdfplumber==0.11.9",
+    "pillow",
+    "tinycss2==1.4.0",
+    "webencodings==0.5.1",
+]
+test = [{ include-group = "auditoria" }, "reportlab==4.4.9"]

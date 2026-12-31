@@ -48,7 +48,7 @@ esses sufixos.
 Para rodar um arquivo de teste:
 
 ```sh
-python3 -I -m unittest discover -s scripts -p test_progresso_integralidade.py
+uv run --group test python -I -m unittest discover -s scripts -p test_progresso_integralidade.py
 ```
 
 O README de cada pasta não é uma norma. Um script novo que percorra os `.md` do acervo deve ignorar

@@ -18,11 +18,12 @@ import xml.etree.ElementTree as ET
 
 def linhas_palavras(palavras):
     linhas = []
-    for w in sorted(palavras, key=lambda w: (w[1], w[0])):
-        if linhas and abs(linhas[-1][0] - w[1]) < 1.5:
+    # agrupa pela base (yMax): o travessão tem o topo cerca de 2 pt acima do das outras palavras
+    for w in sorted(palavras, key=lambda w: (w[3], w[0])):
+        if linhas and abs(linhas[-1][0] - w[3]) < 1.5:
             linhas[-1][1].append(w)
         else:
-            linhas.append([w[1], [w]])
+            linhas.append([w[3], [w]])
     textos = []
     for _, words in linhas:
         words.sort(key=lambda w: w[0])

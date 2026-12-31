@@ -173,6 +173,8 @@ def atos(texto, municipios):
 
 # Só a portaria sozinha na linha: "PORTARIA Nº. 260/2022- MDR" é citação na ementa de outro ato.
 PORTARIA_SOZINHA = re.compile(r"PORTARIA\s+N[.ºo°\s]{0,4}\d[\d.]*/\d{4}", re.I)
+# shortcut: sem RESOLVE, CONSIDERANDO ou Art. antes, uma norma real abaixo de uma linha terminada em "E" some sem
+# registro; delimitar melhor a ementa se aparecer em edição real.
 FIM_DA_EMENTA = re.compile(r"(?:RESOLVE\b|CONSIDERANDO\b|Art\.)", re.I)
 
 

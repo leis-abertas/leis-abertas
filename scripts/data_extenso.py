@@ -6,7 +6,7 @@ O vocabulário é fechado: o que estiver fora dele não é lido.
 import datetime as dt
 import re
 
-from datas import MESES
+from vocabulario import MESES, normalizar_chave
 
 UNIDADES = {p: n for n, p in enumerate("um dois três quatro cinco seis sete oito nove".split(), 1)}
 DE_10_A_19 = {p: n for n, p in enumerate(
@@ -35,7 +35,7 @@ def _numero(palavras):
 
 def _iso(achado):
     """A data do trecho, ou "" quando ela não existe ou algarismos e palavras divergem."""
-    mes = MESES.get(achado["mes"].lower())
+    mes = MESES.get(normalizar_chave(achado["mes"]))
     dia = int(achado["dia"]) if achado["dia"] else _numero(achado["dia_extenso"])
     if not mes or (achado["conferencia"] and _numero(achado["conferencia"]) != dia):
         return ""

@@ -79,8 +79,7 @@ precisam de bibliotecas usam `uv run` (veja [Reproduzir e atualizar](#reproduzir
 
 > [!NOTE]
 > No Windows, dá para clonar e ler as normas, mas a ligação e os scripts do acervo só são suportados
-> no macOS e Linux. O `legislacao-es` tem um arquivo com `"` no nome, que o Windows não aceita, e por
-> isso o checkout dele falha.
+> no macOS e Linux.
 
 `ligar_repositorios.py` cria, na raiz do repositório do código, links simbólicos (macOS e Linux) para
 os clones que existirem, e é por eles que os scripts leem e gravam as normas. Rode de novo depois de

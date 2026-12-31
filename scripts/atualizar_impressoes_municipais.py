@@ -69,7 +69,8 @@ def trocar_impressoes(publicada, gerada):
 
 def linhas_diferentes(publicada, gerada):
     textos = [mascarar(c).decode("utf-8", "replace").splitlines() for c in (publicada, gerada)]
-    return "\n".join(difflib.unified_diff(*textos, "publicada", "gerada", n=0, lineterm=""))
+    diferencas = "\n".join(difflib.unified_diff(*textos, "publicada", "gerada", n=0, lineterm=""))
+    return diferencas or "a diferença está só nas quebras de linha"
 
 
 def comparar(arquivo, publicada, destino, gerada):
@@ -100,13 +101,15 @@ def avaliar(pdf, fonte, data, raiz):
         exigir_mesmo_pdf(publicadas, dados["sha256_pdf"])
         geradas = {a["codigo"]: (a["destino"], (manifesto.parent / a["destino"]).read_bytes())
                    for a in dados["acoes"] if a["acao"] == "gravar"}
+    # o primeiro erro do código é a causa; os seguintes são consequência dela
+    erros = {f.get("codigo"): f["erro"] for f in reversed(dados["falhas"])}
     normas = []
     for anterior in dados["anteriores"]:
         arquivo = anterior["arquivo"]
         if anterior["codigo"] in geradas:
             normas.append(comparar(arquivo, publicadas[arquivo], *geradas[anterior["codigo"]]))
         else:
-            normas.append(Norma(NAO_GERADA, arquivo))
+            normas.append(Norma(NAO_GERADA, arquivo, erros.get(anterior["codigo"], "")))
     publicados = {a["codigo"] for a in dados["anteriores"]}
     normas += [Norma(NAO_PUBLICADA, destino) for codigo, (destino, _) in geradas.items() if codigo not in publicados]
     return normas
@@ -134,7 +137,8 @@ def relatar(normas, aplicado):
     for norma in normas:
         totais[norma.situacao] = totais.get(norma.situacao, 0) + 1
     print(", ".join(f"{total} {situacao}" for situacao, total in totais.items()))
-    print("normas atualizadas" if aplicado else "nada gravado; use --aplicar para gravar")
+    gravadas = totais.get(A_ATUALIZAR, 0)
+    print(f"normas gravadas: {gravadas}" if aplicado else "nada gravado; use --aplicar para gravar")
 
 
 def main():

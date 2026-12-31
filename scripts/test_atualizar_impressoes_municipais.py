@@ -108,13 +108,26 @@ class Atualizacao(unittest.TestCase):
 
     def test_norma_atual_nao_muda(self):
         self.rodar("--aplicar")
-        self.assertIn("1 já atual", self.rodar("--aplicar")[1])
+        saida = self.rodar("--aplicar")[1]
+        self.assertIn("1 já atual", saida)
+        self.assertIn("normas gravadas: 0", saida)
 
     def test_data_diferente(self):
         self.editar("data: 2025-03-01", "data: 2025-03-02")
         saida = self.assert_intocada(atualizar.DIFERE)
         self.assertIn("-data: 2025-03-02", saida)
         self.assertIn(self.norma.name, saida)
+
+    def test_diferenca_so_na_quebra_de_linha(self):
+        self.norma.write_bytes(self.norma.read_bytes().rstrip(b"\n"))
+        self.assertIn("quebras de linha", self.assert_intocada(atualizar.DIFERE))
+
+    def test_publicada_nao_gerada_mostra_o_motivo(self):
+        antes = self.arquivos()
+        codigo, saida = self.rodar("--aplicar", texto=PENDENTE.replace("BBB222", "AAA111"))
+        self.assertEqual(1, codigo, saida)
+        self.assertIn("cabeçalho normativo", saida)
+        self.assertEqual(antes, self.arquivos())
 
     def test_corpo_com_linha_parecida_com_impressao(self):
         self.editar("Art. 1º Texto.", "Art. 1º Texto.\nsha256_extrator: outro")

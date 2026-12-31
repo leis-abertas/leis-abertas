@@ -48,9 +48,9 @@ Um ato com "cabeçalho normativo não reconhecido" trava a gravação da ediçã
                  "sha256_bloco": "...", "confirmar_alerta_cabecalho": true}]}
    ```
 
-3. Rode com `--revisao revisao.json --aplicar`. A liberação fica registrada em `municipais/_reparos_colunas.json`.
+3. Rode com `--revisao revisao.json --aplicar`. A liberação fica registrada em `municipais/_reparos_colunas.json`: commite-o neste repositório.
 
-A liberação não cria norma e deixa de valer se o bloco mudar. É recusada para código sem esse erro ou de norma já publicada, mesmo que a revisão também peça a retirada dela.
+A liberação não cria norma e deixa de valer se o bloco mudar. É recusada para código sem esse erro ou de norma já publicada a partir da mesma fonte, mesmo que a revisão também peça a retirada dela.
 
 ## Como os nomes se organizam
 

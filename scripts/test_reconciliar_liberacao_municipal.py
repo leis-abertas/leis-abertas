@@ -49,7 +49,9 @@ class Liberacao(substituicao.Edicao):
         self.assertIn("SHA do bloco diverge", saida)
 
     def test_recusa_codigo_sem_erro_de_cabecalho(self):
-        casos = (("ZZZ999", None), ("ZZZ999", "0" * 64))
+        self.texto += "PORTARIA Nº 2\nDesigna servidor.\nCódigo Identificador:FFF666\n"
+        portaria = hashlib.sha256("PORTARIA Nº 2\nDesigna servidor.\n".encode()).hexdigest()
+        casos = (("ZZZ999", None), ("ZZZ999", "0" * 64), ("FFF666", portaria))
         for codigo, sha in casos:
             with self.subTest(codigo=codigo, sha=sha):
                 saida = self.assert_recusada(*self.revisao(codigo, sha))
@@ -57,7 +59,8 @@ class Liberacao(substituicao.Edicao):
 
     def test_recusa_ato_com_outro_erro(self):
         self.texto += "RESOLUÇÃO Nº 7 – CMAS\nArt. 1º Sem ano.\nCódigo Identificador:EEE555\n"
-        saida = self.assert_recusada(*self.revisao("EEE555", sha="0" * 64))
+        sha = hashlib.sha256("RESOLUÇÃO Nº 7 – CMAS\nArt. 1º Sem ano.\n".encode()).hexdigest()
+        saida = self.assert_recusada(*self.revisao("EEE555", sha))
         self.assertIn("- EEE555: liberação recusada: código sem erro de cabeçalho", saida)
 
     def test_recusa_codigo_de_norma_publicada_mesmo_com_retirada(self):

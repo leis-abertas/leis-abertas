@@ -95,8 +95,11 @@ progresso.svg                        a imagem de progresso do topo deste README
 estatisticas.html                    página com gráficos sobre o acervo
 ```
 
+Neste repositório, [`scripts`](scripts/README.md) e [`fonte`](fonte/README.md) (fontes da Constituição)
+têm um README que explica seu conteúdo e sua organização. Cada repositório de legislação tem o seu.
+
 Os nomes de pasta são os mesmos em todas as esferas. Algumas unidades têm pastas a mais, porque a
-fonte distingue instrumentos que as outras não têm: `leis-promulgadas` (AM, PB),
+fonte distingue instrumentos que as outras não têm: `leis-promulgadas` (AM, PB, SC),
 `decretos-lei-complementares` (SP), `leis-constitucionais` (MG), `constituicoes-historicas` (BA),
 `lei-organica` e `emendas-lei-organica` (DF).
 

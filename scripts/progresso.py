@@ -28,6 +28,11 @@ from pendencias_integralidade import carregar as carregar_pendencias
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 
+def eh_documento(nome):
+    """Markdown do acervo; o README de cada pasta é documentação, não norma."""
+    return nome.endswith(".md") and os.path.basename(nome) != "README.md"
+
+
 def contar_md(caminho, pendentes=()):
     """Arquivos .md sob um caminho, ignorando as pastas de trabalho (`_fonte`, `_indice`)."""
     if caminho.endswith(".md"):
@@ -37,7 +42,7 @@ def contar_md(caminho, pendentes=()):
     n = 0
     for dirpath, dirs, arquivos in os.walk(caminho):
         dirs[:] = [d for d in dirs if not d.startswith("_")]
-        n += sum(1 for a in arquivos if a.endswith(".md")
+        n += sum(1 for a in arquivos if eh_documento(a)
                  and os.path.relpath(os.path.join(dirpath, a), RAIZ) not in pendentes)
     return n
 
@@ -66,7 +71,7 @@ def medir(pendentes=()):
 def medir_git(pendentes=()):
     """Conta o index que será publicado, sem incluir downloads ainda não adicionados."""
     saida = subprocess.check_output(["git", "ls-files", "--cached", "-z"], cwd=RAIZ)
-    arquivos = {p for p in saida.decode().split("\0") if p.endswith(".md")
+    arquivos = {p for p in saida.decode().split("\0") if eh_documento(p)
                 and not any(c.startswith(("_", ".")) for c in p.split("/"))}
     arquivos.difference_update(pendentes)
     contagem = collections.Counter()
@@ -105,7 +110,7 @@ def orfas(cobertas):
     achadas = collections.Counter()
     for dirpath, dirs, arquivos in os.walk(RAIZ):
         dirs[:] = [d for d in dirs if not d.startswith(("_", "."))]
-        if not any(a.endswith(".md") for a in arquivos):
+        if not any(eh_documento(a) for a in arquivos):
             continue
         rel = os.path.relpath(dirpath, RAIZ)
         if rel == ".":
@@ -114,7 +119,7 @@ def orfas(cobertas):
         partes = rel.split(os.sep)
         if any(os.sep.join(partes[:i]) in cobertas for i in range(1, len(partes) + 1)):
             continue
-        achadas[os.sep.join(partes[:3])] += sum(1 for a in arquivos if a.endswith(".md"))
+        achadas[os.sep.join(partes[:3])] += sum(1 for a in arquivos if eh_documento(a))
     return achadas
 
 

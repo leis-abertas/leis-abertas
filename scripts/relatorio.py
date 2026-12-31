@@ -13,7 +13,7 @@ def contar(base):
     for dirpath, dirs, arquivos in os.walk(base):
         dirs[:] = [d for d in dirs if not d.startswith("_")]
         for a in arquivos:
-            if a.endswith(".md"):
+            if a.endswith(".md") and a != "README.md":
                 por_tipo[os.path.relpath(dirpath, base).split(os.sep)[0]] += 1
                 with open(os.path.join(dirpath, a), encoding="utf-8") as f:
                     ocr += "Texto obtido por OCR" in f.read(4000)

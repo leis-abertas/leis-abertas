@@ -14,6 +14,12 @@ LINK = re.compile(r'href="norma\.aspx\?id=(\d+)[^"]*" class="kt-widget5__title">
 EMENTA = re.compile(r"""onclick="EscutarTexto\('(.*?)'\)">""", re.S)
 NUMERO_E_ANO = re.compile(r"n°\s*([^/]*?)\s*/\s*(\d{4})?")
 TOTAL = re.compile(r"Localizada\(s\)\s*<strong>([\d.]+)</strong>")
+# grau (U+00B0) ou anel (U+02DA) que o site escreve no lugar do indicador ordinal, só depois de "n"
+FALSO_ORDINAL = re.compile(r"\b([Nn]\.?)[°˚]")
+
+
+def corrigir_ordinal(texto):
+    return FALSO_ORDINAL.sub(r"\1º", texto)
 
 
 def _campo(bloco, rotulo):

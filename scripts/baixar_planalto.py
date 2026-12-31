@@ -193,7 +193,7 @@ def extrair_anexos(html, url, rede):
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "anexo.pdf"
             pdf.write_bytes(bruto)
-            proc = subprocess.run(["rtk", "proxy", "pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, timeout=60, check=True)
+            proc = subprocess.run(["pdftotext", "-q", "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, timeout=60, check=True)
             texto = proc.stdout.decode("utf-8")
             paginas = max(1, texto.count("\f"))
             aviso = ""

@@ -97,6 +97,7 @@ class Atualizacao(unittest.TestCase):
         esperado = antes.replace(b'"velho"', f'"{CLASSIFICADOR_SHA}"'.encode()).replace(b'"antigo"', b'"novo"')
         self.assertEqual(esperado, self.norma.read_bytes())
         self.assertIn(b"baixado_em: 2020-01-01", esperado)
+        self.assertIn("normas gravadas: 1", saida)
 
     def test_sem_aplicar_nao_grava(self):
         antes = self.arquivos()

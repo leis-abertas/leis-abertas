@@ -2,7 +2,8 @@
 
 Não grava, altera nem apaga normas. Os PDFs ficam em `municipais/_fonte/_passada/`. Pode ser
 interrompido: pula as edições já lidas com o classificador e o extrator atuais e tenta de novo as
-"não lida". Para quando a fonte recusa o acesso.
+"não lida". Para quando a fonte recusa o acesso. Termine com uma execução sem --limite, que tenta
+todas as "não lida": com ele, só as primeiras são repetidas.
 
     uv run python -I scripts/passada_edicoes_municipais.py [--limite N]
     uv run python -I scripts/passada_edicoes_municipais.py --atualizar-impressoes   # sem rede

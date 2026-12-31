@@ -144,9 +144,11 @@ class Passada(unittest.TestCase):
         registro.registrar(self.municipais, {"fonte": FONTE, "situacao": registro.NAO_LIDA})
         passada.caminho_do_pdf(self.raiz, boa).write_bytes(PDF)
         edicoes = {fonte: passada.Edicao(DATA, {None}) for fonte in (FONTE, boa)}
-        with extracao(EDICAO, "antigo"), contextlib.redirect_stdout(io.StringIO()):
+        with extracao(EDICAO, "antigo"), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(passada, "baixar") as baixar:
             passada.percorrer(self.raiz, edicoes, cadastro_por_uf(IBGE), limite=1)
 
+        baixar.assert_called_once_with(boa, passada.caminho_do_pdf(self.raiz, boa))
         self.assertEqual(registro.RECONCILIACAO, registro.carregar(self.municipais)[boa]["situacao"])
 
     def test_outro_gravador_preserva_a_marca(self):

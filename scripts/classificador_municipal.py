@@ -216,9 +216,31 @@ def epigrafe(bloco):
     return None, None, 0
 
 
+# Palavras que pedem complemento: a linha que termina numa delas continua na seguinte. Só em
+# minúsculas, para um cabeçalho em caixa alta terminado em "E" ou "DE" não valer como frase.
+PEDEM_COMPLEMENTO = frozenset("a o as os à ao às aos de da do das dos em na no nas nos pela pelo pelas pelos "
+                              "com por e ou conforme".split())
+# A vírgula só vale depois de número ("nº 1058/2004,"): nome e cargo também terminam em vírgula.
+NUMERO_COM_VIRGULA = re.compile(r"\d,\s*$")
+# "eu sanciono a" é seguida pelo título da própria norma, e não por uma citação.
+ANUNCIA_A_NORMA = re.compile(r"\b(?:sanciono|promulgo)\s+a\s*$", re.I)
+
+
+def termina_no_meio_da_frase(linha):
+    if ANUNCIA_A_NORMA.search(linha):
+        return False
+    palavras = linha.split()
+    return bool(NUMERO_COM_VIRGULA.search(linha)) or bool(palavras) and palavras[-1] in PEDEM_COMPLEMENTO
+
+
 def cabecalho_normativo_pendente(bloco):
-    possivel = re.search(r"^\s*((?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d))", bloco, re.M|re.I)
-    return bloco[possivel.start(1):].splitlines()[0] if possivel else ""
+    """A primeira linha que começa como um título de norma e não é citação quebrada na linha."""
+    possiveis = re.finditer(r"^\s*((?:LEI(?:\s+(?:ORDIN[ÁA]RIA|COMPLEMENTAR|MUNICIPAL))?|DECRETO(?:\s+LEGISLATIVO)?|RESOLU[ÇC][ÃA]O|EMENDA\s+[ÀA]\s+LEI)\s+(?:N[.ºo°\s]|\d))", bloco, re.M|re.I)
+    for possivel in possiveis:
+        antes = bloco[:possivel.start(1)].split("\n")
+        if len(antes) < 2 or not termina_no_meio_da_frase(antes[-2]):
+            return bloco[possivel.start(1):].splitlines()[0]
+    return ""
 
 
 def cobertura_bloco(bloco):

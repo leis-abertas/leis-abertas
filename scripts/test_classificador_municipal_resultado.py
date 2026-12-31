@@ -128,6 +128,39 @@ class ResultadoDaClassificacao(unittest.TestCase):
                 self.assertEqual("LEI Nº 8 citada,", cabecalho_normativo_pendente(antes + "LEI Nº 8 citada,"))
         self.assertEqual("", cabecalho_normativo_pendente("\nArt. 1º Texto.\n"))
 
+    def test_citacao_quebrada_na_linha_nao_e_cabecalho_pendente(self):
+        casos = (
+            "nte a aplicação das penalidades cabíveis, nos termos da\nLei nº 14.133/2021 e demais disposições.\n",
+            "CONSIDERANDO que a servidora foi nomeada por meio do\nDecreto nº 7.778/GP/2023, de 31 de outubro;\n",
+            "Fundamentação legal: Inciso II, Art.75,\nLei 14.133/2021.\n",
+        )
+        for bloco in casos:
+            with self.subTest(bloco=bloco):
+                self.assertEqual("", cabecalho_normativo_pendente(bloco))
+
+    def test_titulo_que_nao_continua_frase_segue_pendente(self):
+        antes_do_titulo = (
+            "serviços e compras.\n",
+            "nos termos da\n\n",
+            "nos termos da\n\f\n",
+            "Maria da Silva\nSecretária Municipal\n",
+            "PREFEITURA MUNICIPAL DE TERRA NOVA\n",
+            "SECRETARIA DE\n",
+            "ANEXO E\n",
+            "JOÃO DA SILVA,\n",
+            "Prefeito Municipal,\n",
+            "GABINETE DO PREFEITO,\n",
+            "Faço saber que a Câmara aprovou e eu sanciono a\n",
+        )
+        for antes in antes_do_titulo:
+            with self.subTest(antes=antes):
+                self.assertEqual("LEI Nº 8 citada,", cabecalho_normativo_pendente(antes + "LEI Nº 8 citada,"))
+
+    def test_titulo_depois_de_uma_citacao_segue_pendente(self):
+        bloco = "nos termos da\nLei nº 14.133/2021.\nDECRETO Nº 9\n"
+
+        self.assertEqual("DECRETO Nº 9", cabecalho_normativo_pendente(bloco))
+
     def test_coletor_registra_o_ato_com_erro_e_grava_os_demais(self):
         casos = {
             "Art. 1º Texto.\nLEI Nº 8 citada,\n":

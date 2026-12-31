@@ -67,7 +67,7 @@ TITULO_REPETIDO = re.compile(r"(?:LEI|DECRETO|RESOLU[ÇC][ÃA]O)[A-ZÀ-Ÿa-zà-�
                              r"(?:\s+DE\s+\d{1,2}/\d{1,2}/(\d{4}))?\.?", re.I)
 # Onde acaba o topo do ato, em que o título pode se repetir
 LINHAS_DO_TOPO = 8
-FIM_DO_TOPO = re.compile(r"^(?:Art\.|(?:CONSIDERANDO|RESOLVE|DECRETA|O PREFEITO)\b)", re.I)
+FIM_DO_TOPO = re.compile(r"^(?:Art\.|(?:CONSIDERANDO|RESOLVE|DECRETA|O\s+PREFEITO)\b)", re.I)
 
 
 def chaves_municipio(nome):

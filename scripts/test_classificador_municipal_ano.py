@@ -4,7 +4,7 @@ import unittest
 
 from classificador_municipal import DATA_DIVERGE, SEM_ANO, SEM_MUNICIPIO, classificar
 
-MUNICIPIOS = {"RO": {"seringueiras": "SERINGUEIRAS"}}
+MUNICIPIOS = {"RO": {"seringueiras": "SERINGUEIRAS", "ouro preto do oeste": "OURO PRETO DO OESTE"}}
 CABECALHO = "ESTADO DE RONDÔNIA\nPREFEITURA MUNICIPAL DE SERINGUEIRAS\n\n"
 RECHEIO = "Art. 1º " + "Texto do artigo. " * 20 + "\n"
 ASSINATURA = "Edifício da Prefeitura, Estado do RO, em 15 de outubro de\n2026.\n"
@@ -20,7 +20,8 @@ def classificado(epigrafe, topo="", fim=ASSINATURA, cabecalho=CABECALHO):
 class DataNaLinhaDeBaixo(unittest.TestCase):
     def test_data_sozinha_abaixo_do_numero(self):
         for topo in ("15 DE OUTUBRO DE 2026\n", "\n15 DE OUTUBRO DE 2026\n"):
-            ato = classificado("DECRETO Nº. 20.387", topo)
+            ato = classificado("DECRETO Nº. 20.387", topo, cabecalho=CABECALHO.replace("SERINGUEIRAS", "OURO PRETO DO OESTE"))
+            self.assertEqual("OURO PRETO DO OESTE", ato.norma.municipio)
             self.assertEqual(("20387", "2026-10-15", "2026", "DECRETO Nº. 20.387"),
                              (ato.norma.numero, ato.norma.data, ato.norma.ano, ato.titulo))
 
@@ -52,6 +53,16 @@ class AnoNoSufixo(unittest.TestCase):
 
     def test_sufixo_posterior_a_publicacao_nao_e_ano(self):
         self.assertEqual(SEM_ANO, classificado("DECRETO N 210-2030").erro)
+
+
+class FimDoTopo(unittest.TestCase):
+    def test_titulo_repetido_depois_do_topo_nao_data_o_ato(self):
+        ato = classificado("DECRETO Nº 5/2026", "Art. 1º Texto.\nDECRETO Nº 5/2026, DE 15 DE OUTUBRO DE 2026\n")
+        self.assertEqual(("", "2026"), (ato.norma.data, ato.norma.ano))
+
+    def test_preambulo_com_varios_espacos_encerra_o_topo(self):
+        ato = classificado("DECRETO N 210-2026", "O     Prefeito     Municipal, considerando o\nDecreto n° 210/2025\n")
+        self.assertEqual("2026", ato.norma.ano)
 
 
 class MesIlegivel(unittest.TestCase):

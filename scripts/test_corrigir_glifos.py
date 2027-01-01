@@ -35,6 +35,11 @@ class CorrigirGlifosTest(unittest.TestCase):
     def test_aspas_simples_e_apostrofo(self):
         self.assertEqual(self.corrigido("Joana D‘Arc e o ‗Programa‘ municipal"), "Joana D’Arc e o ‘Programa’ municipal")
 
+    def test_aspas_simples_da_segunda_forma_do_defeito(self):
+        indice = corrigir.indexar([("o cargo de „VIGILANTE‟ e CPF‟s", "o cargo de ‘VIGILANTE’ e CPF’s")])
+        self.assertEqual(corrigir.corrigir_norma("o cargo de „VIGILANTE‟ e CPF‟s", indice),
+                         ("o cargo de ‘VIGILANTE’ e CPF’s", []))
+
     def test_titulo_cortado_no_cabecalho_e_no_h1(self):
         norma = '---\ntitulo: "DECRETO 18 ―DISPÕE"\nuf: "PE"\n---\n\n# DECRETO 18 ―DISPÕE\n\nDECRETO\n'
         self.assertEqual(self.corrigido(norma), norma.replace("―", "“"))

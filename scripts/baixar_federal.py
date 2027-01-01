@@ -5,7 +5,7 @@ Texto: versão compilada vigente ("Current") quando existe; senão Original ante
 Decretos com apenas errata ou sem artigo próprio ficam pendentes de revisão da íntegra.
 Retomável: pula normas cujo .md já existe. HTML bruto fica em federal/_fonte (gzip).
 
-Uso: python3 -I scripts/baixar_federal.py [--limite N] [--tipos LEI,LCP,...] [--workers 4]
+Uso: uv run python -I scripts/baixar_federal.py [--limite N] [--tipos LEI,LCP,...] [--workers 4]
 """
 import argparse
 import datetime as dt

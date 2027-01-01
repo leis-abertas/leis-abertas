@@ -8,9 +8,9 @@ classificar pelo nome do tipo é mais simples e não exige descobrir código nen
 
 Texto: /sinj/Norma/{ch_norma}/{arquivo}, preferindo o texto compilado (ar_atualizado).
 
-  python3 -I scripts/estados/df.py              # índice (em cache) e baixa o que falta
-  python3 -I scripts/estados/df.py --refazer    # refaz o índice antes de baixar
-  python3 -I scripts/estados/df.py 50           # só as 50 normas mais recentes (teste)
+  uv run python -I scripts/estados/df.py              # índice (em cache) e baixa o que falta
+  uv run python -I scripts/estados/df.py --refazer    # refaz o índice antes de baixar
+  uv run python -I scripts/estados/df.py 50           # só as 50 normas mais recentes (teste)
 """
 import collections
 import gzip

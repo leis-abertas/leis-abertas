@@ -5,7 +5,7 @@
 Texto: link /Arquivo/Documents/legislacao/html/... da página norma.aspx?id=N; se não houver, tenta o padrão
        {PREFIXO}{numero}{ano}.html.
 
-Uso: python3 -I scripts/estados/spl_agape.py ES|SE [N]
+Uso: uv run python -I scripts/estados/spl_agape.py ES|SE [N]
 """
 import glob
 import html as htmllib

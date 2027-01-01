@@ -28,6 +28,12 @@ class CorrigirCmapTest(unittest.TestCase):
                 corrigido = mapa_glifos.corrigir_cmap(cmap("<0003> <0003> <0020>", f"<00B1> <{fim}> <2013>"))
                 self.assertEqual(corrigido, cmap("<0003> <0003> <0020>", "<00B1> <00B2> <2013>", *esperado))
 
+    def test_faixa_que_comeca_nas_aspas(self):
+        for fim, esperado in (("00B5", ["<00B3> <00B4> <201C>", "<00B5> <00B5> <2018>"]),
+                              ("00B6", ["<00B3> <00B4> <201C>", "<00B5> <00B6> <2018>"])):
+            with self.subTest(fim=fim):
+                self.assertEqual(mapa_glifos.corrigir_cmap(cmap(f"<00B3> <{fim}> <201C>")), cmap(*esperado))
+
     def test_outras_faixas_ficam_como_estao(self):
         for faixa in ("<00B1> <00B2> <2013>", "<00B1> <00B7> <2013>", "<028A> <028A> <2015>", "<00B3> <00B4> <201C>"):
             with self.subTest(faixa=faixa):

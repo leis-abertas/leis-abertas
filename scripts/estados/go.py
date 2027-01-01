@@ -3,8 +3,8 @@
 Índice: /api/v2/pesquisa/legislacoes?tipo_legislacao=N (15 por página).
 Texto: campo `conteudo` (HTML) do detalhe /api/v2/pesquisa/legislacoes/{id}.
 
-  python3 -I scripts/estados/go.py              # índice (em cache) e baixa o que falta
-  python3 -I scripts/estados/go.py --refazer    # refaz o índice antes de baixar
+  uv run python -I scripts/estados/go.py              # índice (em cache) e baixa o que falta
+  uv run python -I scripts/estados/go.py --refazer    # refaz o índice antes de baixar
 """
 import json
 import os

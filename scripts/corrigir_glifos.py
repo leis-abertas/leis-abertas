@@ -21,10 +21,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mapa_glifos  # noqa: E402
 
-SUSPEITOS = "―‖‗‘"
+# os que quase nunca são de verdade, e os que também são aspas legítimas
+INEQUIVOCOS, AMBIGUOS = "―‖‗‟", "‘„"
+SUSPEITOS = INEQUIVOCOS + AMBIGUOS
 # diários municipais (voxtecnologia) e o banco de leis do PA
 FONTES_COM_DEFEITO = ("www-storage.voxtecnologia.com.br", "bancodeleis.alepa.pa.gov.br")
-TROCAS = frozenset((("―", "“"), ("‖", "”"), ("‗", "‘"), ("‘", "’")))
+TROCAS = frozenset((("―", "“"), ("‖", "”"), ("‗", "‘"), ("‘", "’"),
+                    ("„", "‘"), ("‟", "’")))
 # espaços e marcação do Markdown, que a norma tem e o PDF não
 IGNORADOS = re.compile(r"[\s*#\\_]")
 # (caracteres antes, caracteres depois), do contexto mais exigente ao que alcança um título cortado
@@ -157,11 +160,11 @@ class Originais:
 
 
 def pode_ter_o_defeito(norma):
-    """O ‘ sozinho é quase sempre aspa de verdade: só vale nas fontes em que o defeito foi visto."""
-    if any(c in norma for c in SUSPEITOS[:-1]):
+    """O ‘ ou o „ sozinho costuma ser de verdade: só vale nas fontes em que o defeito foi visto."""
+    if any(c in norma for c in INEQUIVOCOS):
         return True
     fonte = fonte_de(norma) or ""
-    return "‘" in norma and any(origem in fonte for origem in FONTES_COM_DEFEITO)
+    return any(c in norma for c in AMBIGUOS) and any(origem in fonte for origem in FONTES_COM_DEFEITO)
 
 
 def normas_suspeitas(repositorio):

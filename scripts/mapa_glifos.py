@@ -1,7 +1,8 @@
 """Corrige o mapa de caracteres (ToUnicode) defeituoso de fontes embutidas em PDFs.
 
-Algumas fontes numeram os glifos 00B1 a 00B6 em sequência a partir de U+2013, mas eles são
-– — “ ” ‘ ’. Sem a correção, o pdftotext grava ― ‖ ‗ ‘ no lugar das aspas. O travessão ou a
+Os glifos 00B1 a 00B6 são – — “ ” ‘ ’, mas algumas fontes os numeram em sequência, a partir
+de U+2013 (no 00B1) ou de U+201C (no 00B3). Sem a correção, o pdftotext grava ― ‖ ‗ ‘ „ ‟ no
+lugar das aspas. O travessão ou a
 barra que o PDF imprime usa outro glifo e não muda.
 """
 import contextlib
@@ -12,15 +13,15 @@ from pathlib import Path
 
 LOG = logging.getLogger("mapa_glifos")
 
-FAIXA_DEFEITUOSA = re.compile(rb"<00B1>\s*<00B([3-6])>\s*<2013>", re.I)
+FAIXA_DEFEITUOSA = re.compile(rb"<00(B1)>\s*<00(B[3-6])>\s*<2013>|<00(B3)>\s*<00(B[56])>\s*<201C>", re.I)
 BLOCO_DE_FAIXAS = re.compile(rb"(\d+)(\s+beginbfrange\b)(.*?)(endbfrange)", re.S)
 # (primeiro glifo, último glifo, caractere do primeiro)
 FAIXAS_CORRETAS = ((0xB1, 0xB2, 0x2013), (0xB3, 0xB4, 0x201C), (0xB5, 0xB6, 0x2018))
 
 
-def _faixas_ate(fim):
+def _faixas_entre(comeco, fim):
     return b"\n".join(b"<%04X> <%04X> <%04X>" % (inicio, min(ultimo, fim), caractere)
-                      for inicio, ultimo, caractere in FAIXAS_CORRETAS if inicio <= fim)
+                      for inicio, ultimo, caractere in FAIXAS_CORRETAS if comeco <= inicio <= fim)
 
 
 def _corrigir_bloco(bloco):
@@ -28,7 +29,8 @@ def _corrigir_bloco(bloco):
     defeituosa = FAIXA_DEFEITUOSA.search(faixas)
     if not defeituosa:
         return bloco[0]
-    corretas = _faixas_ate(0xB0 + int(defeituosa[1]))
+    comeco, fim = (int(glifo, 16) for glifo in defeituosa.groups() if glifo)
+    corretas = _faixas_entre(comeco, fim)
     faixas = faixas[:defeituosa.start()] + corretas + faixas[defeituosa.end():]
     return b"%d" % (int(quantidade) + corretas.count(b"\n")) + abertura + faixas + fecho
 

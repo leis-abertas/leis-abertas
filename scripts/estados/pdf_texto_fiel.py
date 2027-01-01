@@ -4,7 +4,12 @@ import hashlib
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import mapa_glifos  # noqa: E402
 
 
 def formatar_camada_textual(texto):
@@ -30,8 +35,9 @@ def extrair_camada_textual(bruto):
         caminho = os.path.join(pasta, 'fonte.pdf')
         with open(caminho, 'wb') as arquivo:
             arquivo.write(bruto)
-        processo = subprocess.run([binario, '-q', '-layout', '-enc', 'UTF-8', caminho, '-'],
-                                  capture_output=True, timeout=120)
+        with mapa_glifos.pdf_corrigido(caminho) as legivel:
+            processo = subprocess.run([binario, '-q', '-layout', '-enc', 'UTF-8', str(legivel), '-'],
+                                      capture_output=True, timeout=120)
         if processo.returncode:
             raise ValueError('pdftotext falhou: ' + processo.stderr.decode('utf8', 'replace')[:300])
     texto = processo.stdout.decode('utf8', 'strict')

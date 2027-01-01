@@ -1,9 +1,9 @@
 """Assembleias que usam o SAPL (Interlegis): índice pela API REST e texto do PDF/arquivo anexado.
 
 Uso:
-  python3 -I scripts/estados/sapl.py indice AM        # baixa o índice e mostra a cobertura
-  python3 -I scripts/estados/sapl.py baixar AM [N]    # baixa e converte os textos
-  python3 -I scripts/estados/sapl.py reconciliar AL [--aplicar]  # aliases comprovados
+  uv run python -I scripts/estados/sapl.py indice AM        # baixa o índice e mostra a cobertura
+  uv run python -I scripts/estados/sapl.py baixar AM [N]    # baixa e converte os textos
+  uv run python -I scripts/estados/sapl.py reconciliar AL [--aplicar]  # aliases comprovados
 """
 import collections
 import datetime as dt

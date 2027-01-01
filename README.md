@@ -431,10 +431,10 @@ Todos os comandos rodam na raiz do repositório do código, depois de criados os
 
 ```sh
 # baixar — todos os scripts são retomáveis: pulam o que já existe
-python3 -I scripts/baixar_federal.py
-python3 -I scripts/estados/sp.py                # um estado por script
-python3 -I scripts/estados/sapl.py baixar PB    # estados com SAPL
-python3 -I scripts/estados/spl_agape.py ES      # ES e SE
+uv run python -I scripts/baixar_federal.py
+uv run python -I scripts/estados/sp.py                # um estado por script
+uv run python -I scripts/estados/sapl.py baixar PB    # estados com SAPL
+uv run python -I scripts/estados/spl_agape.py ES      # ES e SE
 uv run python -I scripts/baixar_municipal.py    # diários municipais
 
 # manter em ordem

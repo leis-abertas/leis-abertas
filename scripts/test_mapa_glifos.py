@@ -1,12 +1,17 @@
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 import comum
+import extrair_diario_municipal as extrator
 import mapa_glifos
 from pular import pular_se_faltar
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "estados"))
+import pdf_texto_fiel  # noqa: E402
 
 
 def cmap(*faixas):
@@ -74,6 +79,33 @@ class PdfCorrigidoTest(unittest.TestCase):
         self.pdf.write_bytes(b"%PDF quebrado")
         with self.assertLogs("mapa_glifos", "WARNING"), mapa_glifos.pdf_corrigido(self.pdf) as lido:
             self.assertEqual(lido, self.pdf)
+
+    def test_fonte_com_mapa_nomeado_nao_cancela_a_correcao(self):
+        from pypdf import PdfReader, PdfWriter
+        from pypdf.generic import DictionaryObject, NameObject
+
+        self.escrever("<00B1> <00B4> <2013>")
+        escritor = PdfWriter(clone_from=PdfReader(self.pdf))
+        nomeada = DictionaryObject({NameObject("/ToUnicode"): NameObject("/Identity-H")})
+        escritor.pages[0]["/Resources"]["/Font"][NameObject("/F2")] = escritor._add_object(nomeada)
+        escritor.write(self.pdf)
+        with mapa_glifos.pdf_corrigido(self.pdf) as lido:
+            self.assertNotEqual(lido, self.pdf)
+
+    def test_o_extrator_municipal_e_o_leitor_estadual_entregam_a_copia_ao_pdftotext(self):
+        self.escrever("<00B1> <00B4> <2013>")
+        lidos = []
+
+        def pdftotext(comando, **_):
+            lidos.append(self.mapas(comando[-2]))
+            raise InterruptedError
+
+        for extrair in (lambda: extrator.texto_colunas(self.pdf),
+                        lambda: pdf_texto_fiel.extrair_camada_textual(self.pdf.read_bytes())):
+            with mock.patch.object(extrator.subprocess, "check_output", return_value=b"[]"), \
+                    mock.patch.object(subprocess, "run", pdftotext), self.assertRaises(InterruptedError):
+                extrair()
+        self.assertEqual(lidos, [[cmap("<00B1> <00B2> <2013>", "<00B3> <00B4> <201C>")]] * 2)
 
     def test_os_coletores_entregam_a_copia_ao_pdftotext(self):
         self.escrever("<00B1> <00B4> <2013>")

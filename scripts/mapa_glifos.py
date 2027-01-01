@@ -39,11 +39,13 @@ def corrigir_cmap(cmap):
 
 def mapas_de_fontes(escritor):
     """Os ToUnicode de todo o documento, inclusive das fontes dentro de Form XObjects."""
-    from pypdf.generic import DictionaryObject
+    from pypdf.generic import DictionaryObject, StreamObject
 
     for objeto in escritor._objects:
         if isinstance(objeto, DictionaryObject) and "/ToUnicode" in objeto:
-            yield objeto["/ToUnicode"].get_object()
+            mapa = objeto["/ToUnicode"].get_object()
+            if isinstance(mapa, StreamObject):  # há fontes com um nome, como /Identity-H
+                yield mapa
 
 
 def _corrigir_mapas(escritor):
